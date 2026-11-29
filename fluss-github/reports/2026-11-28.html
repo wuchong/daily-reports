@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-11-28</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-11-28</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 2 新 Issues</div>
+            <div class="stat">✅ 1 关闭</div>
+            <div class="stat">✨ 1 新 PRs</div>
+            <div class="stat">🎉 2 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5407">PR #5407</a> 合并：将 Flink action factory 注册集中到 flink-common，提升注册与维护一致性。</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5400">PR #5400</a> 合并：支持 Paimon 主键提升与 BulkLoad，增强湖表写入场景。</li><li>🐛 <a href="https://github.com/apache/fluss/issues/5408">Issue #5408</a> 新增服务端问题：高水位检查点低于本地日志起始偏移可能导致重启后 bucket 不可用。</li><li>✨ <a href="https://github.com/apache/fluss/pull/5410">PR #5410</a> 提交用于限制远程存储凭证等待，配合 <a href="https://github.com/apache/fluss/issues/5409">Issue #5409</a> 处理远程读取挂起风险。</li><li>🚀 <a href="https://github.com/apache/fluss/pull/5289">PR #5289</a> 围绕 KV 快照下载关闭、异常传播和有界等待继续深入评审。</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            <p class="empty">暂无</p>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5289">PR #5289</a> [client] Stop KV snapshot downloads when scanner closes</h4>
+            <ul><li><span class="author">@polyzos</span>: 建议增加异常检查、限制等待、移除冗余 cancel，并补充下载失败测试。</li><li><span class="author">@pbanakar</span>: 已根据评审移除 shutdownNow，并更新说明与测试。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5400">PR #5400</a> [flink] Support Paimon primary-key promotion with BulkLoad</h4>
+            <ul><li><span class="author">@luoyuxia</span>: 确认已创建文档 issue #4669，并在评审完成后合并该 PR。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5388">PR #5388</a> [lake] Fail early when a REST catalog requires server-side scan planning</h4>
+            <ul><li><span class="author">@nhuantho</span>: 请求 @polyzos 评审 lake 提前失败改动。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5237">PR #5237</a> [client][server] Support predicate pushdown for partition listing</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: 请求 @polyzos 评审分区列表谓词下推改动。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5230">PR #5230</a> [trino] Optimize scans with projection and predicate pruning</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: 请求 @fresh-borzoni 和 @polyzos 查看 Trino 扫描优化。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4517">PR #4517</a> [server] Handle StopReplica responses per bucket</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 标记该 PR 为陈旧：60 天无活动，10 天内无更新将关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4513">PR #4513</a> [common] Fix Arrow buffer leaks on Zstd compression failures</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 标记该 PR 为陈旧：60 天无活动，10 天内无更新将关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4512">PR #4512</a> [server] Make coordinator control requests resilient</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 标记该 PR 为陈旧：60 天无活动，10 天内无更新将关闭。</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5409">#5409</a> [rust] Remote reads can hang when storage token acquisition fails <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/issues/5408">#5408</a> [server] A high watermark checkpoint below the local log start offset makes the bucket unusable after restart <span class="author">@myk-dol</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5410">#5410</a> [rust] Bound waits for remote storage credentials <span class="author">@slfan1989</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/4608">#4608</a> FIP-53: Log Scanner Offset（Consumer Offsets）Management <span class="author">@pisceslj</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5407">#5407</a> [flink] Centralize action factory registration in flink-common <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5400">#5400</a> [flink] Support Paimon primary-key promotion with BulkLoad <span class="author">@luoyuxia</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
