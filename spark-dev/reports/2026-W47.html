@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark 社区周报 | 2026-W47</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Spark 社区周报 | 2026-W47</h1>
+            <p class="date-range">2026-11-16 ~ 2026-11-22</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (2)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/s7zqptdkwjqkzs1r3gl6qvhmtw98vtmx">[SPIP] Pluggable Row-Filter and Column-Mask Enforcement in Catalyst</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/ny03mrrg82ofcvx9fccvfj08c5kmgmzd">SPIP: Pluggable Row-Filter and Column-Mask Enforcement in Catalyst</a> <span class="status passed">✅ 已通过</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (7)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/2yn5o1gofhdyfclsf09nw2mbcrvzpsr6">Backporting security-driven dependency upgrades to branch-4.x / branch-4.4: committer-driven, or can contributors open the PRs?</a></h3>
+            <p class="meta">3 条回复 · 2 位参与者</p>
+            <p class="summary">讨论聚焦是否将 Netty、Jackson 等安全驱动的依赖升级回移到 Spark branch-4.x/branch-4.4，以及贡献者能否提交相关 backport PR。Anoopam 指出旧分支存在扫描出的 CVE，master 已升级，并愿意按流程准备补丁级 Netty 升级；Holden 强调真实可利用安全问题应走安全渠道，旧分支通常不为扫描告警升级。目前焦点转为低风险补丁级 Netty 升级是否可在 4.4 中合入。</p>
+            <div class="key-points"><p><strong>@Anoopam Sharma:</strong> branch-4.x/branch-4.4 仍使用旧版 Netty 和 Jackson，扫描报告多个 CVE，询问是否符合安全例外并可由贡献者提交 backport。</p>
+<p><strong>@Holden Karau:</strong> 若存在真实或可信利用路径应发送至 security@apache.org；仅触发扫描通常不升级旧版本，除非有利用可能或低风险补丁级升级。</p>
+<p><strong>@Holden Karau:</strong> 安全讨论只能在安全相关邮件列表进行；Spark 4.4 是否升级 Netty 由 4.4 Release Manager 决定，当前尚未切 RC，可能适合修复类变更。</p></div>
+            <p class="conclusion">初步结论是安全议题应转至安全渠道，旧分支升级只考虑低风险补丁级变更；下一步可由贡献者准备 Netty 补丁级升级 PR，并交由 Spark 4.4 RM 判断是否合入。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/bgnofkm2srk0ypnlqpscn6mb45k7ywnk">SPIP: Distinguish row-order-independent nondeterministic expressions in Catalyst</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕一项 SPIP 展开：让 Catalyst 区分“行序无关的非确定性表达式”与“有状态或依赖行序的表达式”，以解除对无关谓词下推、分区裁剪等优化的限制。提案建议新增可选的 rowOrderIndependent 属性，在保持现有非确定性行为兼容的前提下，允许 random-IV 加密、外部/AI UDF 等场景跳过被过滤数据。</p>
+            <div class="key-points"><p><strong>@Saurabh Maurya:</strong> 当前 Expression.deterministic 过于笼统，导致非确定性 projection 阻止无关过滤下推；建议新增 opt-in 的 rowOrderIndependent 属性，并保持现有依赖 deterministic == false 的行为不变。</p>
+<p><strong>@Serge Rielau:</strong> 支持该方向，并建议进一步区分 per-query determinism，例如 current_timestamp() 与 rand() 的差异。</p>
+<p><strong>@Serge Rielau:</strong> 提出需要考虑“外部动作”类表达式，如 send_mail()，即使行序无关也可能不能下推、上拉或删除，需要进一步调研其与 stateful 的关系。</p></div>
+            <p class="conclusion">目前讨论初步认可该优化方向，下一步将继续完善 SPIP 设计，评估是否需要更细粒度的确定性分类以及外部副作用表达式的处理方式。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/658gz547c6obmvh0opx3y09zoxfg2ltv">Automated AI code review on new Spark PRs (trial)</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">社区讨论 Spark 新 PR 自动化 AI 代码评测试用的触发方式和运行稳定性，重点是从 ai-review-requested 标签切换为通过将 spark-test 添加为 reviewer 来触发评审。期间评审机器人曾因基础设施问题出现故障，后续已恢复。</p>
+            <div class="key-points"><p><strong>@Hyukjin Kwon:</strong> 已移除 ai-review-requested 标签，改为由 committer 通过 GitHub reviewer 界面添加 spark-test 账号触发 AI 评审，并负责修复基础设施问题。</p>
+<p><strong>@Nicholas Chammas:</strong> 发现 ai-review-requested 标签仍然存在，询问是否需要再次删除，避免有人误用。</p>
+<p><strong>@Holden Karau:</strong> 反馈部分 PR 的 AI 评审出现失败，关注是否存在其他稳定性问题。</p></div>
+            <p class="conclusion">初步结论是 AI 评审试用改为通过添加 spark-test 作为 reviewer 触发，旧标签应删除；评审机器人曾因基础设施问题下线，现已恢复，后续继续观察稳定性。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/z91f43gs4tk1g72j86qpjz43kl2hry3v">Release Apache Spark 4.0.6</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区讨论是否启动 Apache Spark 4.0.6 发布，该版本预计将成为 4.0 分支的最终版本。自 4.0.5 以来 branch-4.0 已积累 61 个补丁，发起人计划若无异议于下周初发布 RC1。当前讨论关注是否需要在最终版本前合入仍开放的正确性修复。</p>
+            <div class="key-points"><p><strong>@Uroš Bojanić:</strong> 提议启动并负责 Spark 4.0.6 发布，认为该版本将是 4.0 线的最终版本，并计划在下周初切 RC1。</p>
+<p><strong>@Ammar Chalifah:</strong> 指出 4.0 分支仍存在 SPJ 相关正确性问题 SPARK-60579，如果 4.0.6 是最终版本，应考虑合入该修复。</p></div>
+            <p class="conclusion">社区初步倾向于推进 Spark 4.0.6 发布，但需要先确认并处理关键遗留补丁，尤其是 SPARK-60579，之后再发布 RC1。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/q18rt73j624knkkolymwcsb1yz0d9db7">First Spark Community Sync</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">Spark 社区讨论并推进首次社区同步会议（Community Sync）的举办安排。发起人确认会议将于 2026 年 11 月 30 日 4:00 PM PST 举行，约 50 分钟，并提供会议链接、议程文档和日历。</p>
+            <div class="key-points"><p><strong>@huaxin gao:</strong> 提议并确认首次 Spark 社区同步会议，提供时间、会议链接、议程文档，并邀请社区添加议题。</p>
+<p><strong>@Daniel Tenedorio:</strong> 支持该想法，并提到 Parquet 社区近期类似的同步会议已被证明有用。</p>
+<p><strong>@Felix Cheung:</strong> 认可同步会议的想法并表示期待。</p></div>
+            <p class="conclusion">首次 Spark 社区同步会议已确认召开，后续行动是参会并通过议程文档补充讨论话题。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/491jm1o5wpmn3r0grvd5fgztth62nd9w">Support GROUPS window frames in Spark SQL</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕在 Spark SQL 中支持 SQL 标准 GROUPS 窗口帧的提案及其 PR #58634 的推进情况。Mark 已完成 CI 检查并请求 Uroš 审查，同时希望启用 AI reviewer 简化流程。Uroš 认为该特性可继续推进，并建议关联或新建 Jira。</p>
+            <div class="key-points"><p><strong>@Mark Andreev:</strong> 提出并实现 Spark SQL 对 GROUPS 窗口帧的支持，PR CI 已通过，请求审查并尝试 AI reviewer。</p>
+<p><strong>@Uroš Bojanić:</strong> 指出已有 SPARK-28648 描述类似特性，但原反对理由已过时，且其他系统已支持 GROUPS。</p>
+<p><strong>@Uroš Bojanić:</strong> 该特性属于 Spark 与 PostgreSQL 功能对齐的子任务，可以为提案创建新的 Jira。</p></div>
+            <p class="conclusion">初步方向是继续推进 GROUPS 窗口帧支持，下一步由社区或 Uroš 审查 PR #58634 并完善 Jira 流程。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/tstlrcqor9lw3xoxn4ozoohw59yt3zdw">SPIP: Add the OBJECT data type</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕为 Spark SQL 新增 OBJECT 数据类型的 SPIP 提案，旨在解决 STRUCT 按位置匹配字段导致的写入、比较和类型转换不安全的问题。提案将属性名纳入类型，使结构化值按名称匹配，同时保留现有 STRUCT 行为。目前讨论总体支持，准备进入投票阶段。</p>
+            <div class="key-points"><p><strong>@Serge Rielau:</strong> 提议新增 OBJECT 类型，通过按名称匹配字段来保证结构化值安全，并提供 OBJECT_APPEND、OBJECT_DELETE、OBJECT_PICK 及与 STRUCT 的显式转换。</p>
+<p><strong>@Xiao Li:</strong> 认为核心动机是表所有者需要在写入、比较等场景中强制名称安全的结构化值，INSERT BY NAME 不足以解决该问题，同时应保留 STRUCT 现有行为。</p>
+<p><strong>@Daniel Tenedorio:</strong> 支持按字段名引用和匹配，认为 STRUCT 默认按位置匹配的行为可能带来意外。</p></div>
+            <p class="conclusion">若无反对意见，Serge Rielau 建议在 11 月 30 日将该 SPIP 提交投票。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Spark Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
