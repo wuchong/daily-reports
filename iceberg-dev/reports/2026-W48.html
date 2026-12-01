@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iceberg 社区周报 | 2026-W48</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Iceberg 社区周报 | 2026-W48</h1>
+            <p class="date-range">2026-11-23 ~ 2026-11-29</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (1)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/53lmlr7no65kq809nz1w283zv919c0x9">Virtual Apache Iceberg Meetup Dec 11th</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (5)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/tft3ryo3pj1fhdd5pfyxqm4vdm7yh7qg">Forbid writing ORC files in V4</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">未有人提出 -1，提供的回复均为 +1（non-binding），因此没有异议原因。</p></li>
+<li><a href="https://lists.apache.org/thread/s81w8429v2xm4x9d24nbk5j0mypgch7z">REST spec: Replace nullable with type arrays in rest catalog openapi spec</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/cgydgz5yov52sj1s5gyro1mqx8n5l5qr">[Go] Release Apache Iceberg Go v0.8.0 RC0</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/yyv8v710kxs2jdzmncx2gtrf5ln49rt3">Add root manifest size field to V4 snapshot</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">Neelesh Salian 未提出 -1，该回复为 +1（non-binding），未给出异议原因。</p></li>
+<li><a href="https://lists.apache.org/thread/zhsb5ybj7fyv7jqnztpfv8vwsrfcn804">Clarify per-file name mapping in the Iceberg spec</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">Zhuo Wang 未提出 -1，其回复为 +1 (non-binding)，因此没有异议原因。</p></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (6)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/dy6wwr0yzdxdq4v19bh3ofstl4pny9k1">Cross-engine determinism for functions in stored expressions</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">讨论聚焦 Iceberg 存储表达式中函数在不同引擎间的确定性，尤其是时区、会话状态、副作用和浮点差异如何影响表达式求值。社区倾向于不引入隐藏上下文或立即增加 UDF 标志，而是让表达式显式参数化，并由各特性自行声明确定性要求。后续计划将该方向落实到规范说明和浮点差异免责声明中。</p>
+            <div class="key-points"><p><strong>@Alex Cruise:</strong> Substrait 覆盖类型系统和表达式表示，但对确定性、会话依赖和副作用等属性处理不够完善，且版本、扩展函数声明与查询计划解释较复杂。</p>
+<p><strong>@Daniel Weeks:</strong> 表达式应保持声明式，时区等上下文信息应显式作为参数传入，而不应依赖会话状态或副作用；当前表达式和 UDF 机制足够灵活，无需立即修改。</p>
+<p><strong>@huaxin gao:</strong> 初步方向是暂不新增 UDF 标志、避免隐藏输入，各特性分别声明自身要求，并对浮点计算差异添加免责声明，尤其是浮点型 check constraints 需谨慎处理。</p></div>
+            <p class="conclusion">初步结论是暂不新增 UDF 确定性标志、避免隐藏输入，表达式依赖的上下文应显式参数化；下一步是在规范中明确各存储表达式特性的要求，并补充浮点差异免责声明，黑盒 UDF 相关标志待后续需要时再引入。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/jw8pd2gyjxovq563jh9ngcp7xo5sykog">DISCUSS] Resolving compaction conflicts with concurrent deletion vectors</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区讨论如何在 Iceberg 中解决 compaction 与并发 deletion vectors（DVs）之间的冲突，重点围绕是否引入 compaction map 以及实现路径。多数参与者支持分阶段推进：先通过内存 compaction map 或优化现有 compaction/rewrite 流程缓解冲突，暂不急于在规范中引入持久化 compaction map。</p>
+            <div class="key-points"><p><strong>@Shawn Chang:</strong> 建议分阶段实现：第一阶段先使用内存中的 compaction map，不修改 Iceberg 规范，用于让 compaction 能够 rebase 并发 DV 到输出结果中。</p>
+<p><strong>@Mukund Madhav Thakur:</strong> 需要补充对不支持 compaction map 的读写端的兼容性说明，并评估真实负载中 compaction 冲突的频率与资源浪费；持久化 compaction map 才能进一步解决 write remap 冲突，但实现可以分阶段。</p>
+<p><strong>@Amogh Jahagirdar:</strong> 支持在确认必要性前不将持久化 compaction map 加入规范；应先优化 Spark/Flink 等维护流程，例如让每个 file group 基于最新 snapshot 重新 plan、验证并在冲突时重试，以缩小冲突窗口并量化剩余问题。</p></div>
+            <p class="conclusion">初步共识是采用分阶段方案：先不增加规范复杂度，优先实现内存 compaction map 或改进现有 rewrite/compaction 流程，并通过真实负载测量冲突率、提交成功率和浪费的重写工作量，再决定是否引入持久化 compaction map。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b">Deprecate table and view credential config keys in the REST spec</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区讨论是否在 Iceberg REST 规范中弃用 LoadTableResult/LoadViewResult 配置里的表和视图凭据键（token 及 RFC 8693 token type）。发起者认为这些键会让 catalog 继续承担发放令牌职责，并给客户端引入优先级不明确的第三类凭据。目前社区总体倾向弃用，并已提交规范修改 PR 继续讨论措辞。</p>
+            <div class="key-points"><p><strong>@Sung Yun:</strong> 建议弃用表和视图凭据配置键，理由是避免 catalog 继续发令牌，并消除客户端凭据来源优先级不明确的问题。</p>
+<p><strong>@Daniel Weeks:</strong> 该机制原意是 catalog 发放表级 scoped token 以优化高频请求，但目前未见实际使用，支持弃用。</p></div>
+            <p class="conclusion">初步结论是倾向弃用这些凭据配置键；下一步是在规范 PR 中明确弃用措辞，并确认是否仍有服务器返回这些键。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/1dn6c2ytq0qpwgvv2tqr9wvyswdxhh2t">Accept any JSON number for float and double in SingleValueParser</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">讨论聚焦 Iceberg 在 SingleValueParser 中解析 float/double 时是否应接受任意 JSON number。发起者在 iceberg-cpp 验证测试中发现整数形式（如 0）会被当前实现拒绝，而规范并未要求浮点数必须带小数部分或指数。已确认 Java 主分支多个解析入口存在同样问题。</p>
+            <div class="key-points"><p><strong>@Zhuo Wang:</strong> 规范附录 D 将 float/double 的 JSON 单值序列化定义为 JSON number，不要求必须包含小数部分或指数。</p>
+<p><strong>@Zhuo Wang:</strong> 当前 SingleValueParser 要求 isFloatingPointNumber()，导致 0 被拒绝、0.0 可接受，并影响 SchemaParser、ExpressionParser 和 ContentFileParser 等调用方。</p>
+<p><strong>@Zhuo Wang:</strong> iceberg-cpp 在采用 iceberg-verification fixtures 的 partition-transforms 测试中复现该问题，需要让解析器接受普通 JSON number。</p></div>
+            <p class="conclusion">初步结论是应将 float/double 的 JSON 解析放宽为接受任意 JSON number；下一步是修改 SingleValueParser 及相关实现/测试，以消除 Java 与 C++ 中对 0 等整数形式浮点值的误拒。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/98g5tcvf1c5z25znx93lvysxp2q4bxjd">Spark: support initial snapshot load for streaming reads (#18068)</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕为 Spark 流式读取增加初始快照加载能力，以解决新 checkpoint 只能从最早祖先快照重放导致速度慢且快照过期后不可用的问题。社区倾向于先以可选配置引入 latest-full 行为，即先读取当前完整快照再消费后续快照，同时保留现有默认行为。</p>
+            <div class="key-points"><p><strong>@Alex Prosak:</strong> 提议新增 stream-from-snapshot 选项，支持 unset、earliest、latest、指定 snapshot-id 以及 latest-full，其中 latest-full 用于初始快照加载并未来可能成为默认行为。</p>
+<p><strong>@Xin Huang:</strong> 支持初期将初始快照加载设为 opt-in，因为这会改变流式读取语义，例如先插入后删除的行在现有行为下可能被发出，而初始快照加载下可能不会发出。</p>
+<p><strong>@Daksh Dave:</strong> 倾向保持现有默认行为并让用户显式启用初始快照加载，因为在存在删除或覆盖时，重放历史与直接读取当前表状态可能产生不同结果。</p></div>
+            <p class="conclusion">初步共识是先以可选方式提供初始快照加载能力，不改变默认行为；下一步可围绕 stream-from-snapshot 配置方案继续推进设计与实现。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/6hmhsmtzsz9not6lo4do5kp2o520651r">Index maintenance trade-offs with non-overlapping region files</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg 索引规范中 region file 排序键区间不重叠所带来的读取收益与维护成本权衡。Yan Yan 指出，在持续写入场景下，热键或跨已有区间写入可能导致频繁重写和明显写放大，担心索引维护跟不上会使索引快速失效。当前提出了一种允许有限数量、可配置且自身有序的未合并 region file 的折中方案。</p>
+            <div class="key-points"><p><strong>@Yan Yan:</strong> 非重叠 region file 虽有利于读取，但热键和分散写入会造成较高维护成本与写放大，建议允许有限数量的有序未合并 region file，后续再合并。</p></div>
+            <p class="conclusion">尚未形成最终结论；初步方向是评估引入可配置的未合并有序 region file 机制，下一步可通过原型和基准测试验证其实际影响。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Iceberg Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
