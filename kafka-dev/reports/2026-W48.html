@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka 社区周报 | 2026-W48</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kafka 社区周报 | 2026-W48</h1>
+            <p class="date-range">2026-11-23 ~ 2026-11-29</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (5)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/v65vgxnrmkcxoh5ld1pdtlbhy3k3vm42">KIP-1376: Support setting TLS named groups</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/p70khq3hhw69wld13jfv58n0fvmxhktx">KIP-1405: Add partition-level DeleteRecords timeout metrics</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/wr7pbmmsyxhhwf7co6lxgch1w3d4s9by">KIP-1308: Extend Header API for Common Value Types</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/gj0b6or0hzpjxxky9ksp9p10qlx0fxv6">KIP-1322: Add metrics to Kraft that measure the number of fetch timeouts and election timeouts</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/cf79t6dpwcjgxz5h1sx3zo1pgoxpqo4d">KIP-1390: Add a tokenless login callback handler for SASL/OAUTHBEARER</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/pwmj24y4zh3mswyq4jkclwomjpzqfk7l">KIP-1246: Deprecate backdoor that allows clients to produce to internal topics</a></h3>
+            <p class="meta">5 条回复 · 6 位参与者</p>
+            <p class="summary">TaiJu Wu 发起 KIP-1246 讨论，提议弃用并移除客户端通过 client ID 后门向 Kafka 内部主题写入消息的机制。社区普遍认为该后门未文档化且存在安全风险，倾向于清理；但也有人担心它仍是修复内部主题损坏状态的重要手段。讨论焦点集中在移除时机、历史动机调查以及是否需要保留受控的恢复能力。</p>
+            <div class="key-points"><p><strong>@Chia-Ping Tsai:</strong> 该后门未文档化且 Kafka 自身不使用，建议在下个 minor 版本移除；若保留到 5.0，应在 KIP 中说明用户可临时通过 DENY ACL 阻止写入内部主题。</p>
+<p><strong>@Gaurav Narula:</strong> 应先调查该后门最初的设计动机和替代方案，并在 KIP 中补充说明；也可考虑保留该能力但要求更强授权，例如仅限超级用户。</p>
+<p><strong>@David Jacot:</strong> 向内部主题写入在故障恢复中很有用，甚至是修复损坏状态的唯一方式，建议先设计合适的替代方案，再移除后门。</p></div>
+            <p class="conclusion">目前尚未形成最终结论；下一步需要调查该后门的历史原因和恢复用途，评估是否在下个 minor 版本移除，并考虑提供受控替代方案或临时 ACL 缓解措施。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/t0dkm2pbstv3hdwocp99oc6qxxy8y1fg">KIP-1404: Per-Principal Remote Storage Fetch Metrics</a></h3>
+            <p class="meta">4 条回复 · 2 位参与者</p>
+            <p class="summary">社区讨论 KIP-1404，提议为远程（分层）存储读取新增按 principal 维度的可选 Broker 指标，并可扩展 topic 和 client-id。讨论进展集中在与 KIP-1267 的边界划分：KIP-1404 负责 Broker 侧读取身份与流量，KIP-1267 负责存储层成本与插件级指标。</p>
+            <div class="key-points"><p><strong>@Avishek Das:</strong> KIP-1404 新增默认关闭的远程存储读取指标，按认证 principal 创建，支持可选 topic/client-id，并通过 TTL 和 max.keys 控制指标基数。</p>
+<p><strong>@vaquar khan:</strong> 支持将 Broker 侧请求者身份指标与存储层成本归因分开，认为这能避免重复指标，并愿意对齐标签和命名。</p>
+<p><strong>@Avishek Das:</strong> 建议两个 KIP 保持独立但明确依赖，KIP-1404 先落地；KIP-1267 复用相同 tags、metric group、TTL/max.keys，并只补充存储层不可见指标。</p></div>
+            <p class="conclusion">初步共识是 KIP-1404 作为较小的 Broker 侧改动先行推进，不修改 RemoteStorageManager；存储层指标由 KIP-1267 后续修订承接。下一步是继续评审 KIP 和 PR，并对齐两个 KIP 的标签、命名、配置与基数限制。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/rc3qh52vwmv0gzf9d8vhlq22dywvy6d8">KIP-1395: Redelivery delay and backoff for share groups</a></h3>
+            <p class="meta">4 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1395 为 Kafka share groups 增加重投递延迟与退避机制展开，重点澄清延迟不持久化、领导切换影响、坏记录导致的吞吐限制和监控指标。作者已根据审阅意见多次更新 KIP，补充最坏情况说明、操作建议、抖动公式和被拒绝替代方案，评审意见基本解决。</p>
+            <div class="key-points"><p><strong>@Abhinav Dixit:</strong> 延迟设计为尽力而为且不持久化，以避免修改 __share_group_state 和相关 RPC；延迟记录仍占用锁限制，不能豁免，否则可能导致内存无界。</p>
+<p><strong>@Apoorv Mittal:</strong> 需要在 KIP 中明确单条坏记录在退避期间占用起始偏移并限制分区吞吐的场景，并建议记录客户端提供 retry-after 延迟的替代方案及拒绝原因。</p>
+<p><strong>@Sushant Mahajan:</strong> 关注文档结构、延迟计算与抖动说明，以及是否需要新增指标来识别因延迟导致的停顿；作者认为现有指标组合已足够。</p></div>
+            <p class="conclusion">初步结论是保留组级退避配置，不引入客户端提供的延迟提示；下一步是根据评审继续完善 KIP 文档并推进后续评审。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/rjg96zq5dffkpb1k90s41pmbcrg2oxo9">KIP-1407: Add sugar method "join" to KafkaFuture</a></h3>
+            <p class="meta">4 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1407 为 KafkaFuture 增加 join() 方法展开，该方法类似 get() 但仅抛出未检查异常，便于在 lambda 中调用。Lucy Liu 根据 Gaurav Narula 的建议更新了设计，将异常处理逻辑放入 KafkaFuture 默认实现中。该改进获得参与者认可，讨论趋于一致。</p>
+            <div class="key-points"><p><strong>@Lucy Liu:</strong> 提议为 KafkaFuture 增加 join()，避免在 lambda 中处理受检异常，并根据反馈更新设计，将异常解包逻辑集中在 KafkaFuture#join()。</p>
+<p><strong>@Andrew Schofield:</strong> 认为该 KIP 是有价值的改进。</p>
+<p><strong>@Gaurav Narula:</strong> 认为该改进对 KIP-1279 的 Admin Client 使用有帮助，并建议将异常处理放在默认实现中、补充被拒绝方案说明。</p></div>
+            <p class="conclusion">初步结论是采用更新后的默认实现方案，Gaurav Narula 表示认可；后续可按更新后的 KIP 继续推进实现与评审。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/8kovnrxcd7rbyoo5cxlf7p0j1p5mqggf">KIP-1398: Extending the client telemetry protocol</a></h3>
+            <p class="meta">3 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1398 扩展 Kafka 客户端遥测协议，重点包括指标优先级、客户端指标资源与订阅术语、关闭时最终遥测推送以及分片和 RPC 协议变更。评审者提出术语澄清、动态配置生效、计数器丢弃语义和关闭等待成本等问题，作者已据此更新 KIP 并采纳部分建议。</p>
+            <div class="key-points"><p><strong>@Andrew Schofield:</strong> 建议明确 client metrics resource、metric name 和 subscription 等术语，并担心客户端关闭时等待遥测上报会影响对关闭延迟敏感的用户。</p>
+<p><strong>@Nikita Shupletsov:</strong> 已修正术语和 RPC 说明，认为短生命周期客户端需要在关闭时尽力完成最终遥测推送，但终止请求本身价值有限；OTLP 优化仅在新版本请求中实现。</p>
+<p><strong>@Kaushik Raina:</strong> 建议将 TelemetryMaxParts 和 TelemetryMaxBytes 纳入 SubscriptionId 以便配置变更及时生效，并指出丢弃 delta 计数器会永久丢失该周期的增量。</p></div>
+            <p class="conclusion">KIP 已根据评审更新术语、协议变更、订阅标识和丢弃指标统计等内容；下一步仍需继续确定客户端关闭时遥测等待与最终推送的策略。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/5s34okm54s9hqvmg3c8xdml0jh31qsbm">Release manager for Apache Kafka 4.4.1</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">社区讨论 Apache Kafka 4.4.1 补丁版本的发布计划及发布经理人选。Sushant Mahajan 自荐担任发布经理，并获得多位成员支持。</p>
+            <div class="key-points"><p><strong>@Andrew Schofield:</strong> 提议启动 4.4.1 修复版本发布，建议在 4.5.0 发布准备前完成，并征集发布经理。</p>
+<p><strong>@Sushant Mahajan:</strong> 以 committer 身份自荐担任 Apache Kafka 4.4.1 的发布经理。</p>
+<p><strong>@Mickael Maison:</strong> 对 Sushant Mahajan 担任发布经理表示支持。</p></div>
+            <p class="conclusion">Sushant Mahajan 担任 4.4.1 发布经理已获得初步认可，下一步将推进 4.4.1 bugfix release，并尽量在 4.5.0 发布前完成。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/4fntg48f4tp0t63nw43hnyjtobsq2xms">KIP-1393: Container-based system tests with JUnit and Testcontainers</a></h3>
+            <p class="meta">3 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1393 使用 JUnit 与 Testcontainers 构建 Kafka 容器化系统测试，并逐步迁移或替代 Ducktape。Federico 认为 KIP 仍需补充迁移阶段、旧版本兼容、API、特性对比和测试校验等细节，Maroš 已据此更新示例、阶段、链接和对比表。当前方向认可新框架用于较新版本测试，但仍需澄清与 Ducktape 的长期关系、发布验证和部署能力差异。</p>
+            <div class="key-points"><p><strong>@Federico Valeri:</strong> KIP 需要补充三阶段迁移路线、旧 broker 兼容与最终退役 Ducktape 的说明，并完善 ClusterInstance API、特性对比表和故障注入示例。</p>
+<p><strong>@Maroš Orsák:</strong> 已根据反馈更新 KIP，说明测试可针对旧 Kafka 镜像运行并按版本跳过，ZK 相关测试暂留 Python，同时补充示例、阶段、链接和对比表。</p>
+<p><strong>@Federico Valeri:</strong> 仍需修正讨论链接和容器生命周期表述，补充 FIPS、替代镜像、部署灵活性、基准测试定位，并澄清过渡期发布验证需并行运行两个框架。</p></div>
+            <p class="conclusion">讨论已推动 KIP 更新，初步方向是分阶段采用 Testcontainers 系统测试并最终减少或替代 Ducktape；下一步是继续完善迁移路线、API 与对比表，并明确过渡期双框架运行和发布验证策略。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/rl193kf6rhotgrrtlswroxxm91b0mp6j">KIP-1311: Make Time/Timer public API</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1311 是否将 Time/Timer 暴露为公共 API，重点是在 Metrics 等场景中避免大规模重构和不必要的公共 API。社区评估了通过 Metrics.Internal 私有工厂保持 Time 内部化的方案，也讨论了 4.x 弃用、5.0 移除的迁移路径。目前倾向缩小范围，采用最小 Time 接口方案推进。</p>
+            <div class="key-points"><p><strong>@Chia-Ping Tsai:</strong> 提出通过 @InterfaceAudience.Private / Metrics.Internal 方式保持 Time 内部化，但后续认为范围过大，建议回到最小 Time 接口方案以推进讨论。</p>
+<p><strong>@Siddhartha Devineni:</strong> 认可 Metrics.Internal 方案，并建议在 4.x 先弃用接受 Time 的公共构造函数，5.0 移除并改用内部工厂方法。</p>
+<p><strong>@Sean Quah:</strong> 要求用 PR 演示 5.0 方案，重点确认该方案是否能保持 Time 内部并避免暴露不必要 API。</p></div>
+            <p class="conclusion">初步方向是回到 KIP 当前的最小 Time 接口方案，先解决 Metrics、KafkaMetric 和 OAuth retrievers，Streams 问题后续处理；若 Sean 和 Matthias 确认，Siddhartha 可发起投票。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/f6yhsz7zyb0lx27f5hofl1o5w60hqozm">KIP-1405: Add partition-level DeleteRecords timeout metrics</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">本次讨论围绕 KIP-1405 为 DeleteRecords 超时新增分区级指标，以解决当前 broker 级指标难以定位具体超时分区的问题。Chia-Ping 建议补充动机并确认 DelayedProduce 分区指标的清理机制。Doyeon 更新 KIP 并确认新指标将沿用相同清理点后，Chia-Ping 表示认可。</p>
+            <div class="key-points"><p><strong>@Doyeon Kim:</strong> 提议新增分区级 DeleteRecords 超时指标，因为现有 broker 级指标无法帮助定位具体发生超时的分区。</p>
+<p><strong>@Chia-Ping Tsai:</strong> 建议完善动机，指出响应中可见分区级错误但指标中不可见，并要求确认 DelayedProduce 分区指标是否会被清理。</p>
+<p><strong>@Doyeon Kim:</strong> 确认 DelayedProduce 分区指标会在 leader 切换或分区停止时清理，并提出 DelayedDeleteRecords 新指标采用相同清理点。</p></div>
+            <p class="conclusion">Chia-Ping 对更新后的 KIP 表示 LGTM，讨论初步达成一致，后续可按当前设计继续推进。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/c3z4jjgyosgrogk9zg7h9bzrzll4r64c">Apache kafka bugfix release 4.4.1</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 Apache Kafka 4.4.1 bugfix 版本的发布计划展开，重点是拟定代码冻结日期。发布经理提出 2026 年 12 月 16 日作为代码冻结日期，并征求是否因年底假期调整。多位社区成员表示支持，讨论进展顺利。</p>
+            <div class="key-points"><p><strong>@Sushant Mahajan:</strong> 作为 4.4.1 发布经理，分享发布计划并提议 2026 年 12 月 16 日代码冻结，同时欢迎因假期调整日期的建议。</p>
+<p><strong>@Andrew Schofield:</strong> 认为该日期合适，可留出时间收集 cherry-pick；即使假期导致投票变慢，也能在 4.5.0 全面启动前完成发布。</p>
+<p><strong>@Apoorv Mittal:</strong> 认可发布计划，表示 LGTM。</p></div>
+            <p class="conclusion">初步结论是社区倾向维持 2026 年 12 月 16 日代码冻结日期；下一步将按发布计划推进代码冻结、cherry-pick 汇总及后续投票发布流程。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (96)</h2>
+            
+    <p>本周新建 <strong>96</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在消费者组与 Streams 组的再平衡、协议升级和分配器相关问题，包括 classic/consumer group 转换、静态成员、group max size、assignor offload、sticky 分配异常，以及 Streams 缓存、任务恢复和 warm-up/standby 分配等。其次涉及 Broker 核心与 KRaft/ZK 迁移的稳定性修复，如 Produce 请求挂起、MetadataLoader 读取未提交数据、事务截断、Share RPC 鉴权和迁移驱动问题。此外还包括安全修复、测试与构建工程改进，例如 CVE 回移、SASL 重新登录、集成测试补充、文档和 CI/编码清理。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Kafka Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
