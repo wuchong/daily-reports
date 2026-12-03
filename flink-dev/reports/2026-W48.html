@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flink 社区周报 | 2026-W48</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flink 社区周报 | 2026-W48</h1>
+            <p class="date-range">2026-11-23 ~ 2026-11-29</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (11)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/74o93f3gsls12nkn0z4sont91jg7z4vw">Release flink-connector-aws v6.1.0, release candidate #1</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">Martijn Visser 提出 -1，原因是 flink-sql-connector-aws-kinesis-streams、-kinesis-firehose 和 -dynamodb 的 jar 中捆绑了 Netty 4.1.86，但未包含其内嵌第三方代码所需的 LICENSE 和 NOTICE 条目，存在许可证合规问题。</p></li>
+<li><a href="https://lists.apache.org/thread/xlnh55c2qop3kbqqjhwqop6v2dyk6zc9">Release flink-shaded 21.1, release candidate #1</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">无异议；Martijn Visser 投的是 +1，并未提出 -1。</p></li>
+<li><a href="https://lists.apache.org/thread/2kchl8ksdl0t2twqdc99fc4nw4cxjm9b">Release flink-shaded 20.1, release candidate #2</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/vgy4003csmzs56z9kdjd0cb0pogxnozt">Release 2.3.1, release candidate #3</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">未有人提出 -1；Ferenc Csaky 实际投的是 +1 (binding)，未提出异议。</p></li>
+<li><a href="https://lists.apache.org/thread/5ndk73548kt7sqskg9zrzl40qy6ywqph">Release 1.20.6, release candidate #4</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/43t1vcnto0ok2z5rc5yx8l95vjjor9cr">Release 2.2.2, release candidate #3</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/krx7jysxd5bj5qsknd0z2221n95xz50l">FLIP-610: Dynamic Ratelimit in Flink Source</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/w8qs0tkbhs62t60b6vsr7sffl2bwvdf4">FLIP-617: Add a Public REST Endpoint for Operator Coordinator Requests</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/826hk9x613zvzqcwfy2hr0vwswg9y96p">Release Apache Flink 2.3.1 PASSED</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/xxxnkom2z911lofvg3bns4vk80jdl1nl">Release Apache Flink 1.20.6 PASSED</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/1vyk1pn21tlygoyvkwswsv90z5ts8g0o">FLIP-613 : Remote Artifact Fetch for Session-Mode Job Submission</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/zwjt8dcd4rs6o7g10rn15mnrjrrh2nbd">FLINK-25672: FileSource enumerator remembers paths of all already processed files</a></h3>
+            <p class="meta">4 条回复 · 4 位参与者</p>
+            <p class="summary">讨论聚焦 FileSource enumerator 因记录所有已处理文件路径导致状态无界增长的问题。社区比较了基于 mtime、TTL 和按目录清单移除缺失路径等方案，并倾向于以完整 listing 为基础的清理机制。目前已形成初步方案并将进入 FLIP 与实现阶段。</p>
+            <div class="key-points"><p><strong>@Martijn Visser:</strong> 推荐方案 C：每次发现间隔列出目录树后，从状态中移除缺失的已处理路径；该方案不依赖 mtime/TTL，但同路径重建或移回可能重读，应作为 opt-in 引入。</p>
+<p><strong>@Yanquan Lv:</strong> 认为 A/B 约束更强，倾向 C，并建议连续多次扫描缺失后再移除以防误删；其已提供 PoC 可供参考实现。</p>
+<p><strong>@Sophia Izokun:</strong> 总结以 C 为主要机制、A 作为第二 opt-in、放弃 B，并计划先推进 FLINK-29757、提交 PR 并撰写 FLIP。</p></div>
+            <p class="conclusion">初步结论是采用 Option C 作为主要可选清理机制，Option B 撤回，Option A 作为补充选项；下一步是提交 FLINK-29757 PR、基于现有 PoC 起草 FLIP 并推进实现。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/8kqlf81q00rstsq5x7j986vltt4qyclf">Flink Kubernetes Operator: health probe behavior when a watched namespace cannot be served</a></h3>
+            <p class="meta">3 条回复 · 3 位参与者</p>
+            <p class="summary">讨论聚焦 Flink Kubernetes Operator 在部分被监听 namespace 无法服务时的健康探针行为，提出按 namespace 粒度判断健康状态，仅当所有 namespace 都无法服务时才让探针失败。社区总体认可该方向，并进一步讨论了通过事件、指标和告警提升故障可见性。</p>
+            <div class="key-points"><p><strong>@Dennis-Mircea Ciupitu:</strong> 建议按被监听 namespace 单独判断健康，报告不可服务的 namespace，弃用 startup.stop-on-informer-error，并避免运行时新增 namespace 失败导致无意义重启。</p>
+<p><strong>@Dale Lane:</strong> 支持方案，但关注故障可见性，建议增加 Kubernetes Event、状态条件或 PrometheusRule 示例，帮助管理员更容易发现问题。</p>
+<p><strong>@Gyula Fóra:</strong> 整体认可提案，但建议事件和错误日志应周期性触发或更新计数，避免单次记录被忽略。</p></div>
+            <p class="conclusion">初步共识是按 namespace 判定健康并增强可观测性；下一步将加入 operator Deployment 事件和 PrometheusRule 示例，并评估周期性事件/日志更新，暂不引入资源状态条件。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/w22hm6fj4r9h7w0jgswc4hydk73n06wp">Bump required Maven version from 3.8.6 to 3.10.2</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">讨论将 Flink 所需 Maven 版本升级到 3.10.2，以替代已 EOL 的旧版本，并为未来升级 Maven 4 做准备。发起人最初认为当前使用 Maven 3.8，随后确认 master 实际为 3.9.16，并更新了相关 JIRA。</p>
+            <div class="key-points"><p><strong>@Dejan Stojadinović:</strong> 自愿承担 Maven 版本升级工作，并建议保守处理 Maven 插件版本，仅在必要时升级。</p>
+<p><strong>@Dejan Stojadinović:</strong> 此次升级可作为未来 Maven 4 正式发布后进一步升级的过渡基础。</p>
+<p><strong>@Dejan Stojadinović:</strong> 确认当前 master 使用 Maven 3.9.16，已更新 FLINK-41784，并计划创建分支提交 PR。</p></div>
+            <p class="conclusion">下一步是继续推进 FLINK-41784，创建分支并提交 Maven 版本升级 PR；插件版本仅在必要时同步升级。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ncztn17wrsx0nx0thf25012lt8j7gjy2">FLIP-617: Support Pluggable REST Handler Extensions</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLIP-617 提出为 Flink JobManager REST 接口增加可插拔扩展机制，使独立组件可以注册自定义 REST 路由，而无需侵入 Flink 核心。该机制计划复用现有路由、版本、leader retrieval 和生命周期管理，并保持实验性且不影响现有端点。</p>
+            <div class="key-points"><p><strong>@Yunfeng Zhou:</strong> 当前新增 REST 操作需要修改 Flink 核心，独立组件只能 fork Flink 或将 API 耦合进核心，因此需要提供可插拔的集群级 REST Handler 扩展机制。</p>
+<p><strong>@Xuannan Su:</strong> 支持该提案，认为为 operator coordinator 请求提供稳定的 REST 端点是有意义的。</p></div>
+            <p class="conclusion">讨论已获得初步支持（+1），下一步是继续在社区征集反馈并推进 FLIP 完善。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/vjd24x0z4col01cp9ssfzto8psrfdz9l">FLIP-XXX: Dynamic Rate Limiting for FLIP-27 Source</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLIP-27 Source 动态限流中初始速率、最大速率及目标速率传播逻辑展开。Yanquan 指出设计文档中 initialRecordsPerSecond 可能未传递到 coordinator，导致首次限流行为不符合预期；Peter 确认 PoC 存在相关问题并提交了修正。</p>
+            <div class="key-points"><p><strong>@Yanquan Lv:</strong> initialRecordsPerSecond 未包含在 DynamicRateLimitParams 中，且吞吐上报和首次调整都发生在 checkpoint 后，可能导致初始速率未生效而首次广播 max。</p>
+<p><strong>@Peter Huang:</strong> 确认此前 PoC 实际使用 max-records-per-second 作为初始限制，initial 参数未在代码路径中真正使用。</p>
+<p><strong>@Peter Huang:</strong> 已修改为用 initialRecordsPerSecond 作为初始限制并以 max-records-per-second 作为上限，同时优化目标限流值在故障恢复和新作业启动时的传播时机。</p></div>
+            <p class="conclusion">初步结论是需要让初始限流配置真正生效并保持与运行时观测一致；下一步行动是继续审查和验证 PR #29627 中的实现与传播逻辑。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/qbcrx0z00spy00n4tpj8cp9qw2pyszrm">退订</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">该邮件仅为用户发起退订请求，不涉及 Flink 技术或社区议题讨论。邮件中没有其他参与者的回复或进一步进展。</p>
+            <div class="key-points"><p><strong>@fanjiaxing@hotmail.com:</strong> 请求退订邮件列表。</p></div>
+            <p class="conclusion">需按邮件列表退订流程处理，无其他后续讨论或行动。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/zm98wv4nztvfmjh6xkf67b5hyzz3clwm">Flink 2.4 Release Sync (27.11.2026)</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">Flink 2.4 发布同步讨论了内部 RC0 构建因遗留阻塞问题延迟，以及此前阻塞项的处理进展。多数问题已解决或调整出 2.4 发布范围，当前重点是确认并处理 RocksDB 性能回归。</p>
+            <div class="key-points"><p><strong>@Mika Naylor:</strong> 内部 RC0 构建因未解决的 blocker 延迟；S3 Native FileSystem Phase 2 修复和 Netty 许可证问题已解决。</p>
+<p><strong>@Zihao Chen:</strong> HistoryServer lazy loading 相关功能不再标记为 Flink 2.4 发布内容。</p>
+<p><strong>@Aleksandr Savonin:</strong> 改进了基准测试以更准确捕捉性能变化，并提交了性能优化 PR 以应对 RocksDB 性能回归。</p></div>
+            <p class="conclusion">下一步将与 PMC 运行 Nexmark 基准测试确认 RocksDB 性能回归，并继续推进性能优化；RC0 仍需等待该遗留问题解决。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/phn56p9kc8gdh8q158n01pdp7gmpqjdp">RocksDB MapState benchmark regression (FLINK-40584) resolution for Flink 2.4 release</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论聚焦 Flink 2.4 中 RocksDB MapState 变更引发的基准回归（FLINK-40584）是否可接受。Mika 完成 NexMark 对比测试，确认部分查询存在约 1.5%-5% 的性能下降，并定位到迭代器级开销；同时指出真实负载和含 tombstone 场景下该变更收益明显。</p>
+            <div class="key-points"><p><strong>@Mika Naylor:</strong> NexMark 测试显示变更导致 q20 约 5%、q9 约 3%、q4 约 2% 的下降，q20 开启 changelog 后约 1.5%，回归主要来自 per-iterator overhead；但真实负载未观察到下降，且 tombstone 场景收益显著。</p>
+<p><strong>@Yuan Mei:</strong> 虽然回归幅度较小，但每次调用开销可能在生产环境中被放大，建议先运行 NexMark 并在真实作业中验证影响，再谨慎决定是否纳入正式发布。</p></div>
+            <p class="conclusion">初步看，该变更在 NexMark 中暴露出小幅回归，但在真实负载和 tombstone 相关场景有明显收益；下一步需结合真实工作负载进一步评估，谨慎决定是否合入 Flink 2.4。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/c2j64gnlrm3og477wjxwnx8xjrlozcw0">FLIP-623: Java support policy</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLIP-623 的 Java 支持策略展开，重点是未来移除 JDK 11/17、仅支持最近两个 LTS，并评估对 flink-shaded、连接器和第三方库的影响。社区初步认可该方向，同时要求将 flink-shaded 和 connector 仓库纳入一致的 JDK 支持范围。</p>
+            <div class="key-points"><p><strong>@Martijn Visser:</strong> 同意 FLIP 应覆盖 flink-shaded，并认为 Flink connector 仓库也应遵循相同的 Java 支持策略，后续会更新 FLIP。</p>
+<p><strong>@Sergey Nuyanzin:</strong> 支持未来移除 JDK 11/17 并只支持最近两个 LTS，但指出 Jackson 等第三方库和 flink-shaded 的最低 JDK 版本需要同步考虑，建议 flink-shaded master 与 Flink 主仓库保持一致。</p>
+<p><strong>@Martijn Visser:</strong> 说明推荐版本应为最新稳定 LTS，并解释不支持最新非 LTS 会增加维护负担。</p></div>
+            <p class="conclusion">初步结论是保持支持最近两个 LTS、推荐最新稳定 LTS，并将 flink-shaded 与 Flink 主仓库的 JDK 支持范围对齐；下一步由 Martijn 更新 FLIP，补充 flink-shaded、connector 仓库和推荐版本说明。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/42q6v5pgbpm57sypfvvpxmxhtw5xhptd">[PR] [FLINK-41784][ci] Add maven 3.10.2 to ci docker image  [flink-ci-docker]</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">该讨论围绕 flink-ci-docker 镜像新增 Maven 3.10.2 展开，目的是配合 Flink 将 Maven 从 3.9.16 升级到 3.10.2，并避免 CI 任务重复下载 Maven。PR 已在 Dockerfile 的 MAVEN_WARM 中加入 3.10.2，同时保留仍在活跃分支使用的 3.8.6 和 3.9.16。</p>
+            <div class="key-points"><p><strong>@dejan2609:</strong> 在 base/Dockerfile 的 MAVEN_WARM 中添加 Maven 3.10.2 及其 SHA-256，使 CI 镜像可预下载该版本，避免每次 Flink CI 任务都重新下载。</p>
+<p><strong>@dejan2609:</strong> 保留 Maven 3.8.6 和 3.9.16，因为 release-1.20、release-2.2、release-2.3 和 release-2.4 等活跃分支仍在使用这些版本。</p>
+<p><strong>@dejan2609:</strong> 已本地验证 Maven Wrapper 对 3.10.2 的在线下载、校验和接受以及离线缓存路径，但未完整构建整个镜像；该变更会使镜像增加约 10MB。</p></div>
+            <p class="conclusion">初步方案是接受在 CI Docker 镜像中预热 Maven 3.10.2，并为该变更发布新的镜像 tag；后续需要完成 PR 审核、合并及新镜像构建/发布。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (125)</h2>
+            
+    <p>本周新建 <strong>125</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在 SQL/Table 函数与查询优化的问题修复，包括数值、时间、聚合、窗口和 changelog 处理等。同时涉及连接器与运行时/状态后端改进，如 KafkaSource、CDC SQLServer、ForSt、AdaptiveScheduler、快照清理及网络恢复。还包括大量工程化与文档工作，例如 JUnit5 迁移、构建与许可证治理、Kubernetes Operator 修复，以及函数文档新增和中文翻译。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Flink Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
