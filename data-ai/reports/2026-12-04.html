@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data+AI 全球日报 | 2026-12-04</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data+AI 全球日报 | 2026-12-04</h1>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="top-changes">
+            <h2>🔥 今日最重要的3个变化</h2>
+            <ol><li><strong>ClickHouse 切入 M365 身份安全实时检测</strong> — Petra Security 案例显示 ClickHouse Cloud 可用于高吞吐身份日志分析和秒级威胁检测，强化安全分析场景。</li><li><strong>ClickHouse 拓展签证运营实时分析</strong> — Atlys 将多管道整合到 ClickHouse Cloud，查询最高加速 28 倍，体现低延迟分析进入垂直业务运营。</li><li><strong>Postgres 实时进入分析平台成为竞争焦点</strong> — ClickHouse 对比 Snowflake 和 Databricks 的 WAL 数据链路，凸显事务数据新鲜度在实时数仓与湖仓竞争中的重要性。</li></ol>
+            <p class="judgment"><strong>总判断：</strong>今日行业信号集中在 ClickHouse 通过客户案例和技术内容强化实时分析定位，覆盖安全、签证运营和 Postgres CDC 场景；同时 vibe coding 讨论提醒 AI 降低开发门槛后，生产级软件和数据平台的价值仍取决于可靠性、治理与运维。</p>
+        </section>
+
+        <section class="top-signals">
+            <h2>📡 重要信号</h2>
+            
+    <article class="news-item">
+        <h3>ClickHouse Cloud 进入 M365 身份安全实时检测场景</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/petra-security-real-time-threat-detection-clickhouse-cloud">ClickHouse Blog</a></p>
+        <p class="date">2026-12-03</p>
+        <p class="summary">Petra Security 利用 ClickHouse Cloud 构建实时 Microsoft 365 账户入侵检测能力，在数秒内识别异常登录、令牌滥用和身份风险，保护数万家企业中的数百万身份。该案例强调安全分析平台需要高吞吐日志摄入、低延迟查询和实时告警能力，以应对身份安全事件的快速响应需求。</p>
+        <div class="impact">📊 数据平台影响：安全分析推动日志、身份事件和实时 OLAP 能力结合，ClickHouse Cloud 可借此切入安全数据湖与威胁检测场景。</div>
+    </article>
+    <article class="news-item">
+        <h3>ClickHouse Cloud 支撑签证运营实时分析</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/atlys-rebuilds-data-stack-on-clickhouse-cloud">ClickHouse Blog</a></p>
+        <p class="date">2026-12-03</p>
+        <p class="summary">Atlys 将五个数据管道整合到 ClickHouse Cloud，重构数据栈后分析查询最高加速 28 倍，使签证运营团队获得可靠实时答案。该案例显示旅行签证业务对跨系统运营指标、申请状态跟踪和实时决策的需求，低延迟分析可提升运营效率和客户体验。</p>
+        <div class="impact">📊 数据平台影响：运营分析场景正从批处理转向实时数仓，ClickHouse 通过整合管道降低架构复杂度，增强业务分析竞争力。</div>
+    </article>
+        </section>
+
+        <section class="product-tech">
+            <h2>💻 产品与技术</h2>
+            
+    <article class="news-item">
+        <h3>ClickHouse 解析 Postgres WAL 到 ClickHouse、Snowflake 与 Databricks 的分析链路</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/follow-the-wal-postgres-to-analytics">ClickHouse Blog</a></p>
+        <p class="date">2026-12-03</p>
+        <p class="summary">ClickHouse 通过跟踪 Postgres WAL 提交，解析事务数据如何进入 ClickHouse、Snowflake 和 Databricks，并比较各平台将新鲜事务数据用于分析的方式。内容聚焦 CDC、日志复制、数据新鲜度和查询可用性，是 Postgres 生态向实时分析延伸的技术参考。</p>
+        <div class="impact">📊 数据平台影响：Postgres CDC 是数据平台竞争关键，低延迟同步能力将影响实时数仓、湖仓和 AI 特征管道选型。</div>
+    </article>
+        </section>
+
+        <section class="people-views">
+            <h2>👤 人物与观点</h2>
+            
+    <article class="news-item">
+        <h3>ClickHouse 讨论 vibe coding 时代软件价值</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/vibe-coding-whats-the-point-of-software">ClickHouse Blog</a></p>
+        <p class="date">2026-12-04</p>
+        <p class="summary">Mike Shi 探讨在 vibe coding 降低软件开发门槛后，软件是否仍值得购买。文章认为生成式编码让原型和内部工具更容易构建，但生产环境可靠性、运维、安全、集成和长期维护仍决定软件价值。对数据与 AI 基础设施而言，快速生成代码不等于生产级平台，企业仍需要可观测性、性能、治理和支持。</p>
+        <div class="impact">📊 数据平台影响：AI 编码降低应用开发门槛，但生产级数据平台仍需强调可靠性、治理和运维，差异化将从功能转向工程化能力。</div>
+    </article>
+        </section>
+
+        <section class="analyst-insights">
+            <h2>📊 分析师洞察</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="watchlist">
+            <h2>👀 观察列表</h2>
+            
+    <article class="watchlist-item">
+        <h3>ClickHouse Cloud 在安全与身份分析场景扩张</h3>
+        <span class="status">待观察</span>
+        <p class="reason">Petra Security 案例展示低延迟日志、身份事件和威胁检测能力，但尚未形成明确行业产品化拐点。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>更多安全客户、合规认证或安全分析产品功能发布。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>Postgres 到分析平台的实时同步路线</h3>
+        <span class="status">待观察</span>
+        <p class="reason">ClickHouse 对比 Snowflake 和 Databricks，显示 CDC 和数据新鲜度正在成为数据平台竞争重点。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>官方连接器、延迟基准或企业级 CDC 方案发布。</p>
+    </article>
+        </section>
+
+        <section class="stock-analysis">
+            <h2>📈 股票分析</h2>
+            <p class="disclaimer">⚠️ 以下内容仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+            
+    <article class="stock-item">
+        <div class="stock-header">
+            <span class="ticker">SNOW</span>
+            <span class="company">Snowflake</span>
+            <span class="signal signal-neutral">⚪ 中性</span>
+        </div>
+        <p class="stock-summary">（仅供参考，不构成投资建议）ClickHouse 博客将 Snowflake 作为 Postgres 事务数据进入分析平台的对比对象之一，说明其在事务数据分析和数据共享生态中仍具位置；但本次内容无产品、订单或财务新增信号，对短期股价影响有限。</p>
+        <div class="stock-details">
+            <div class="catalysts">
+                <strong>🚀 催化剂</strong>
+                <ul><li>Postgres CDC 与实时数据摄入能力增强</li><li>企业将事务数据引入分析平台的需求增长</li></ul>
+            </div>
+            <div class="risks">
+                <strong>⚠️ 风险</strong>
+                <ul><li>ClickHouse 等实时分析引擎分流工作负载</li><li>数据平台价格竞争和同质化加剧</li></ul>
+            </div>
+        </div>
+    </article>
+        </section>
+
+        <footer>
+            <p>Generated by Data+AI Daily Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
