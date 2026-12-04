@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-03</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-03</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 35 新 Issues</div>
+            <div class="stat">✅ 7 关闭</div>
+            <div class="stat">✨ 7 新 PRs</div>
+            <div class="stat">🎉 8 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5489">PR #5489</a> [test] Wait for KV flush before ScanKv tests</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5480">PR #5480</a> [hotfix] Accept empty transactional IDs in Kafka Produce requests</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5477">PR #5477</a> [server] Preserve bucket rotation in replica fetches</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5468">PR #5468</a> [test] Stabilize enable Fluss without load procedure test</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5466">PR #5466</a> [server] Preserve offsets referenced by retained lake snapshots</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5453">Issue #5453</a> [test] Unstable test FlussAdminITCase.testGetKvSnapshot</h4>
+            <ul><li><span class="author">@hutiefang76</span>: I checked the Java 8/core failure in the linked CI log. For bucket 0, the returned files belong to…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5344">Issue #5344</a> [c++] Expose explicit consumer offset commits and restore</h4>
+            <ul><li><span class="author">@naivedogger</span>: ping @loserwang1024；@loserwang1024 Thanks for the review, and sorry for the confusion. I removed `d…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2752">Issue #2752</a> [server] KV tablet should not produce log via PRODUCE_LOG</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2713">Issue #2713</a> [metrics] Fix JMX metrics reporter startup issue</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2709">Issue #2709</a> [server] Adjust ZooKeeper session timeout to prevent ISR shrink before leader failover</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2399">Issue #2399</a> Add fluss-codegen module for runtime code generation</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2396">Issue #2396</a> [server] Support projection pushdown with field id in server side.</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li><li><span class="author">@leonardBang</span>: @；@loserwang1024 Do we still need this PR ？</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2386">Issue #2386</a> Fix unstable testListRebalanceProgress testcase</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2373">Issue #2373</a> [Client] Fail Log Scanner when table is dropped during scan</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2359">Issue #2359</a> [hotfix] Add missing authentication for CoordinatorService RPC calls</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2312">Issue #2312</a> Add assertions in CompactedKeyEncoderTest to maintain parity with Rust client test</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2290">Issue #2290</a> [helm] correct the internal listening address configuration for coordinator-server</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2289">Issue #2289</a> [hotfix] Move delta join  to common catalog and source ItCase.</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2263">Issue #2263</a> [auth] support kerberos authentication</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2183">Issue #2183</a> Support ViewFsPlugin</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2135">Issue #2135</a> [server] Reorganize the update mechanisms for logStartOffset, localStartOffset, and remoteLogStartOffset</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2126">Issue #2126</a> [server] support database level buckets limit</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2109">Issue #2109</a> [flink] Flink source support detect new buckets for existing table or partition</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1947">Issue #1947</a> [blog] feat: blogs postgres to fluss cdc pipeline</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1943">Issue #1943</a> Fix Javadoc link to `Table`.</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1926">Issue #1926</a> [lake] improve logging for lake tiering</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1877">Issue #1877</a> Numeric type widening converters</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1857">Issue #1857</a> [docs] Support HDFS as Remote Storage and Lake Warehouse for Quickstart</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1842">Issue #1842</a> [build] Add convergence check</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1839">Issue #1839</a> [hotfix][docs] Remove not related java11 profile info from ide-setup</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1836">Issue #1836</a> [build] Add support for jdk17 and jdk21 and add these jdks to CI</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1835">Issue #1835</a> [hotfix][tests] Speed up ArrayUtils#removeSet and intersection for empty and same arrays</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1833">Issue #1833</a> [test] add e2e test</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1822">Issue #1822</a> [common] Ensure consistency read and write among Compacted, Indexed and Arrow fields</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1807">Issue #1807</a> [flink] Lake table support listPartitions</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5451">Issue #5451</a> [common] Infer Variant shredding layouts from field statistics</h4>
+            <ul><li><span class="author">@swuferhong</span>: Thanks @loserwang1024. I agree that the writer should not have to coordinate statistics collection,…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5484">Issue #5484</a> [docs] Bring the published client SDK guides up to date</h4>
+            <ul><li><span class="author">@naivedogger</span>: @fresh-borzoni @loserwang1024 could you take a look when you have time? I’d appreciate a check on t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5462">Issue #5462</a> [helm] Support additional listeners with per-listener security</h4>
+            <ul><li><span class="author">@affo</span>: Thanks @polyzos, both points are addressed. 1. #5461 now lists the use cases: the Kafka-compatible…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5485">Issue #5485</a> [rpc] Support PEM certificate files for TLS</h4>
+            <ul><li><span class="author">@morazow</span>: I looked into how to implement this and would like some opinions before opening PR. In [FIP-29](htt…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5165">Issue #5165</a> [client] Report verified resume offsets for log decode errors</h4>
+            <ul><li><span class="author">@SteNicholas</span>: Thanks for the review, @fresh-borzoni! I've addressed all the comments and rebased onto the latest…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5343">Issue #5343</a> [rust][c++] Add automatic offset commits and group administration</h4>
+            <ul><li><span class="author">@naivedogger</span>: @loserwang1024 @fresh-borzoni Appreciate a review here, thanks! 🙏；@loserwang1024 I’ve addressed you…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5007">Issue #5007</a> [flink] Add embedded Flink runtime entrypoint for the tiering service</h4>
+            <ul><li><span class="author">@JandyTenedora</span>: Hi @fresh-borzoni , I've opened up a draft PR for the the image and chart, ready to begin review pr…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5493">Issue #5493</a> [rust][c++] Support multi-table log scanning</h4>
+            <ul><li><span class="author">@naivedogger</span>: @loserwang1024 @fresh-borzoni Appreciate a review here, thanks! 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/3038">Issue #3038</a> [docs] Fix website broken anchors</h4>
+            <ul><li><span class="author">@Yash200531</span>: Hi @wuchong, I'd like to work on this. I'll fix the 4 broken anchors in getting-started.md. Single-…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4761">Issue #4761</a> [client] Support explicit target buckets for append writes</h4>
+            <ul><li><span class="author">@fxbing</span>: > Since the stated use case is Fluss-to-Fluss replication, could we scope the public API changes to…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2033">Issue #2033</a> Use Apache mirror download links for faster binary downloads</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1996">Issue #1996</a> mask accessKeyId in logs using MaskedValue</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1982">Issue #1982</a> [server] Persist all non-sensitive lake properties into table options</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1971">Issue #1971</a> [docs] add an explanation for setting the configuration of kv.snapshot.interval to 0s</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1966">Issue #1966</a> [mvnw script] fix mvnw script error on macos</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1791">Issue #1791</a> [lake] Unified Testing for Lake Storage Union Read to Reduce Code Duplication</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1746">Issue #1746</a> Fix RemoteLogDownloaderTest#testPrefetchNum flaky error</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1724">Issue #1724</a> [client/flink] generate javadoc for public modules</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1723">Issue #1723</a> Update GH Issue template to add quick note about security vulnerabilities</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1717">Issue #1717</a> [server] Fix ReplicaFetcherThread keeps throwing UnknownServerException because of corrupt index file</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1655">Issue #1655</a> [metric] Add cluster_id tag for client metric group</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1631">Issue #1631</a> [kv] Implement tableDescriptor based RocksDB conf - WIP</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1628">Issue #1628</a> [docs] Refactor Java Client documentation for clarity and structure</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1171">Issue #1171</a> [test] TableChangeWatcherTest.testTableChanges is not stable</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1170">Issue #1170</a> [docs] Add docs for Google Cloud Storage (GCS) Filesystem</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1019">Issue #1019</a> Add log file rolling for maven test output</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/987">Issue #987</a> [hotfix] Remove residual tablePath in coordinatoContext when drop a partition table without any partition</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/899">Issue #899</a> [test] improve test coverage for com.alibaba.fluss.record</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5434">PR #5434</a> [docs] Document data.dirs and correct plugin classloader separators</h4>
+            <ul><li><span class="author">@zuston</span>: I suggest removing this option from the documentation since `data.dirs` is the recommended option.…</li><li><span class="author">@ChengbingLiu</span>: We may mark it as deprecated before removing it in a later release.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5344">PR #5344</a> [c++] Expose explicit consumer offset commits and restore</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we represent pending delivery as an actual cached poll result in the binding, rather than jus…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5343">PR #5343</a> [rust][c++] Add automatic offset commits and group administration</h4>
+            <ul><li><span class="author">@Copilot</span>: After a bucket-count change, `ListOffsets` can return `InvalidBucketRouting`, which requires a meta…</li><li><span class="author">@loserwang1024</span>: [P2] Preserve successful bucket offsets when another bucket needs a retry. `ListOffsetsResponse::of…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5466">PR #5466</a> [server] Preserve offsets referenced by retained lake snapshots</h4>
+            <ul><li><span class="author">@beryllw</span>: Could we return early after the ZooKeeper write if snapshotsToDiscard is empty? This would avoid sc…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5467">PR #5467</a> [common] Add lossless shredded Variant storage and reconstruction</h4>
+            <ul><li><span class="author">@loserwang1024</span>: **Align integer inference with exact-width shredding** Could we align this exact-type check with th…</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5510">#5510</a> [flink] Expose read-only secondary index virtual tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5509">#5509</a> [flink] Integrate secondary index lookup and read visibility <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5508">#5508</a> [flink] Declare and manage secondary indexes through the catalog <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5507">#5507</a> [client] Support global secondary index lookups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5506">#5506</a> [server] Drop secondary indexes online <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5505">#5505</a> [client] Bound effective prefix lookup candidates <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5504">#5504</a> [client] Support synchronous index watermark reads <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5503">#5503</a> [server] Acknowledge writes after synchronous index replication <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5502">#5502</a> [server] Schedule secondary index replication fairly <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5501">#5501</a> [server] Replicate main-table WAL changes to secondary indexes <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5500">#5500</a> [server] Recover index replication watermarks and retain source WAL <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5499">#5499</a> [server] Apply secondary index batches through PutIndex <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5498">#5498</a> [client] Discover secondary index metadata and routes <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5497">#5497</a> [server] Register and manage secondary index storage <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5496">#5496</a> [kv] Support partition-aware index storage <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5495">#5495</a> [kv] Support key-excluded KV values <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5494">#5494</a> [server] Lake tiering continues after cluster lakehouse is disabled <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/issues/5492">#5492</a> [rust][c++] Support manually assigned multi-table log scans <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5491">#5491</a> [test] Unstable test TabletServiceITCase.testScanKv_explicitClose <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5490">#5490</a> [rust] A dropped log scanner keeps its connections and buffers while a fetch gets no answer <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/issues/5488">#5488</a> [test] TabletServiceITCase.testScanKv_explicitClose can fail before opening the scanner <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/issues/5487">#5487</a> [rust] Support TLS and mTLS in the Rust client <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/issues/5486">#5486</a> [helm] Support TLS in the Helm chart <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/issues/5485">#5485</a> [rpc] Support PEM certificate files for TLS <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/issues/5483">#5483</a> [docs] Bring the published client SDK guides up to date <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5479">#5479</a> [server] Stale-epoch NotifyLeaderAndIsr rejection leaves a sole-ISR bucket without a leader <span class="author">@mcgrj</span> </li><li><a href="https://github.com/apache/fluss/issues/5478">#5478</a> [server] Coordinator sends tablet servers a LeaderAndIsr it failed to write to ZooKeeper <span class="author">@mcgrj</span> </li><li><a href="https://github.com/apache/fluss/issues/5476">#5476</a> [server] Replica fetches can starve buckets across tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5474">#5474</a> [kv] Support namespaced KV storage <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5473">#5473</a> [test] Unstable test LogFetcherTest.testSendFetchesRechecksFetchableBucketsAfterMetadataUpdate <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5472">#5472</a> [test] Unstable test EnableFlussOnLakeTableProcedureITCase.testEnableFlussWithTieringAndUnionRead <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5471">#5471</a> [test] Unstable test EnableFlussOnLakeTableProcedureITCase.testEnableWithoutLoad <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5469">#5469</a> [c++][python][elixir] Expose explicit consumer offset commits and restore <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5465">#5465</a> [Bug] Lake snapshot cleanup deletes offsets files still referenced in ZK <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/issues/5463">#5463</a> [docs] Flink cluster config procedure examples fail with named arguments <span class="author">@ChengbingLiu</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5493">#5493</a> [rust][c++] Support multi-table log scanning <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5484">#5484</a> [docs] Bring the published client SDK guides up to date <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5482">#5482</a> [server] Keep the leader when NotifyLeaderAndIsr is rejected as stale <span class="author">@mcgrj</span> </li><li><a href="https://github.com/apache/fluss/pull/5481">#5481</a> [server] Do not send unpersisted LeaderAndIsr after ISR removal fails <span class="author">@mcgrj</span> </li><li><a href="https://github.com/apache/fluss/pull/5475">#5475</a> [kv] Support namespaced KV storage <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5467">#5467</a> [common] Add lossless shredded Variant storage and reconstruction <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5464">#5464</a> [docs] Use positional arguments for Flink cluster config procedures <span class="author">@ChengbingLiu</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5488">#5488</a> [test] TabletServiceITCase.testScanKv_explicitClose can fail before opening the scanner <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/issues/5476">#5476</a> [server] Replica fetches can starve buckets across tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5469">#5469</a> [c++][python][elixir] Expose explicit consumer offset commits and restore <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5465">#5465</a> [Bug] Lake snapshot cleanup deletes offsets files still referenced in ZK <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/issues/5426">#5426</a> [common] Infer Variant shredding layouts from field statistics <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5342">#5342</a> [c++] Expose explicit consumer offset commits and restore <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5200">#5200</a> [rust] Add explicit consumer offset commits and restore <span class="author">@naivedogger</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5489">#5489</a> [test] Wait for KV flush before ScanKv tests <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/pull/5480">#5480</a> [hotfix] Accept empty transactional IDs in Kafka Produce requests <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/pull/5477">#5477</a> [server] Preserve bucket rotation in replica fetches <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5468">#5468</a> [test] Stabilize enable Fluss without load procedure test <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5466">#5466</a> [server] Preserve offsets referenced by retained lake snapshots <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5451">#5451</a> [common] Infer Variant shredding layouts from field statistics <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5344">#5344</a> [c++] Expose explicit consumer offset commits and restore <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5201">#5201</a> [rust] Add explicit consumer offset commits and restore <span class="author">@naivedogger</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
