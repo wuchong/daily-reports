@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluss 社区周报 | 2026-W48</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fluss 社区周报 | 2026-W48</h1>
+            <p class="date-range">2026-11-23 ~ 2026-11-29</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (2)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/wv4y8fcdz4goq86wkskstwwckybd5wlk">Fluss Community Call — Friday, November 27</a></li>
+<li><a href="https://lists.apache.org/thread/2yhct5j6py0fqs2ob4rrxoplgslz7l3w">Welcome Yang Zhang (Yohahaha) as a new Fluss committer</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (3)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/2hkvjl6fx1pmow5y9z03ym6t2mlj4snn">FIP-35: Support In-Place Promotion of Existing Paimon Tables to Datalake-Enabled Fluss Tables</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/6mw5oss9f9r0k8h6f9r7fpdhhmcj543v">FIP-62: Support tiering Fluss data to Delta Lake</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/zzny17m7sd3m43615pd4mydxmyc7lt3l">FIP-38: Global Secondary Index</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (9)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/5c6f5l3rw46njc3otps0mw9lbkqo0wqj">FIP-38: Global Secondary Index</a></h3>
+            <p class="meta">5 条回复 · 6 位参与者</p>
+            <p class="summary">讨论聚焦 FIP-38 全局二级索引中 Delta Join 的 SYNC_INDEX 一致性保证，以及 leader 切换后读取位点与索引可见性边界的恢复行为。Yang Wang 已更新 FIP，采纳按读者控制的 SYNC_INDEX 门控，并简化存储、进度同步、协议与可观测设计。社区成员普遍认可设计，倾向进入投票并在后续代码审查中完善实现细节。</p>
+            <div class="key-points"><p><strong>@Yang Wang:</strong> Delta Join 可通过 SYNC_INDEX 门控确保索引追上后再投递变更，并澄清故障恢复时 reader 应保留已 checkpoint 的 offset，等待 SYNC 可见性边界推进后继续读取。</p>
+<p><strong>@Zhe Wang:</strong> 提出 leader 切换后 SYNC 可见性边界落后于已 checkpoint offset 的场景，要求明确 reader 的抓取与等待行为。</p>
+<p><strong>@Anton Borisov:</strong> 认可更新后的设计，认为剩余 PoC 或实现缺口可在后续代码审查中继续验证。</p></div>
+            <p class="conclusion">设计已获得多位社区成员 +1，初步共识是进入投票流程；后续将在实现和代码审查中继续完善细节。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/s6x8f0kmyf2gqnqv5047w32np5swcczd">FIP-60: Extend Schema Evolution with Drop, Rename, Type Widening, and Nested Additions</a></h3>
+            <p class="meta">3 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 FIP-60 扩展 Fluss 模式演进（删除、重命名、类型扩展和嵌套新增）时，如何保证旧客户端、连接器与湖格式读取的兼容性。重点聚焦 GET_LAKE_SNAPSHOT 的版本准入、DDL 锁竞态，以及不同 Catalog 下的提交保护与恢复策略。</p>
+            <div class="key-points"><p><strong>@Anton Borisov:</strong> 认可 scan/lookup 规则和 DROP 迁移，主张对旧版 GET_LAKE_SNAPSHOT/客户端增加表级保护，避免 DROP 后重新 ADD 同名列导致误读旧数据；同时指出需关注 Lake-First 窗口、tiering 影响，以及不同 Catalog 在锁与恢复上的差异。</p>
+<p><strong>@Hongshun Wang:</strong> 先提出为表引入单调的 minLakeSnapshotApiVersion，在不兼容 DDL 前持久化版本要求以拒绝低版本读取；随后进一步讨论用显式 tableVersion（V1/V2）作为兼容边界，要求表升级到 V2 后才启用新的不兼容演进能力。</p></div>
+            <p class="conclusion">目前 scan/lookup 规则和 DROP 迁移部分已获得认可，兼容性控制方案正从 minLakeSnapshotApiVersion 转向讨论显式 tableVersion 升级机制。下一步需要确认版本元数据的可见性与拒绝路径、手动恢复操作流程，以及是否接受新表默认 V2 和单向升级带来的兼容影响。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/t3ck4r24xco28nfl4wvp25cnybvobqys">Apache Fluss 1.1 Release Timeline</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">社区围绕 Apache Fluss 1.1 发布时间展开讨论，核心是将原计划 2026 年 12 月的发布推迟到 2027 年 1 月，以确保 Iceberg Deletion Vectors、TLS 和二级索引等关键特性完成。多位参与者支持 1 月 15 日功能冻结和 1 月 25 日发布目标，release manager 将协调评审、验证和发布范围确认。</p>
+            <div class="key-points"><p><strong>@Giannis Polyzos:</strong> 提议将 Fluss 1.1 发布从 12 月推迟到 2027 年 1 月，理由是 Iceberg Deletion Vectors 和 TLS 是生产采用阻塞项，同时需要更多时间处理 1.1 milestone 中的开放问题并避开春节影响。</p>
+<p><strong>@Jark Wu:</strong> 支持延期和 1 月 15 日功能冻结，并强调二级索引是 1.1 的优先事项，因为它是实现通用 delta join 的基础。</p>
+<p><strong>@Nicholas Jiang:</strong> 支持 1 月 15 日功能冻结和 1 月 25 日发布目标，作为 1.1 release manager 将跟进 Iceberg Deletion Vectors、TLS 等关键特性，并评估 native Trino connector 等其他高影响特性是否纳入。</p></div>
+            <p class="conclusion">初步共识是将 Fluss 1.1 推迟至 2027 年 1 月发布，建议 1 月 15 日功能冻结、1 月 25 日发布；下一步由 release manager 跟进关键特性贡献者、协调评审与验证，并确认其他高影响特性的纳入范围。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/cjwryxf0p0l969to1rw4j669l9ozf569">FIP-XXX: Native S3 FileSystem</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Fluss 是否引入 Native S3 FileSystem，以摆脱 Hadoop 依赖。Muhammet 提供了 FIP 和基准测试，认为应尽早跟进 Flink 的 Hadoop-less 方向；Giannis 质疑性能收益有限、内存开销较高和维护成本，建议优先优化共享 Hadoop 模块。</p>
+            <div class="key-points"><p><strong>@Muhammet Orazov:</strong> 提出 Native S3 FileSystem 的主要动机是移除 Hadoop 依赖，并参考 Flink 社区相关方向，希望尽早推进。</p>
+<p><strong>@Giannis Polyzos:</strong> 基准显示原生方案与 S3A 基本持平但堆内存更高，且维护负担较大，建议先改进共享 Hadoop 模块，待有明确 S3 特性需求再考虑原生插件。</p>
+<p><strong>@Muhammet Orazov:</strong> 回应称原生包体积更小、部分写入和删除场景有收益，并将在 FIP 中增加 heap/disk 缓冲选项，同时承认需要进一步评估当前是否值得投入。</p></div>
+            <p class="conclusion">暂未形成最终结论；下一步是补充缓冲配置和基准细节、评估共享 Hadoop 模块方案及维护成本，再继续社区讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/65f91lzypwgbdlp4bxb7n6h94f866jvh">FIP-19: Multiple datalake formats in one cluster, chosen per table</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 FIP-19 支持在单个 Fluss 集群中配置多种 datalake 格式、并按表选择格式展开。审查方认可方案价值，但重点关注滚动升级、降级、默认格式、格式移除和 Paimon 导入等兼容性问题；提案人已回应并将更新设计文档。</p>
+            <div class="key-points"><p><strong>@Giannis Polyzos:</strong> 认可该功能方向，但指出需要在投票前讨论滚动升级、降级、无默认格式、移除格式、Paimon 导入和配置键等风险。</p>
+<p><strong>@Dharma Raghava Sai Shashank:</strong> 建议借助 FIP-68 的 feature level 机制防止在集群未完全升级前启用第二种 datalake 格式。</p>
+<p><strong>@Dharma Raghava Sai Shashank:</strong> 明确表使用非默认格式后不支持降级，并倾向于移除“多格式但无默认格式”的设计，要求配置 datalake.formats 时必须设置默认 datalake.format。</p></div>
+            <p class="conclusion">下一步将更新设计文档，补充升级顺序、降级限制和默认格式要求；若 FIP-68 尚未就绪，先通过文档说明升级顺序，后续再引入门控机制。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/4o9yombhvfwhrgkq0vcgchobtb9vv53g">FIP-31: Introduce Deletion Vectors to accelerate Primary Key Table Union Read over Iceberg</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 FIP-31 引入 Deletion Vectors，以加速主键表在 Iceberg 上的 Union Read。Anton 根据 Yuxia 的评审移除了 Paimon 专属接口和多余配置，简化了 round mask、读取与提交路径，并更新了 FIP 和设计文档。Yuxia 认可整体设计，同时建议进一步收敛 RPC 设计，通过共享 pinned-view 契约降低维护成本。</p>
+            <div class="key-points"><p><strong>@Anton Borisov:</strong> 采纳评审意见，移除 Paimon 专属接口和多余配置，保持共享组件格式中立，并简化 DV 写入、读取与提交路径。</p>
+<p><strong>@yuxia:</strong> 整体设计 LGTM，但建议谨慎扩展 RPC，尽量复用现有 ID 和存储约定，以减少契约维护成本。</p>
+<p><strong>@yuxia:</strong> 提议读取与 tiering 共享 PIN/FETCH/RELEASE 的固定视图契约，并倾向在 v1 保持简单，将 backlog 拆分等能力作为后续优化或已知限制。</p></div>
+            <p class="conclusion">FIP-31 设计基本获得认可，文档已根据评审意见更新；下一步重点是确认共享 PIN/FETCH/RELEASE RPC 契约、简化 v1 范围并明确相关限制。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/y6g628nrogzo3yr9ymw7w30zo87tg81w">FIP-62: Support tiering Fluss data to Delta Lake</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区围绕 FIP-62 支持将 Fluss 数据分层到 Delta Lake 的设计与实现展开讨论，重点确认了建表时对已有 Delta 表的空表校验以及阶段一功能实现。目前设计已根据反馈更新，PR #4944 包含日志表分层、联合读取和文档等完整阶段一内容。</p>
+            <div class="key-points"><p><strong>@Jaejun Lee:</strong> 已采纳建表时已有 Delta 表必须为空的约束，并在 PR #4944 中实现阶段一功能；同时补充依赖重定位说明。</p>
+<p><strong>@Anton Borisov:</strong> 认可设计并支持进入投票，建议在 FIP 中补充依赖说明，关注 Parquet、Jackson 等依赖在 Flink 作业中的潜在冲突。</p>
+<p><strong>@Zhe Wang:</strong> 指出删除 Fluss 表后遗留 Delta 表可能导致重建表读取旧数据或旧元数据，因此创建时应校验已有 Delta 表为空。</p></div>
+            <p class="conclusion">讨论基本收敛，Anton 支持进入投票；后续将推进 FIP-62 投票，剩余细节将在 PR #4944 的代码评审中处理。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/xplhnlmrktmz55xzcs5qgnc2skd860w1">[PR] Add flink-multi-window-aggregation example and repository index [fluss-examples]</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">社区讨论围绕 apache/fluss-examples 仓库的首个示例 PR 展开，新增根 README 索引和 flink-multi-window-aggregation 可运行示例。该示例演示利用 Fluss Primary Key Table 的 Aggregation Merge Engine 承担 Flink 多窗口 changelog 场景中的 keyed SUM 累加与状态存储，并提供与纯 Flink GroupAggregate 基线的对比验证。</p>
+            <div class="key-points"><p><strong>@platinumhamburg:</strong> 提交 PR #1，添加仓库索引和首个可运行示例，通过合成酒店数据展示 Fluss 作为 Flink 协处理器处理 SUM 累加和多窗口聚合的能力。</p>
+<p><strong>@platinumhamburg:</strong> 该 PR 与配套 fluss-blog PR 可并行评审，但应先合并示例 PR，以便博客发布前固定已验证的示例代码 commit SHA。</p></div>
+            <p class="conclusion">下一步是并行评审示例 PR 和配套博客 PR，并优先合并示例 PR，以便后续博客发布引用确定的代码版本。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/c105y0js8skp1phgrsjm216mrpn4fx2t">FIP-63: Batch Compression for the COMPACTED Log Format</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">邮件发起关于 FIP-63 的讨论，提议为 COMPACTED 日志格式增加批量压缩能力。方案引入新的 batch magic V3，通过属性位标识压缩编码，并支持 ZSTD/LZ4 压缩、协议兼容回退以及服务端校验。初步测试显示压缩可显著降低 COMPACTED 日志和 changelog 的磁盘占用。</p>
+            <div class="key-points"><p><strong>@Dionysis Stolis:</strong> 设计上不存储未压缩大小前缀，读取端按流式逐条解压；用批属性中的 3 位表示压缩编码，便于后续扩展。</p>
+<p><strong>@Dionysis Stolis:</strong> 引入统一的编解码字段和选项，弃用 ARROW 特有的压缩类型与选项，并通过 PRODUCE_LOG v2 / FETCH_LOG v1 实现新旧版本回退兼容。</p>
+<p><strong>@Dionysis Stolis:</strong> 压缩批会在 leader 端校验，解压后大小受 netty.server.max-request-size 限制；测试中 ZSTD 可显著降低磁盘占用。</p></div>
+            <p class="conclusion">目前处于社区讨论阶段，尚未形成最终结论；下一步是等待社区对 FIP-63 的设计、兼容性和压缩效果进行评审与反馈。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Fluss Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
