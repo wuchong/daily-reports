@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-06</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-06</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 8 新 Issues</div>
+            <div class="stat">✅ 4 关闭</div>
+            <div class="stat">✨ 4 新 PRs</div>
+            <div class="stat">🎉 3 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5410">PR #5410</a> 合并，限制 Rust 客户端等待远程存储凭证的时间，修复凭证获取失败可能导致远程读取挂起的问题（关联 <a href="https://github.com/apache/fluss/issues/5409">Issue #5409</a>）。</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5374">PR #5374</a> 合并，Flink tiering 表上报 coordinator epoch，修复协调器 leader 切换后 tiering 超时仅执行一次的问题（关联 <a href="https://github.com/apache/fluss/issues/5373">Issue #5373</a>）。</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5165">PR #5165</a> 合并，在日志解码错误中报告可验证的恢复偏移量，帮助客户端明确继续扫描的位置（关联 <a href="https://github.com/apache/fluss/issues/5037">Issue #5037</a>）。</li><li>✨ 新增 VARIANT 生态支持提案：<a href="https://github.com/apache/fluss/issues/5527">Issue #5527</a>、<a href="https://github.com/apache/fluss/issues/5526">Issue #5526</a>、<a href="https://github.com/apache/fluss/issues/5525">Issue #5525</a> 分别覆盖 Paimon 分层、Spark 4 与 Flink 2.2/2.3 原生读写。</li><li>✨ Kafka 生产者写入分区日志表能力开始推进：<a href="https://github.com/apache/fluss/issues/5524">Issue #5524</a> 与 <a href="https://github.com/apache/fluss/pull/5528">PR #5528</a>。</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5494">Issue #5494</a> [server] Lake tiering continues after cluster lakehouse is disabled</h4>
+            <ul><li><span class="author">@pbanakar</span>: 表示愿意处理该问题，并请求维护者将其分配给自己。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5130">Issue #5130</a> [client] Make Java lookupers thread-safe</h4>
+            <ul><li><span class="author">@wuchong</span>: 建议二级索引查询使用单线程执行器串联主键查询，以保持原有单线程约束。</li><li><span class="author">@platinumhamburg</span>: 确认方案可行，将保持单线程约束并转由 #5507 跟进，同时关闭本 issue。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5485">Issue #5485</a> [rpc] Support PEM certificate files for TLS</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: 支持仅采用 PKCS#8 的方案，建议复用现有校验与轮换机制，暂不引入自定义解析。</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4929">PR #4929</a> [kv] Enable prefix Bloom filters</h4>
+            <ul><li><span class="author">@polyzos</span>: 建议启动检查兼容 prefix，并关闭 whole-key、跳过默认桶键、减少日志、避免公共 API 变更。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5459">PR #5459</a> [rust] Retry transient failures during UnionRead partition discovery</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: 建议对所有可重试发现错误进行重试，并补充每分区超时重试测试。</li><li><span class="author">@naivedogger</span>: 已改用 is_retriable 处理发现错误，并新增回归测试，请求再次审查。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5268">PR #5268</a> [rust] Read only selected Arrow buffers from remote log files</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: 建议小于 64KB 的批次整批读取，避免多次小读取降低小批量性能。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5410">PR #5410</a> [rust] Bound waits for remote storage credentials</h4>
+            <ul><li><span class="author">@slfan1989</span>: 感谢评审，已提两个后续 issue：共享 token 管理与配置重试退避。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5374">PR #5374</a> [flink] Report tiering tables with the epoch of their coordinator</h4>
+            <ul><li><span class="author">@luoyuxia</span>: 指出 epoch 清理存在跨轮竞态，建议按轮次保存 coordinator epoch 并条件化清理。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5521">PR #5521</a> [kv] Expose RocksDB block-cache hit and miss metrics by block type</h4>
+            <ul><li><span class="author">@polyzos</span>: 请求维护者审查 RocksDB block-cache 命中/失败指标增强。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4845">PR #4845</a> [rpc] Measure synchronous request processing time</h4>
+            <ul><li><span class="author">@polyzos</span>: 已重基主线并补充 Kafka 请求耗时指标，避免指标异常影响 worker 线程。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5422">PR #5422</a> [release-1.0][lake/iceberg] Fix temporal literals in Iceberg filter push-down</h4>
+            <ul><li><span class="author">@Leondon9</span>: 请求重跑失败用例，称其对应已修复的 KV flush 竞态，且本回移仅改 Iceberg 模块。</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5527">#5527</a> [lake] Support VARIANT tiering and reads with Paimon <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5526">#5526</a> [spark] Support native VARIANT reads and writes in Spark 4 <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5525">#5525</a> [flink] Support native VARIANT reads and writes in Flink 2.2 and 2.3 <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5524">#5524</a> [kafka] Support Kafka producer writes to partitioned log tables <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/issues/5523">#5523</a> [rust] Make the security token renewal retry backoff configurable <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/issues/5522">#5522</a> [rust] Share a security token manager per connection <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/issues/5520">#5520</a> [metrics] Expose RocksDB block-cache hits and misses by block type <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/issues/5518">#5518</a> [common] Support nullable fields in compacted keys <span class="author">@platinumhamburg</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5528">#5528</a> [kafka] Support Kafka producer writes to partitioned log tables <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/pull/5521">#5521</a> [kv] Expose RocksDB block-cache hit and miss metrics by block type <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/pull/5519">#5519</a> [common] Support nullable fields in compacted keys <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5517">#5517</a> [server] Track deleted partition IDs in table metadata <span class="author">@platinumhamburg</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5409">#5409</a> [rust] Remote reads can hang when storage token acquisition fails <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/issues/5373">#5373</a> [flink] Tiering runs only once per tiering timeout after a coordinator leader switch <span class="author">@dhama-shashank-meesho</span> </li><li><a href="https://github.com/apache/fluss/issues/5130">#5130</a> [client] Make Java lookupers thread-safe <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5037">#5037</a> [client] A log decode error doesn't say where to resume the scan <span class="author">@fresh-borzoni</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5410">#5410</a> [rust] Bound waits for remote storage credentials <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/pull/5374">#5374</a> [flink] Report tiering tables with the epoch of their coordinator <span class="author">@dhama-shashank-meesho</span> </li><li><a href="https://github.com/apache/fluss/pull/5165">#5165</a> [client] Report verified resume offsets for log decode errors <span class="author">@SteNicholas</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
