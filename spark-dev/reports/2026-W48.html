@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark 社区周报 | 2026-W48</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Spark 社区周报 | 2026-W48</h1>
+            <p class="date-range">2026-11-23 ~ 2026-11-29</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (1)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/b6jnwbs0xzwjz9krkhgfkr0x88zbcpqo">[SPIP] Add the OBJECT data type</a> <span class="status passed">✅ 已通过</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/1tfsjf64nvg1m1pq6bsmhsy5wp1lgmhn">Optional support of Cloudpickle in Rust?</a></h3>
+            <p class="meta">6 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕是否将 Rust 版 Cloudpickle 作为可选支持引入 Spark，以及代码仓库归属和依赖维护风险。Hyukjin Kwon 表示该实现可提升反序列化性能并已通过 PySpark 测试，但尚未确定集成方式。Holden Karau 建议避免依赖个人维护项目，可联系原 cloudpickle 维护者或将其纳入 Spark 仓库。</p>
+            <div class="key-points"><p><strong>@Hyukjin Kwon:</strong> 开发了 Rust 版 Cloudpickle，反序列化最高可提升 50%，并通过 PySpark 测试，询问仓库放置和可选集成可行性。</p>
+<p><strong>@Holden Karau:</strong> 认可该工作，但建议避免依赖缺少持续维护保障的个人项目，可联系原 cloudpickle 维护者作为分支或纳入 Spark 仓库。</p>
+<p><strong>@Hyukjin Kwon:</strong> 曾向上游提交 issue 但担心造成维护负担，随后关闭 issue，表示需要重新考虑并提出更合适的方案。</p></div>
+            <p class="conclusion">暂无最终结论；下一步是 Hyukjin Kwon 重新设计可选集成方案，并在需要时与 cloudpickle/Spark 社区进一步沟通。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/dhvvzgd33zdwbxwk5vzfm7dr03mgh3ln">Release Apache Spark 4.0.6</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">社区讨论启动 Spark 4.0.6 作为 4.0 系列最终版本，并聚焦是否纳入 SPARK-60579 的 SPJ 错误结果修复。Uroš 建议等待修复数日，若能在 12 月 7 日前合入 branch-4.0 则纳入 4.0.6，否则按计划推进 RC1。Ammar 已提交 4.0 和 4.1 的修复 PR，Peter 认为该问题不是回归、不构成发布阻塞但愿意评审。</p>
+            <div class="key-points"><p><strong>@Uroš Bojanić:</strong> 确认 SPARK-60579 是真实错误结果问题，但仅影响两个 bucketing sorting 配置均开启的场景；建议有限等待修复，并在 12 月 7 日推进 RC1。</p>
+<p><strong>@Ammar Chalifah:</strong> 认为如果 4.0.6 是 4.0 系列最后一个版本，应包含 SPARK-60579 修复，并已提交针对 4.1 和 4.0 的 PR。</p>
+<p><strong>@Peter Toth:</strong> 认为该问题不是回归，不应视为发布阻塞；自己暂时无法处理，但愿意评审 Ammar 的修复。</p></div>
+            <p class="conclusion">下一步将有限等待 SPARK-60579 修复合入，若能在 12 月 7 日前进入 branch-4.0 则纳入 4.0.6；否则不无限期延迟发布，按计划推进 RC1。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/yj1w7q2sy6gvbc04rkxpwg0cslrp14l6">First Spark Community Sync</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">邮件讨论围绕首次 Spark 社区同步会议的发起、确认与召开。社区成员支持定期同步，会议于 2026 年 11 月 30 日举行，并提供了议程、会议链接、日历、纪要和录像。</p>
+            <div class="key-points"><p><strong>@huaxin gao:</strong> 发起并确认首次 Spark 社区同步会议，提供时间、会议链接、议程和社区日历，邀请大家参与并添加议题。</p>
+<p><strong>@Daniel Tenedorio:</strong> 支持社区同步会议，认为 Parquet 社区的类似实践已被证明有用。</p>
+<p><strong>@Xiao Li:</strong> 感谢参会并分享会议纪要，期待下一次社区同步会议。</p></div>
+            <p class="conclusion">首次 Spark 社区同步会议已成功举行；后续行动是查看纪要与录像，并继续组织和参加下一次社区同步会议。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/lhb4sgdb34fwp7q64dbywwktvt2k0jrn">SPIP: Add a VECTOR data type</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕为 Spark 新增 VECTOR(dimension, type) 数据类型，以支持稠密数值向量和嵌入场景。提案希望将维度纳入 schema、禁止 null/NaN/无限值、在写入时校验非法向量，并映射到 Parquet 的 FINITE_VECTOR。后续进一步讨论了与 MLlib VectorUDT 的低成本互操作方案。</p>
+            <div class="key-points"><p><strong>@Uros Stankovic:</strong> 提议新增 VECTOR 类型，相比 ARRAY<FLOAT> 将维度作为 schema 的一部分，并限制坐标不能为 null、NaN 或无限，以提升向量搜索和向量函数的数据完整性。</p>
+<p><strong>@Sem:</strong> 建议新增 MLlib 互操作子任务，基于 VECTOR 由 ArrayData 支持的实现，通过 to_sql_vector/from_sql_vector 等 Catalyst 表达式直接复用数组，避免经由 ARRAY 的往返转换和额外拷贝。</p>
+<p><strong>@Uros Stankovic:</strong> 认可 Sem 的方案，认为其能避免现有 array_to_vector/vector_to_array 路径带来的拷贝和 UDF 开销，并建议在 SPIP 批准后创建子任务实现。</p></div>
+            <p class="conclusion">初步共识是 VECTOR 类型应同时考虑与 MLlib 的高效互操作；下一步是在 SPIP 获批后，在 SPARK-58787 下创建子任务并实现相关转换函数。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/s2xxn1x50gvf7n2mo6615q6txhfkg7ns">[SPIP] AI Functions for Spark</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Spark 新增通用 AI Functions 的 SPIP 展开，重点推进 ai_query 之后的整体设计并征集社区意见。目前已建立设计文档和 JIRA，并计划在社区同步会讨论，但目标版本仍待定。</p>
+            <div class="key-points"><p><strong>@Holden Karau:</strong> 提出更通用的 AI Functions SPIP，邀请社区评论设计文档和 JIRA，并指出尚未确定该功能应面向 Spark 4.X 还是 5.X。</p>
+<p><strong>@Prashant Singh:</strong> 基于社区反馈，正在推进 Phase 0 API 签名、可插拔后端、并发控制、执行语义等设计，并已开始执行侧 POC。</p></div>
+            <p class="conclusion">初步方向是先落地 Phase 0 能力并优先支持 OpenAI 兼容端点；下一步将继续完善 API 与执行设计、更新文档并推进 POC，同时需要明确目标版本是 4.X 还是 5.X。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/zvv1mb1rh2ppd21k9d4s16zo0op620k5">SPARK-59138 PR review</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区围绕 SPARK-59138 的 PR 审查与合并进展展开讨论，重点是执行器丢失时保留可靠存储的 shuffle map 输出。作者多次提醒该 PR 已获批准，希望尽快合并，并说明其对 Celeborn 等外部 shuffle 服务场景的价值。</p>
+            <div class="key-points"><p><strong>@Venkatakrishnan Sowrirajan:</strong> SPARK-59138 及其后续 PR 可改善外部 shuffle 服务场景下执行器丢失时的 shuffle 数据处理，当前 PR 已获批准，希望尽快合并。</p>
+<p><strong>@James Willis:</strong> 不建议为同一个 PR 三次发送邮件到整个邮件列表，如需推进可直接单独联系 Wenchen。</p></div>
+            <p class="conclusion">初步结论是该 PR 已获批准，下一步是等待或推动合并；沟通上建议直接联系相关 reviewer/合并者，避免重复群发。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/nxqxrrw6skfp6olmqrv83xjk3pjhzc7n">[SPIP] Spark Connect Parallel Read Improvements via ADBC</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">本次讨论围绕通过 ADBC 改进 Spark Connect 并行读取的 SPIP，重点是消除 Spark Connect 读取链路中的瓶颈。该议题由原先较大的 Spark Connect 读取提案按建议拆分而来，发起人提供了设计文档供社区评审。</p>
+            <div class="key-points"><p><strong>@Holden Karau:</strong> 本提案聚焦于移除 Spark Connect 中的瓶颈，以更好支持并行读取等场景。</p>
+<p><strong>@Holden Karau:</strong> 已提供设计文档，供社区了解方案细节并继续讨论。</p>
+<p><strong>@Dongjoon:</strong> 建议将原提案拆分为两个独立议题，以便更聚焦讨论。</p></div>
+            <p class="conclusion">目前尚未形成明确结论；下一步是社区基于设计文档继续评审和讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/whkoknd15631rvlld5g5wzl06ygxhnz4">[SPIP] Spark Reading From Spark Connect</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">本次讨论聚焦被拆分后的 [SPIP] Spark Reading From Spark Connect 议题，并提供了设计文档。邮件说明该功能不强依赖 Spark Connect 的改进，也可以通过 Spark 会话之间的文件中转实现，但可能更慢。</p>
+            <div class="key-points"><p><strong>@Holden Karau:</strong> 本次 SPIP 仅讨论从 Spark Connect 读取数据的部分，已按此前要求从更大的 Spark Connect 改进讨论中拆分出来。</p>
+<p><strong>@Holden Karau:</strong> 该能力不严格依赖 Spark Connect 改进，可用中间文件在 Spark 会话间传递数据，但性能可能较差。</p></div>
+            <p class="conclusion">目前未给出最终结论；下一步是基于提供的设计文档继续推进 Spark Reading From Spark Connect 的讨论与实现方案。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/wtklwyknq3cw4llz0wsw3m1qbs7mdkk6">New merge script for back porting has landed!</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论介绍了 Spark 合并脚本新增的回移植（backport）功能。Committer 在 cherry-pick 变更到旧分支时可以选择创建 backport PR，而不是直接盲推。非 committer 可能会看到自己的代码被提交 backport PR，并被邀请参与审查。</p>
+            <div class="key-points"><p><strong>@Holden Karau:</strong> 新功能允许 committer 通过合并脚本创建 backport PR，提高回移植过程的可审查性；原作者仍保留归属，后续为通过测试而修改的人可能成为共同作者。</p>
+<p><strong>@Holden Karau:</strong> 该功能是可选的，由于会增加 CI 使用，文档变更或不太可能影响构建/测试的变更仍建议直接 cherry-pick。</p></div>
+            <p class="conclusion">该功能已上线，committer 可按需选择使用；后续行动是在需要更高审查保障的回移植场景中尝试，同时权衡 CI 资源消耗。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/w0sodkw45p3t4ckcxxnlzgv1f0614kvq">SPIP: Catalog-backed code-literal functions (SQL/Python) via catalog SPI + CRUD</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">Huaxin Gao 重启并修订了 Catalog-backed SQL Functions SPIP，使其基于现有 FunctionCatalog 并对齐 Iceberg UDF 规范。讨论重点包括先仅支持 SQL、将 Python 函数留到后续设计，以及第一阶段避免动态安装依赖。整体进展是方案已更新，准备在无反对意见时进入投票。</p>
+            <div class="key-points"><p><strong>@Huaxin Gao:</strong> 重启并修订 SPIP：当前仅支持 SQL 函数，复用现有 FunctionCatalog 的 loadFunction，并新增 create、replace、drop；函数元数据对齐 Iceberg UDF 规范。</p>
+<p><strong>@Huaxin Gao:</strong> Python 函数因运行时、依赖库和安全问题将作为后续 SPIP；第一阶段不做动态依赖安装，只校验运行时条件并快速失败。</p>
+<p><strong>@Holden Karau:</strong> 支持该提案，认为能替代公司内部全局函数的 hack；提出依赖是否可动态安装，但认可先以快速失败作为起步。</p></div>
+            <p class="conclusion">当前优先推进 SQL 函数，Python 支持和动态依赖安装留待后续；若无重大问题，Huaxin 计划下周发起投票。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Spark Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
