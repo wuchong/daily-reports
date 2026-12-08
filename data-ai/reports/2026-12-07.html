@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data+AI 全球日报 | 2026-12-07</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data+AI 全球日报 | 2026-12-07</h1>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="top-changes">
+            <h2>🔥 今日最重要的3个变化</h2>
+            <ol><li><strong>Redshift 企业身份治理增强</strong> — AWS 推出基于可信身份传播的 Redshift IAM 联合 SSO，降低企业数据仓库权限管理与审计复杂度。</li><li><strong>Graviton RG 成为 Redshift 降本新杠杆</strong> — Amazon 内部团队将 Redshift 从 RA3 迁移至 Graviton RG 节点后成本下降 30%，性能提升约 33%。</li><li><strong>AI Agent 深入数据平台运维</strong> — AWS 展示将 EMR 与 MWAA 故障排查经验编码为 DevOps Agent 技能，显著缩短数据管道根因分析时间。</li></ol>
+            <p class="judgment"><strong>总判断：</strong>今日信号全部来自 AWS，显示云厂商正围绕数据仓库、数据管道和消息队列持续进行工程化增强。重点方向是企业身份治理、成本优化和 AIOps，而非资本或政策事件。数据平台团队可重点关注存量架构优化、数据共享治理与自动化运维能力的落地。</p>
+        </section>
+
+        <section class="top-signals">
+            <h2>📡 重要信号</h2>
+            
+    <article class="news-item">
+        <h3>Amazon Redshift 支持基于可信身份传播的 IAM 联合单点登录</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/simplify-single-sign-on-to-amazon-redshift-with-trusted-identity-propagation-for-iam-federation/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-07</p>
+        <p class="summary">AWS 宣布 Amazon Redshift 支持通过现有 IAM 身份提供方（如 Okta、Microsoft Entra ID、Ping）进行单点登录，并采用可信身份传播机制。管理员只需在 IAM 中启用一次，用户即可以自身身份访问 Redshift，实现按用户审计、自动创建用户和基于组的访问控制，减少传统数据库用户映射和凭证管理负担。</p>
+        <div class="impact">📊 数据平台影响：该能力将企业统一身份治理延伸到 Redshift，有助于实现细粒度审计、最小权限访问和合规管理，降低多账户数据仓库权限运维复杂度。</div>
+    </article>
+    <article class="news-item">
+        <h3>Amazon 中央数据团队用 Graviton RG 节点降低 Redshift 成本并提升 SLA</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/amazons-central-data-team-lowers-redshift-costs-improves-slas-with-rg/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-07</p>
+        <p class="summary">AWS 披露 Amazon BDT-Content 团队将 14 个生产 Amazon Redshift 集群从 RA3 迁移到新的 Graviton-based RG 节点。在节点数量减少 30% 的情况下，多数作业运行速度提升约 33%，整体 Redshift 成本下降 30%，且无需修改查询或端点。该案例展示了 Graviton 在分析型工作负载中的性价比潜力。</p>
+        <div class="impact">📊 数据平台影响：该案例为数据平台提供了通过节点代际迁移实现降本增效的路径，可能推动更多企业评估 Graviton 架构在数据仓库场景中的成本与性能收益。</div>
+    </article>
+        </section>
+
+        <section class="product-tech">
+            <h2>💻 产品与技术</h2>
+            
+    <article class="news-item">
+        <h3>AWS 展示用自定义 DevOps Agent 技能加速 EMR 与 MWAA 故障排查</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/reduce-amazon-emr-and-amazon-mwaa-debugging-time-with-custom-agent-skills/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-07</p>
+        <p class="summary">AWS Big Data Blog 介绍如何为 Amazon EMR 和 Amazon MWAA 构建自定义 AWS DevOps Agent 技能，将团队常见故障模式编码为 SKILL.md 决策树，并部署到 Agent Space 进行验证。ZS Associates 使用自定义 MWAA 技能后，根因分析时间显著缩短，体现 AI Agent 在数据运维中的实用化方向。</p>
+        <div class="impact">📊 数据平台影响：数据平台运维可从人工排障转向知识沉淀与自动化诊断，降低 EMR/MWAA 运维门槛，改善数据管道可用性和 MTTR 指标。</div>
+    </article>
+    <article class="news-item">
+        <h3>Amazon Redshift Test Drive 新增 datashare 模式，帮助选择数据共享消费者配置</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/compare-data-sharing-consumer-configurations-with-amazon-redshift-test-drive/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-07</p>
+        <p class="summary">AWS 发布 Amazon Redshift Test Drive 的 datashare mode，作为 NodeConfigCompare 的一部分，可回放真实数据共享工作负载，并对多个 provisioned 和 serverless 消费者配置进行比较。此前数据共享消费者仓库选型和容量评估依赖经验，该功能可帮助用户基于真实负载选择更优成本与性能配置。</p>
+        <div class="impact">📊 数据平台影响：该功能有助于数据共享平台更科学地评估消费者仓库规模，降低过度配置和性能风险，促进跨团队、跨账户数据产品化交付。</div>
+    </article>
+    <article class="news-item">
+        <h3>AWS 发布私有 Amazon MQ for RabbitMQ 跨 Region 灾备架构指南</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/build-cross-region-disaster-recovery-for-private-amazon-mq-for-rabbitmq/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-07</p>
+        <p class="summary">AWS 博客介绍如何为没有公共端点的私有 Amazon MQ for RabbitMQ broker 建立跨 Region 灾备。方案采用 active-passive 架构，结合 Amazon MQ Private Networking、VPC Lattice、AWS RAM、RabbitMQ federation 和消息 TTL 策略，实现私有网络环境下的消息复制与故障切换。</p>
+        <div class="impact">📊 数据平台影响：对依赖消息队列的数据管道和事件驱动架构，该方案增强了私有连接下的跨区域韧性，降低消息丢失和灾备切换复杂度。</div>
+    </article>
+        </section>
+
+        <section class="people-views">
+            <h2>👤 人物与观点</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="analyst-insights">
+            <h2>📊 分析师洞察</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="watchlist">
+            <h2>👀 观察列表</h2>
+            
+    <article class="watchlist-item">
+        <h3>Amazon Redshift Graviton RG 节点外部采用情况</h3>
+        <span class="status">待观察</span>
+        <p class="reason">Amazon 内部案例显示 RG 节点可显著降低 Redshift 成本并提升性能，但外部客户真实采用率和复杂查询场景表现仍需验证。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>更多企业客户案例、TCO 对比数据或 AWS 官方性能基准更新。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>AWS DevOps Agent 在数据平台运维中的落地</h3>
+        <span class="status">待观察</span>
+        <p class="reason">将 EMR/MWAA 故障排查经验编码为 Agent 技能，可能成为数据工程运维自动化的重要方向，但生产环境可靠性和跨团队复用仍需验证。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>更多数据服务支持自定义 Agent 技能，或出现可量化的 MTTR 降低案例。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>Redshift 数据共享消费者配置自动化</h3>
+        <span class="status">待观察</span>
+        <p class="reason">datashare mode 可帮助企业评估数据共享消费者仓库配置，若广泛采用，将提升 Redshift 在多账户数据共享场景中的竞争力。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>企业级多账户数据共享落地案例或与其他云数据共享方案的对比评测。</p>
+    </article>
+        </section>
+
+        <section class="stock-analysis">
+            <h2>📈 股票分析</h2>
+            <p class="disclaimer">⚠️ 以下内容仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+            
+    <article class="stock-item">
+        <div class="stock-header">
+            <span class="ticker">AMZN</span>
+            <span class="company">Amazon</span>
+            <span class="signal signal-neutral">⚪ 中性</span>
+        </div>
+        <p class="stock-summary">AWS 持续强化 Redshift、EMR/MWAA 和消息服务的企业能力，提升数据平台粘性与成本优势。今日新闻更多体现产品竞争力增强，短期无直接财务催化。（仅供参考，不构成投资建议）</p>
+        <div class="stock-details">
+            <div class="catalysts">
+                <strong>🚀 催化剂</strong>
+                <ul><li>AWS 数据平台产品持续迭代</li><li>Graviton 成本优势案例外溢</li><li>企业数据治理和 AIOps 需求增长</li></ul>
+            </div>
+            <div class="risks">
+                <strong>⚠️ 风险</strong>
+                <ul><li>Snowflake、Databricks 等数据平台竞争加剧</li><li>客户对云数据仓库成本敏感度上升</li><li>企业迁移和采用周期可能较长</li></ul>
+            </div>
+        </div>
+    </article>
+        </section>
+
+        <footer>
+            <p>Generated by Data+AI Daily Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
