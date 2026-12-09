@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka 社区周报 | 2026-W49</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kafka 社区周报 | 2026-W49</h1>
+            <p class="date-range">2026-11-30 ~ 2026-12-06</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (6)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/cf79t6dpwcjgxz5h1sx3zo1pgoxpqo4d">KIP-1390: Add a tokenless login callback handler for SASL/OAUTHBEARER</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/z5so4093m1zhwhbj0thdhjhqxm2wo9md">KIP-1376: Support setting TLS named groups</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/n3fnmqsbb8ylj7ycf07wxbdcxh7x8j07">KIP-1308: Extend Header API for Common Value Types</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/rzt93z8whn03kosr9w0jodbdmb9zc231">KIP-1395: Redelivery delay and backoff for share groups</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/pyr5pycymj10yowqz8f37txy7h84ywmv">KIP-1342: Deprecate Authorizer#aclCount</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/6ryq7op5cmh3sc9jbj0j09z5qlpgp9hj">KIP-1322: Add metrics to Kraft that measure the number of fetch timeouts and election timeouts</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/btpsdk9b0pgm0x36pc4tp1jxnkcf2kyy">KIP-1407: Add sugar method "join" to KafkaFuture</a></h3>
+            <p class="meta">6 条回复 · 5 位参与者</p>
+            <p class="summary">社区讨论 KIP-1407，拟为 KafkaFuture 增加 join() 方法，使其像 get() 一样等待结果但只抛出未检查异常，便于在 lambda 等场景使用。讨论中提案人根据反馈更新了设计，将取消和异常解包逻辑放入 KafkaFuture 默认实现，并澄清 KafkaFuture 不面向外部继承。整体反馈积极，KIP 被认为对 Admin Client 和 KIP-1279 相关实现有价值，并已按意见完善文档。</p>
+            <div class="key-points"><p><strong>@Lucy Liu:</strong> 提出为 KafkaFuture 增加 join()，并根据反馈将异常处理内联到默认实现，同时移除外部子类表述并补充 Admin 结果类的相关简化。</p>
+<p><strong>@Gaurav Narula:</strong> 认可该改进对 KIP-1279 的 Admin Client 实现有用，建议将 catch/rethrow 逻辑放在 KafkaFuture 默认实现而非 KafkaFutureImpl 重写。</p>
+<p><strong>@Chia-Ping Tsai:</strong> 指出 KafkaFuture 不应由外部继承，建议删除外部子类描述，并利用 join() 简化 Admin 结果类中的 get() + try/catch 模式。</p></div>
+            <p class="conclusion">初步方向是将 join() 作为 KafkaFuture 的默认实现并处理 CompletionException/CancellationException，同时更新文档和 Admin 客户端相关调用；下一步可按修订后的 KIP 继续推进实现与后续流程。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/rkdg04bj71ox2bq6bsstpfrlzn0dgo0t">KIP-1399: Store the start offsets of share partitions being initialized</a></h3>
+            <p class="meta">5 条回复 · 4 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1399 是否需要在 share 分区初始化重试期间持久化起始 offset，以避免 latest 语义下重试导致 offset 被重置。Apoorv 提出可通过不存储状态的判定规则修复多数问题并提交 PR，TaiJu 认可其重试处理但指出关键分歧是首次初始化未完成时新增分区应从 0 开始还是遵循 share.auto.offset.reset。</p>
+            <div class="key-points"><p><strong>@TaiJu Wu:</strong> 提出 KIP-1399，主张存储正在初始化的 share 分区起始 offset，以解决初始化重试时起始 offset 可能变化或被重置的问题，并表示若采用替代方案可撤回 KIP。</p>
+<p><strong>@Apoorv Mittal:</strong> 质疑是否必须存储状态，提出只有当 topic 至少有一个已初始化分区时才视为 known，以稳定返回 0/-1，并提供 PR 24500；认为首次初始化期间新增分区可遵循 reset 策略。</p>
+<p><strong>@Andrew Schofield:</strong> 认为 KIP 识别了需要修复的场景：在 share.auto.offset.reset=latest 下重试初始化不应把已有记录的分区重置到 0，持久化首次初始化时的最新 offset 是一种可行方案。</p></div>
+            <p class="conclusion">初步结论是问题确实需要修复，但是否需要 KIP-1399 取决于首次初始化期间新增分区的语义选择；下一步需确认该行为，若选择 Apoorv 的无状态方案，TaiJu 可能撤回 KIP 并转向评审 PR 24500。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/srv44c59x7jnw50l4zzlpjfc0yld55ck">KIP-1403: Add GROUP_TYPE_INCOMPATIBLE and GROUP_STATE_TOO_LARGE error codes</a></h3>
+            <p class="meta">5 条回复 · 3 位参与者</p>
+            <p class="summary">本次讨论围绕 KIP-1403 新增 GROUP_TYPE_INCOMPATIBLE 和 GROUP_STATE_TOO_LARGE 两个错误码，以更准确地表达组类型不兼容和组状态过大的失败场景。Dongnuo 根据 David 和 Lianet 的反馈多轮更新了 KIP，扩展了经典协议、Share/Streams 心跳等 API 的错误返回，并调整客户端致命/可重试行为。目前仍遗留 assignment offloading 场景下如何向客户端传递 GROUP_STATE_TOO_LARGE 的问题。</p>
+            <div class="key-points"><p><strong>@David Jacot:</strong> 建议将新错误码纳入经典协议并补充动机，Heartbeat 遇到 GROUP_STATE_TOO_LARGE 不应静默重试，同时明确各客户端的可重试/致命语义，并覆盖 Share/Streams 等 API。</p>
+<p><strong>@Dongnuo Lyu:</strong> 已更新 KIP，使 JoinGroup、ShareGroupHeartbeat、StreamsGroupHeartbeat 等返回相应错误，并调整客户端处理；但 offloading 下错误难以精确通知客户端。</p>
+<p><strong>@Lianet Magrans:</strong> 关注 assignment offloading、成员被 fenced 和 leave 过大时错误如何触达客户端，以及不同消费者处理差异，提示避免不一致和不可恢复行为。</p></div>
+            <p class="conclusion">KIP 已根据反馈更新并趋向一致，但尚未完全收敛；下一步需要决定 offloading 场景是否引入额外状态来返回 GROUP_STATE_TOO_LARGE，并为 coordinator 追加失败重复重试问题创建独立 ticket。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/45gzzj3jkd23wnfzqb4bxkkq7kkdpqzo">KIP-1395: Redelivery delay and backoff for share groups</a></h3>
+            <p class="meta">4 条回复 · 3 位参与者</p>
+            <p class="summary">社区讨论 KIP-1395 为 Kafka share groups 增加重投递延迟与退避机制，以减少失败记录造成的无效重试并控制重投递节奏。作者已根据审阅意见更新 KIP，明确单条记录持续失败对起始偏移、锁数量和吞吐的影响，并补充延迟计算公式、抖动说明和指标使用指导。</p>
+            <div class="key-points"><p><strong>@Abhinav Dixit:</strong> 失败记录的延迟会占用锁资源并限制吞吐，永久错误应由消费者 reject；消费者自定义等待因需要新 API 和 RPC 变更，被列为拒绝的替代方案。</p>
+<p><strong>@Apoorv Mittal:</strong> 认可总体方向，但要求 KIP 更明确单条记录反复失败时阻塞起始偏移、限制分区吞吐的最坏情况，并补充永久错误处理建议。</p>
+<p><strong>@Sushant Mahajan:</strong> 关注 KIP 结构、延迟公式、抖动语义以及是否需要新增指标；作者回应已补充公式，并认为现有 InFlightMessageCount 和 RedeliveryDelayedRecordCount 足以识别延迟导致的停滞。</p></div>
+            <p class="conclusion">多数审阅意见已通过更新 KIP 得到解决；锁超时后原持有者的迟到确认仍会被拒绝。下一步是基于更新后的 KIP 继续审阅并推进后续流程。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/zmnrjknqykhv48vz50yl1b7h9ctpofv5">KIP-1246: Deprecate backdoor that allows clients to produce to internal topics</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1246 是否移除客户端通过 client ID 后门写入 Kafka 内部 topic 的能力。社区认可移除后门，但担心故障恢复场景仍需手动写入内部 topic。当前进展是暂缓立即移除，改为保留到 5.0 并研究正式替代机制。</p>
+            <div class="key-points"><p><strong>@Sean Quah:</strong> 需要保留管理员手动写入内部 topic 的能力，以便在 coordinator 加载失败等故障时恢复 __consumer_offsets。</p>
+<p><strong>@Andrew Schofield:</strong> 应通过正式授权的 RPC/API 替代后门，例如 share-group state topic 的 WriteShareGroupState。</p>
+<p><strong>@David Jacot:</strong> 若内部 topic 数据损坏导致状态机无法加载，现有 RPC 可能不可用，因此需要能绕过状态机修改分区数据的机制。</p></div>
+            <p class="conclusion">TaiJu Wu 决定将后门保留到 5.0，KIP 中补充通过 DENY ACL 阻止写入内部 topic 的方法；5.0 前将另开 KIP 讨论替代方案，如 replay 跳过坏记录或专用 API。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ddj1sd0rmotqgj69hj8w7kv55jv9tjgb">KIP-1415: Symmetric reconciliation in the consumer rebalance protocol</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1415 在消费者重平衡协议中引入对称协调，使协调者等待成员确认新分配分区，避免分区在未确认前被转移。与会者总体认可方向，但关注权限不足、无法解析分区、目标分配语义、降级流程和可观测性等边界情况。目前仍处于澄清细节阶段。</p>
+            <div class="key-points"><p><strong>@David Jacot:</strong> 提出 KIP-1415：协调者需等待成员确认新分配分区，未确认分区不能转给其他成员，长期不确认的成员将在超时后被隔离；变更由新的 group.version 控制。</p>
+<p><strong>@Dongnuo Lyu:</strong> 指出无权限成员可能因无法报告分区而反复被隔离，建议结合 KIP-1412 修复；并建议在降级流程中暴露 group-version 计数，防止不安全降级。</p>
+<p><strong>@Sanghyeok An:</strong> 建议澄清“current target”语义和超时字段含义，并在 Describe 中展示未确认分配，以便定位阻塞分区转移的成员。</p></div>
+            <p class="conclusion">暂未形成最终结论；下一步是作者根据反馈修订 KIP，澄清 target 语义、超时字段、Describe 可观测性、降级指标和 Streams 适配规则后继续讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/o5n2q4fnoqw5mqt559fy0kt5pzhkw2fo">KIP-1325: Add restore.buffered.records.per.partition new streams config - restore path</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">社区讨论 KIP-1325 是否通过新增 restore.buffered.records.per.partition 配置限制 Streams restore 缓冲。调查后发现 restore buffer 无限增长实际是历史变更和测试覆盖缺失导致的回归问题，而非需要新配置解决。最终社区决定放弃该 KIP，转而修复回归。</p>
+            <div class="key-points"><p><strong>@Eric Chang:</strong> 在实现和排查 restore buffer 时发现缓冲增长与任务类型及 changelog 来源有关，并推动定位问题根因。</p>
+<p><strong>@Matthias J. Sax:</strong> 认为 KIP-1325 应被废弃，因为问题本质是回归 bug，并梳理了多次历史变更导致暂停机制和测试覆盖丢失的过程。</p>
+<p><strong>@Muralidhar Basani:</strong> 确认已废弃 KIP-1325，并认可 Eric 的调查帮助社区发现回归问题。</p></div>
+            <p class="conclusion">KIP-1325 被废弃；后续通过回归修复（如 KAFKA-21276 / PR #23815）解决 restore buffer 问题，用户无需新增配置。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/14dblyro82zhk7c1j4pzp9ngznotqx6v">KIP-1401: Log divergence detection for share groups</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">社区围绕 KIP-1401 展开讨论，该提案让 share coordinator 保存最后写入状态的 leader epoch，以便新 leader 检测日志分叉并修正状态。初步评审认为方案方向可行，尤其认可通过新 feature version 控制增强行为以处理 unclean leader election。目前作者已根据初始意见修改文档，讨论仍在继续深入。</p>
+            <div class="key-points"><p><strong>@Apoorv Mittal:</strong> 提出 KIP-1401：由 share coordinator 记录最后写入状态的 leader epoch，帮助新 leader 定位日志分叉并在投递记录前修正状态；同时表示已处理初始评审意见。</p>
+<p><strong>@Andrew Schofield:</strong> 初步认可方案，认为需要处理 unclean leader election，支持用新 feature version 门控增强行为；建议在 KIP 中加入讨论链接并改进示例中的缩写。</p>
+<p><strong>@Jun Rao:</strong> 提出需补充关键细节：提升 LeaderEpoch 的记录应携带现有 WriteLeaderEpoch，明确 replace write 的 DeliveryCompleteCount 行为、DLQ 处理顺序以及 share.version 3 的依赖。</p></div>
+            <p class="conclusion">当前形成初步共识：方案方向可行且应通过版本门控。下一步是作者继续完善 KIP 中关于 WriteLeaderEpoch、DeliveryCompleteCount、DLQ 和版本依赖等细节，社区将继续深入评审。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/wng19lrd4ob91l6hokmjv28ddnbpw3ws">KIP-1410 : Mark JsonConverter as Public API</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">社区围绕 KIP-1410 讨论将 JsonConverter 标记为 Kafka 公共 API 的方案，重点涉及注解定义、方法可见性和 Javadoc 说明。提案人已根据反馈更新 KIP，讨论仍聚焦如何在不破坏用户的前提下界定公共 API 范围。</p>
+            <div class="key-points"><p><strong>@Andrew Schofield:</strong> 支持提供公共 Json(De)Serializer，但不应作为 Kafka Connect 的一部分，也不应纳入当前 KIP；同时需要调整 InterfaceStability/InterfaceAudience 注解以支持方法级私有标记。</p>
+<p><strong>@Ashwin:</strong> 已在 KIP 中补充 InterfaceAudience 和检查器变更，并说明标记为 private 的方法仍会出现在 Javadoc 中，但会注明不属于公共 API 且可能变更。</p>
+<p><strong>@Chris Egerton:</strong> 建议将 asJsonSchema/asConnectSchema 降为 private 或 package-private 以避免方法级注解，但需评估对现有用户的兼容性影响。</p></div>
+            <p class="conclusion">初步方向是继续完善 KIP 并评估方法可见性调整的兼容性影响，尚未形成最终结论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/3otn4yfydx1lqtmwovs4vjcbhhlbf581">Apache Kafka 4.2.3 and 4.3.3 releases</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">社区讨论提议发布 Apache Kafka 4.2.3 和 4.3.3 两个 bug fix 版本，以包含近期累积修复，并发布修复 CVE-2026-114938（Java4Shell）的 JRE Docker 镜像。目前提议已得到两位候选发布经理确认，正在征求社区意见。</p>
+            <div class="key-points"><p><strong>@Chia-Ping Tsai:</strong> 提议发布 Kafka 4.2.3 和 4.3.3，并指定 Omnia Ibrahim 和 Jiunn-Yang 分别担任两个版本的发布经理。</p>
+<p><strong>@Omnia Ibrahim:</strong> 确认愿意担任 Kafka 4.2.3 的发布经理。</p>
+<p><strong>@Jiunn-Yang:</strong> 确认愿意担任 Kafka 4.3.3 的发布经理。</p></div>
+            <p class="conclusion">初步共识是推进 4.2.3 和 4.3.3 修复版本发布，发布经理已确认；下一步是等待社区反馈并由 RM 推进后续发布流程。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (119)</h2>
+            
+    <p>本周新建 <strong>119</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在消费者组与协调器相关的修复和协议演进，涵盖经典组升级、静态成员再平衡、消费组/共享组状态管理、Streams rebalance 及相关错误码完善。其次涉及 Kafka Streams、Connect 和客户端的稳定性与正确性改进，包括任务失败重启、offset 重置丢失、事务异常处理、状态存储结果错误、工具脚本和文档修复。还包括遥测与 RPC 行为修正、协议字段清理、消费端解码和拉取性能优化、安全依赖升级，以及 KRaft、Broker 日志恢复、测试稳定性和代码清理等基础设施工作。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Kafka Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
