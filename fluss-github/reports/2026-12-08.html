@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-08</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-08</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 11 新 Issues</div>
+            <div class="stat">✅ 4 关闭</div>
+            <div class="stat">✨ 10 新 PRs</div>
+            <div class="stat">🎉 7 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5551">PR #5551</a> [docs] Fix stop command and unknown key in graceful shutdown guide</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5550">PR #5550</a> [docs] Fix Gravitino Iceberg AWS bundle download URL</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5545">PR #5545</a> [rpc] Support PEM certificate files for TLS</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5535">PR #5535</a> [client] Make Netty Arrow direct-memory allocation opt-in</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5519">PR #5519</a> [common] Add a dedicated nullable Compacted key codec</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5536">Issue #5536</a> [Feature] Support an input changelog producer for CDC ingestion</h4>
+            <ul><li><span class="author">@luoyuxia</span>: cc @platinumhamburg</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5237">Issue #5237</a> [client][server] Support predicate pushdown for partition listing</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: Hey @polyzos @loserwang1024 are we good to merge?</li><li><span class="author">@polyzos</span>: @yangshangqing95 since there is no new update here, I'm merging this 👍</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5514">Issue #5514</a> [rust] Abort a dropped log scanner's fetch tasks</h4>
+            <ul><li><span class="author">@seokjin0414</span>: Thanks! Rebased and dropped the `credentials.rs` change, since #5410 already stops the token reques…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2917">Issue #2917</a> [server] Add retract support for Aggregation Merge Engine</h4>
+            <ul><li><span class="author">@polyzos</span>: Thanks @platinumhamburg, the shared projection fix looks good. The materializer check now applies t…</li><li><span class="author">@platinumhamburg</span>: > Thanks @platinumhamburg, the shared projection fix looks good. > > The materializer check now app…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5288">Issue #5288</a> [lake] Keep a bucket's lake splits in write order for union read</h4>
+            <ul><li><span class="author">@jaimelopez89</span>: Rebased on top of current main to address merge conflicts. Apparently a few things needed touching…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5077">Issue #5077</a> [lake/iceberg] Union read returns a bucket's lake data out of write order</h4>
+            <ul><li><span class="author">@luoyuxia</span>: I consider this expected behavior under the current union-read semantics: we do not guarantee the r…</li><li><span class="author">@jaimelopez89</span>: Thanks @luoyuxia, I agree with a lot of this. Union read doesn't guarantee the order of the lake pa…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5485">Issue #5485</a> [rpc] Support PEM certificate files for TLS</h4>
+            <ul><li><span class="author">@polyzos</span>: Thanks @morazow, this is a clear write-up. I agree with @fresh-borzoni on all three points: Option…</li><li><span class="author">@morazow</span>: Thanks for your feedback @fresh-borzoni , @polyzos 🤝 Agreed, I am going to prepare a PR soon.</li><li><span class="author">@affo</span>: Thanks @morazow ! Coming late on this one, agree with @polyzos and @fresh-borzoni. The main motivat…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4517">Issue #4517</a> [server] Handle StopReplica responses per bucket</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4513">Issue #4513</a> [common] Fix Arrow buffer leaks on Zstd compression failures</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4512">Issue #4512</a> [server] Make coordinator control requests resilient</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4492">Issue #4492</a> [#4489] [server] Re-arm KV snapshot scheduling after a transient initialization failure</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2914">Issue #2914</a> [kv] Implement KvTablet RocksDB Lazy Open</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5545">Issue #5545</a> [rpc] Support PEM certificate files for TLS</h4>
+            <ul><li><span class="author">@polyzos</span>: Thanks @morazow, this follows the issue discussion closely and is really well-written and tested -…</li><li><span class="author">@morazow</span>: Hello @polyzos, agreed great improvements! Thanks for the review and proactiveness 🚀 ❤️</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5556">Issue #5556</a> [rust] Make the security token renewal retry backoff configurable</h4>
+            <ul><li><span class="author">@KiteSoar</span>: hi，@fresh-borzoni, could you take a look when you have time?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/2521">Issue #2521</a> lookupBy should align with the method name to support do primary key lookup</h4>
+            <ul><li><span class="author">@umesh9794</span>: I can see the above PR is closed due to staleness. If this is still required, @luoyuxia can I work…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5343">Issue #5343</a> [rust][c++] Add automatic offset commits and group administration</h4>
+            <ul><li><span class="author">@naivedogger</span>: @gyang94 Thanks for the review. I fixed partial delete failures and timeout codes, made reset value…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/1306">Issue #1306</a> Paimon tiering best practise note in docs</h4>
+            <ul><li><span class="author">@umesh9794</span>: @polyzos I thought of adding the missing info in the doc but seems like you are working on this may…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5382">Issue #5382</a> [client] Recover idempotent writes after writer state expires</h4>
+            <ul><li><span class="author">@fxbing</span>: @loserwang1024 @naivedogger Do you have time to take a look at this PR?</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5481">PR #5481</a> [server] Do not send unpersisted LeaderAndIsr after ISR removal fails</h4>
+            <ul><li><span class="author">@mcgrj</span>: Good catch, thank you. If a later batch fails for a reason other than a fence, `doRemoveReplicaFrom…</li><li><span class="author">@Jackeyzhe</span>: Thanks, the failover path makes sense. One case remains: if the first batch commits, the second fai…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5288">PR #5288</a> [lake] Keep a bucket's lake splits in write order for union read</h4>
+            <ul><li><span class="author">@Jackeyzhe</span>: If one file in bucket B lacks an __offset lower bound, bucket A also falls back to sequence-number……</li><li><span class="author">@jaimelopez89</span>: Makes sense, thanks for catching this. Will work on the proposed mitigation & new test.；Sure, will…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5343">PR #5343</a> [rust][c++] Add automatic offset commits and group administration</h4>
+            <ul><li><span class="author">@gyang94</span>: alter_consumer_group_offsets returns Err(BucketFailures) if any bucket fails, whereas delete_consum…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5268">PR #5268</a> [rust] Read only selected Arrow buffers from remote log files</h4>
+            <ul><li><span class="author">@spoon-lz</span>: Thanks for pointing this out. Batches under 64 KiB are now read in full with one contiguous read af…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5517">PR #5517</a> [server] Track deleted partition IDs in table metadata</h4>
+            <ul><li><span class="author">@Copilot</span>: Adding the table to this map also attaches live parent metadata to partition-deletion notifications…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5475">PR #5475</a> [kv] Support namespaced KV storage</h4>
+            <ul><li><span class="author">@Copilot</span>: Client log scans of a namespaced table still decode these WAL envelopes using the business schema,…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5513">PR #5513</a> [client] Support bounded prefix lookups</h4>
+            <ul><li><span class="author">@luoyuxia</span>: **Nit** The three- and four-argument constructors appear to be used only by tests. Could we remove……</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5558">#5558</a> [test] Unstable test PartitionBucketCountRescaleITCase.testCoordinatorReloadsRegisteredPartitionCountsAfterRescale <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5557">#5557</a> [server] Weighted round-robin can select a remote directory with zero weight <span class="author">@chaohaochen</span> </li><li><a href="https://github.com/apache/fluss/issues/5546">#5546</a> Support record-level event timestamps and headers for Log tables <span class="author">@lh0830</span> </li><li><a href="https://github.com/apache/fluss/issues/5543">#5543</a> [flink] Protect Paimon snapshots during streaming union reads <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/issues/5542">#5542</a> [docs] Document cluster features <span class="author">@dstolis</span> </li><li><a href="https://github.com/apache/fluss/issues/5541">#5541</a> [rpc] Report finalized features and their epoch in ApiVersions <span class="author">@dstolis</span> </li><li><a href="https://github.com/apache/fluss/issues/5540">#5540</a> [client] Add describeClusterFeatures and updateClusterFeatures to Admin <span class="author">@dstolis</span> </li><li><a href="https://github.com/apache/fluss/issues/5539">#5539</a> [server] Apply cluster feature levels on tablet servers and report progress <span class="author">@dstolis</span> </li><li><a href="https://github.com/apache/fluss/issues/5538">#5538</a> [server] Store finalized cluster feature levels with a feature epoch <span class="author">@dstolis</span> </li><li><a href="https://github.com/apache/fluss/issues/5537">#5537</a> [Umbrella][FIP-68] Cluster feature versioning <span class="author">@dstolis</span> </li><li><a href="https://github.com/apache/fluss/issues/5536">#5536</a> [Feature] Support an input changelog producer for CDC ingestion <span class="author">@luoyuxia</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5559">#5559</a> [hotfix][build] Fix Maven wrapper SHA-256 check on macOS <span class="author">@umesh9794</span> </li><li><a href="https://github.com/apache/fluss/pull/5556">#5556</a> [rust] Make the security token renewal retry backoff configurable <span class="author">@KiteSoar</span> </li><li><a href="https://github.com/apache/fluss/pull/5555">#5555</a> [lake] Support VARIANT tiering and reads with Paimon <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5554">#5554</a> [flink] Support native VARIANT in Flink 2.2 and 2.3 <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5553">#5553</a> [docs] Fix Fluss binary download URL in AWS Glue catalog guide <span class="author">@kevinWangSheng</span> </li><li><a href="https://github.com/apache/fluss/pull/5552">#5552</a> [docs] Fix broken Lakekeeper Getting Started link <span class="author">@kevinWangSheng</span> </li><li><a href="https://github.com/apache/fluss/pull/5549">#5549</a> [lake/iceberg] Fix truncated position-delete bounds that break compaction <span class="author">@wattt3</span> </li><li><a href="https://github.com/apache/fluss/pull/5548">#5548</a> [rust] Share a security token manager per connection <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/pull/5547">#5547</a> [rust] Support TLS and mTLS in the Rust client <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/pull/5544">#5544</a> [flink] Protect Paimon snapshots during streaming union reads <span class="author">@luoyuxia</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5518">#5518</a> [common] Add a dedicated nullable Compacted key codec <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5485">#5485</a> [rpc] Support PEM certificate files for TLS <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/issues/5428">#5428</a> [client] Apply writer-local Variant shredding to Arrow log writes <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5236">#5236</a> [client][server] Support range filtering in Admin.listPartitionInfos <span class="author">@yangshangqing95</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5551">#5551</a> [docs] Fix stop command and unknown key in graceful shutdown guide <span class="author">@kevinWangSheng</span> </li><li><a href="https://github.com/apache/fluss/pull/5550">#5550</a> [docs] Fix Gravitino Iceberg AWS bundle download URL <span class="author">@kevinWangSheng</span> </li><li><a href="https://github.com/apache/fluss/pull/5545">#5545</a> [rpc] Support PEM certificate files for TLS <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/pull/5535">#5535</a> [client] Make Netty Arrow direct-memory allocation opt-in <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/pull/5519">#5519</a> [common] Add a dedicated nullable Compacted key codec <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5515">#5515</a> [client] Apply writer-local Variant shredding to Arrow log writes <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5237">#5237</a> [client][server] Support predicate pushdown for partition listing <span class="author">@yangshangqing95</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
