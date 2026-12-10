@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data+AI 全球日报 | 2026-12-09</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data+AI 全球日报 | 2026-12-09</h1>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="top-changes">
+            <h2>🔥 今日最重要的3个变化</h2>
+            <ol><li><strong>AWS 强化 Redshift 多仓库细粒度安全治理</strong> — AWS 提出以 entitlement table 管理 Amazon Redshift 多仓库访问，将用户身份与授权数据范围映射，并通过行级安全和 federated 查询在多个仓库统一执行。</li><li><strong>ClickHouse Cloud 扩展超大规模 IoT 与实时运营分析</strong> — Tractian 使用 ClickHouse Cloud 处理 1.05 万亿条传感器读数，将三小时级车队分析压缩至一秒以内，显示其在工业实时分析场景的规模化能力。</li><li><strong>ClickHouse Cloud 进入 Agentic Marketing 数据底座</strong> — Profound 基于 ClickHouse Cloud 重建 Prompt Volumes，实现秒级关键词查询并将预处理时间从 24 小时降至 6 小时，强化 AI Agent 营销分析的数据层能力。</li></ol>
+            <p class="judgment"><strong>总判断：</strong>今日 Data+AI 信号集中在数据平台工程化能力：安全治理、低成本高可用、实时分析和可观测性。云厂商与数据公司正通过更细粒度权限、更低延迟查询和更完善的诊断能力，争夺企业 AI/IoT 数据底座位置。股票分析仅供参考，不构成投资建议。</p>
+        </section>
+
+        <section class="top-signals">
+            <h2>📡 重要信号</h2>
+            
+    <article class="news-item">
+        <h3>Manage Amazon Redshift multi-warehouse access with an entitlement table</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/manage-amazon-redshift-multi-warehouse-access-with-an-entitlement-table/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-09</p>
+        <p class="summary">AWS 提出以 entitlement table 管理 Amazon Redshift 多仓库访问，将 IAM Identity Center 用户映射到授权数据范围，并在物化视图上配置行级安全，再通过 federated 查询在多个消费仓库中统一执行。该模式把数据授权从账号、库表级别推进到动态、细粒度的业务权限层。</p>
+        <div class="impact">📊 数据平台影响：为多仓库数据共享提供统一授权框架，降低跨团队数据访问治理复杂度，提升企业级安全合规能力。</div>
+    </article>
+    <article class="news-item">
+        <h3>How Tractian runs 1.05 trillion sensor readings, and all the analytics around them, on ClickHouse Cloud</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/tractian-trillion-sensor-readings-clickhouse-cloud">ClickHouse Blog</a></p>
+        <p class="date">2026-12-09</p>
+        <p class="summary">Tractian 在 ClickHouse Cloud 上运行 1.05 万亿条传感器读数及相关分析，将原本三小时的车队级分析压缩到一秒以内，并向客户交付实时运营数据。这显示 ClickHouse Cloud 在超大规模时序、物联网分析和工业运营场景中的低延迟与成本优势。</p>
+        <div class="impact">📊 数据平台影响：强化实时 IoT 分析栈的可行性，推动工业数据平台从批处理报表转向嵌入式实时运营分析。</div>
+    </article>
+    <article class="news-item">
+        <h3>How Profound powers agentic brand marketing with ClickHouse Cloud</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/profound-agentic-brand-marketing-clickhouse-cloud">ClickHouse Blog</a></p>
+        <p class="date">2026-12-09</p>
+        <p class="summary">Profound 基于 ClickHouse Cloud 重建 Prompt Volumes，利用全文搜索能力在秒级返回任意关键词结果，将预处理时间从 24 小时降至 6 小时，并每年节省约六位数美元成本。该案例面向 agentic brand marketing，强调分析数据库在 AI Agent 数据服务层的作用。</p>
+        <div class="impact">📊 数据平台影响：为 AI Agent 提供低延迟查询和成本优化的数据底座，提升营销智能体对实时分析数据库的依赖。</div>
+    </article>
+        </section>
+
+        <section class="product-tech">
+            <h2>💻 产品与技术</h2>
+            
+    <article class="news-item">
+        <h3>Why Postgres synchronous replication doesn't have to cost 3x</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x">ClickHouse Blog</a></p>
+        <p class="date">2026-12-09</p>
+        <p class="summary">ClickHouse Managed Postgres 通过轻量级 WalListener 和单个 standby 实现同步高可用，强调零数据丢失、更低计算成本和 NVMe 性能。该方案试图降低传统同步复制带来的三倍成本负担，使 Postgres 高可用架构更适合生产环境。</p>
+        <div class="impact">📊 数据平台影响：降低 Postgres 高可用部署成本，增强事务型数据与分析型数据融合场景的竞争力。</div>
+    </article>
+    <article class="news-item">
+        <h3>StarTree Data Portal 26.11</h3>
+        <p class="sources">📌 <a href="https://startree.ai/resources/startree-data-portal-26-11/">StarTree Blog</a></p>
+        <p class="date">2026-12-09</p>
+        <p class="summary">StarTree Data Portal 26.11 将更多诊断工作内置到平台中，使查询结果附带质量证据、同步失败可明确说明原因、分析流程无需额外配置即可运行。该版本重点提升数据门户的可解释性、可观测性和自助分析体验。</p>
+        <div class="impact">📊 数据平台影响：提升数据产品可信度和自助诊断能力，减少数据工程团队在查询质量和同步问题上的排查成本。</div>
+    </article>
+    <article class="news-item">
+        <h3>What’s new in the ClickHouse Grafana plugin 4.25</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/clickhouse-grafana-plugin-4-25">ClickHouse Blog</a></p>
+        <p class="date">2026-12-09</p>
+        <p class="summary">ClickHouse Grafana plugin v4.25 新增 OpenTelemetry metrics browser，支持 JSON 和 Map 类型日志字段探索，并提供更智能的 SQL 补全与格式化。该更新强化了 ClickHouse 在可观测性、日志分析和开发者交互场景中的可用性。</p>
+        <div class="impact">📊 数据平台影响：增强可观测性数据探索体验，降低 ClickHouse 与 Grafana 生态集成门槛，有利于扩大其在监控和日志分析场景的采用。</div>
+    </article>
+        </section>
+
+        <section class="people-views">
+            <h2>👤 人物与观点</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="analyst-insights">
+            <h2>📊 分析师洞察</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="watchlist">
+            <h2>👀 观察列表</h2>
+            
+    <article class="watchlist-item">
+        <h3>Amazon Redshift entitlement-based multi-warehouse security</h3>
+        <span class="status">待观察</span>
+        <p class="reason">AWS 正在推动多仓库环境下的细粒度动态授权，若形成标准化模式，将影响云数据仓库安全治理架构。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>是否进一步集成到 AWS CloudFormation、Lake Formation 或官方企业级安全模板中。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>ClickHouse Cloud 在 IoT 与 Agent 场景的扩张</h3>
+        <span class="status">待观察</span>
+        <p class="reason">ClickHouse 连续发布工业传感器和 AI 营销案例，显示其正从分析数据库扩展到实时智能应用数据底座。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>是否出现更多超大规模 IoT、Agent 或 observability 客户案例及公开性能基准。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>StarTree 数据质量诊断内置化</h3>
+        <span class="status">待观察</span>
+        <p class="reason">数据平台正从查询性能竞争转向可信数据、诊断透明和自助分析体验，StarTree 的新版本是该趋势的体现。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>是否获得更多客户采用，或与数据目录、BI 工具和数据质量平台深度集成。</p>
+    </article>
+        </section>
+
+        <section class="stock-analysis">
+            <h2>📈 股票分析</h2>
+            <p class="disclaimer">⚠️ 以下内容仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+            
+    <article class="stock-item">
+        <div class="stock-header">
+            <span class="ticker">AMZN</span>
+            <span class="company">Amazon</span>
+            <span class="signal signal-neutral">⚪ 中性</span>
+        </div>
+        <p class="stock-summary">Amazon 通过 Redshift 多仓库权限治理博客展示 AWS 数据平台在企业安全与多团队共享上的工程能力，有助于增强 Redshift 在云数据仓库市场的粘性，但短期对收入和估值影响有限。本项仅为信息跟踪，不构成投资建议。</p>
+        <div class="stock-details">
+            <div class="catalysts">
+                <strong>🚀 催化剂</strong>
+                <ul><li>Redshift 与 IAM Identity Center、Lake Formation 等治理组件进一步集成</li><li>企业多仓数据共享模板和自动化部署推出</li><li>AWS 数据与 AI 平台交叉销售增强</li></ul>
+            </div>
+            <div class="risks">
+                <strong>⚠️ 风险</strong>
+                <ul><li>Snowflake、Databricks 和开源数据栈竞争</li><li>企业数据平台预算压缩</li><li>复杂权限模型导致实施成本较高</li></ul>
+            </div>
+        </div>
+    </article>
+        </section>
+
+        <footer>
+            <p>Generated by Data+AI Daily Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
