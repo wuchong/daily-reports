@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flink 社区周报 | 2026-W49</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flink 社区周报 | 2026-W49</h1>
+            <p class="date-range">2026-11-30 ~ 2026-12-06</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (3)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/l5pz4467cmd7fgdzk1spngwyrkwsq799">Apache Flink 1.20.6 released</a></li>
+<li><a href="https://lists.apache.org/thread/w9qbnhhh59d8mc4ctz4b7tdq094voc73">Apache Flink 2.3.1 released</a></li>
+<li><a href="https://lists.apache.org/thread/8mwkk6jqwvfkjd72h53v6hkvptpg9785">Apache Flink 2.2.2 released</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (5)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/2mkhs6tdwozg0nc4250l5odmk4f2qbmf">FLIP-617: Add a Public REST Endpoint for Operator Coordinator Requests</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/oxf378xmst3sv29mv99r7z1v5b53ykcx">Release flink-connector-aws v6.1.0, release candidate #2</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">abhi Gupta 未提出 -1，而是投了 +1（non-binding），仅指出投票邮件中 tag 名称写成了 v6.1.0-rc1 但链接指向 rc2。</p></li>
+<li><a href="https://lists.apache.org/thread/czncq5c37lpn98jsncdhrxzp7hkdjsdb">FLIP-610: Dynamic Ratelimit in Flink Source</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/9sh14vb0gon4gh6bhgl076gj2p0k2kjx">Release 2.2.2, release candidate #3</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/30x7z251fhp5fqol72fxo98670qq1v5g">Release Apache Flink 2.2.2 PASSED</a> <span class="status passed">✅ 已通过</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/42q6v5pgbpm57sypfvvpxmxhtw5xhptd">[PR] [FLINK-41784][ci] Add maven 3.10.2 to ci docker image  [flink-ci-docker]</a></h3>
+            <p class="meta">7 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕是否应在 Flink CI Docker 镜像中预置 Maven 3.10.2，以配合 Flink 升级并避免 CI 重复下载。提交者已添加并本地验证该版本，但评审者认为当前没有 release 或 CI 实际使用 3.10.2，因此建议暂缓。</p>
+            <div class="key-points"><p><strong>@dejan2609:</strong> 提议在 MAVEN_WARM 中加入 Maven 3.10.2 并保留旧版本，以减少 CI 下载开销，并已进行本地验证。</p>
+<p><strong>@snuyanzin:</strong> 认为当前没有 release 或 CI 使用 Maven 3.10.2，镜像只用于 CI，因此该 PR 应最后合并或暂时不需要。</p>
+<p><strong>@slachiewicz:</strong> Maven 3.10 较新且很快会有补丁版本，可以后续支持但建议暂缓强制使用，并可考虑先迁移到 3.9。</p></div>
+            <p class="conclusion">初步倾向是暂不急于合并或预装 Maven 3.10.2，等待 3.10.3 或 Flink CI 实际需要后再处理；同时建议优先关注从 3.8 迁移到 3.9。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/jvpsrjrpcfpg7h2dpnmyrzk8pp942lhn">RocksDB MapState benchmark regression (FLINK-40584) resolution for Flink 2.4 release</a></h3>
+            <p class="meta">6 条回复 · 4 位参与者</p>
+            <p class="summary">讨论围绕 FLINK-40584 为 RocksDB MapState 引入 upper bound 后导致的性能回归，以及通过 FLINK-41519 优化并合入 Flink 2.4 的进展。最新夜间基准和 NexMark 复测显示回归显著缩小或消除，社区最终认可该修复可随 2.4 发布。</p>
+            <div class="key-points"><p><strong>@Aleksandr Savonin:</strong> FLINK-41519 已合并到 master 和 release-2.4，在保留 upper bound 的同时复用 native slice 和 read options，夜间基准显示 MapState 性能已接近 9 月基线。</p>
+<p><strong>@Yuan Mei:</strong> 虽然结果积极，但仍关注小幅持续回归，要求在 release-2.4 上再次运行 NexMark，并补充生产负载中 tombstone 场景的收益与影响。</p>
+<p><strong>@Mika Naylor:</strong> 复测 NexMark 显示先前回归已消除，q20 和 q4 略快、q9 持平，性能收益主要来自 upper bound 避免扫描越界以及优化减少对象分配。</p></div>
+            <p class="conclusion">Yuan 表示无进一步问题，社区倾向接受该变更进入 Flink 2.4；后续行动包括修复 stateBackends.ROCKS 基准配置问题并继续验证性能。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ry17snnjd4163tlvg652kt8mccf4sll2">Operator-managed park/resume (scale-to-zero) for FlinkDeployments</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论聚焦 Flink Kubernetes Operator 如何自主管理 FlinkDeployment 的挂起/恢复以实现 scale-to-zero。Dennis 提出 auto-suspend/auto-resume 的 PoC 方案，由 Operator 基于配置、定时、空闲或 Prometheus 信号自主决策，并验证了挂起后无残留 Pod、可从 savepoint 恢复。Zhe 关注 Kafka 唤醒信号可用性和失效兜底，Dennis 给出使用 topic 级指标、挂起前检查、告警及定时/过期恢复等方案。</p>
+            <div class="key-points"><p><strong>@Dennis-Mircea Ciupitu:</strong> 提出并实现 operator 内置的 auto-suspend/auto-resume PoC，认为挂起/恢复决策应由 operator 自主完成，从而减少 PARKED 状态、holder annotations 等外部机制。</p>
+<p><strong>@Zhe Wang:</strong> 关注 Kafka 场景下 consumer-group lag 可能不可观察：自动挂起前如何验证唤醒信号可用，信号失效后如何 fallback 以及等待多久。</p>
+<p><strong>@Dennis-Mircea Ciupitu:</strong> 唤醒信号可用 topic 级 Prometheus 指标或挂起前要求 lag 序列存在；触发器失败仅告警，可通过 cron 触发器或 expiration duration 配置兜底恢复。</p></div>
+            <p class="conclusion">初步结论是该 PoC 在定时、空闲检测和 Prometheus 场景下表现稳定，作业可从 savepoint 恢复；下一步是继续评审设计文档和 draft PR，并完善触发信号验证与失效恢复策略。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/9pp4w1gn7cw50562jkx14f6q9ctcrprj">Changing return type of window properties (WINDOW_START/END)</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 FLINK-36665 是否将窗口属性 window_start/window_end 的返回类型从 TIMESTAMP 改为 TIMESTAMP_LTZ。多数意见认为当前现象主要由测试输出和时区展示引起，改为 TIMESTAMP_LTZ 会在夏令时等场景引入歧义或错误，因此倾向保持现有类型。</p>
+            <div class="key-points"><p><strong>@Dawid Wysakowicz:</strong> 认为当前窗口属性行为容易混淆，提出修复并讨论新查询与编译计划恢复场景下的兼容性。</p>
+<p><strong>@Martijn Visser:</strong> 认为问题源于测试 Sink 的 UTC 输出，改为 TIMESTAMP_LTZ 会在 DST 切换时破坏窗口边界，建议关闭问题并修复测试和文档。</p>
+<p><strong>@Krishna Sai:</strong> 支持保留 TIMESTAMP，并指出文档中关于 window_time 等于 window_end - 1ms 的说法在 DST 场景下不成立，已提交 FLINK-41871。</p></div>
+            <p class="conclusion">初步倾向将 FLINK-36665 视为 Not A Problem，保持 window_start/window_end 为 TIMESTAMP；后续修复 TestSinkUtil、完善文档，如需 instant-based 窗口需另行提出 FLIP。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/vj4q8513zqf8g0h2lkt0tf8f0jxdq1b8">FLINK-25672: FileSource enumerator remembers paths of all already processed files</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLINK-25672 中 FileSource enumerator 记录所有已处理文件路径导致状态膨胀的问题，社区倾向于采用 Option C 限制状态并增加 tracked-paths 指标。邮件进一步指出在时间分区对象存储场景下全量目录列举成本较高，建议为目录发现逻辑预留可插拔扩展。</p>
+            <div class="key-points"><p><strong>@COLDMANYU:</strong> 支持 Option C 加 tracked-paths gauge 的方案，认为该方向可行。</p>
+<p><strong>@COLDMANYU:</strong> 在 9 天保留、216 个小时目录的场景下，每轮全量列举可能耗时 20 到 90 秒，接近或超过 60 秒的发现间隔。</p>
+<p><strong>@COLDMANYU:</strong> 建议 FLIP 预留可插拔的“本轮应列举哪些目录”机制，以便时间分区输入只扫描最近 N 个分区；若不适合纳入当前 FLIP，也可单独开 ticket。</p></div>
+            <p class="conclusion">初步倾向采用 Option C 并增加 tracked-paths gauge；下一步是评估是否在 FLIP 中保留目录发现策略扩展点，或另开 ticket 支持时间窗口式目录列举。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/6lld27x72skmpy59rrflzmg3rp3om8qq">Flink operator stuck with "Job not found"</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Flink Kubernetes Operator 因 "Job not found" 卡住的问题，作者认为根因是 ArchivedApplicationStore 是进程绑定存储，无法适配分布式作业和 JobManager 恢复场景。作者提出并原型实现了基于 HA 的分布式 ArchivedApplicationStore，将归档应用写入 Kubernetes ConfigMap，并在 minikube 验证可恢复归档应用、解决 operator 卡住问题。目前仍在征求维护者意见，尚未形成明确合并结论。</p>
+            <div class="key-points"><p><strong>@Filippo Ghibellini:</strong> ArchivedApplicationStore 当前是进程绑定存储，而作业是分布式实体，这会导致 JobManager 恢复后归档作业信息丢失，从而使 Kubernetes Operator 出现 "Job not found" 问题。</p>
+<p><strong>@Filippo Ghibellini:</strong> 提出通过 completed-application-store.type: HA 启用分布式实现，将 archivedApplication 写入 Kubernetes ConfigMap，并保留内存缓存以保证读取性能；测试表明该方案可解决 operator 卡住问题。</p>
+<p><strong>@Filippo Ghibellini:</strong> 该方案的代价是已终止作业会临时占用 Kubernetes ConfigMap 空间，且 ConfigMap 有 1MiB 限制；缓存实现和 ZooKeeper 场景仍需完善，因此先询问维护者是否接受该方向。</p></div>
+            <p class="conclusion">初步验证表明该 HA 分布式 ArchivedApplicationStore 方案可以解决 "Job not found" 导致的 operator 卡住问题，但是否合入仍需维护者评估；下一步是等待社区/维护者反馈，并根据意见继续完善实现。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/6twbh8p37gds93182b148pf30qmxbtb5">FLIP-623: Java support policy</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLIP-623 制定 Flink 的 Java 版本支持策略，提议长期支持两个稳定 LTS 版本，新 LTS 先以实验性引入并在下个 minor 版本转正，同时移除最老 LTS。邮件显示当前无更多反馈，发起人准备推进投票。</p>
+            <div class="key-points"><p><strong>@Martijn Visser:</strong> 建议 Flink 采用固定 Java 支持策略：支持两个稳定 LTS 版本；Flink 2.5 中 Java 17 和 21 稳定，Java 25 实验性，移除 Java 11。</p></div>
+            <p class="conclusion">若没有进一步反馈，计划于本周末发起投票。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/2thdv7o3q9x6p21khwfscl40q2h8d17g">SQL scripting support in Flink SQL</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕在 Flink SQL 中引入 SQL scripting 支持展开，核心是希望支持变量声明、条件执行和循环等脚本能力，以减少对外部脚本的依赖。发起人提到 Flink 已具备多语句 SQL、Application Mode 和 catalog procedure 等基础，并询问社区此前是否已有类似讨论或替代方案。</p>
+            <div class="key-points"><p><strong>@Chanhae Oh:</strong> 提出 Flink SQL 可考虑支持 SQL scripting，例如变量声明、条件判断和循环执行，便于在多个 SQL 语句间复用变量、按条件执行 INSERT，以及按日期或分区重复执行 SQL。</p>
+<p><strong>@Chanhae Oh:</strong> 指出 Flink 已支持多语句 SQL 脚本、Application Mode 以及 catalog-provided procedures，认为这些能力可作为 SQL scripting 的基础。</p>
+<p><strong>@Chanhae Oh:</strong> 询问社区是否已经讨论过 SQL scripting 或类似特性，并希望了解现有方案、历史讨论及当前状态的原因。</p></div>
+            <p class="conclusion">目前邮件中尚未形成明确结论，下一步是等待社区反馈是否已有相关讨论、现有替代方案或推进该特性的兴趣。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/8bt3opo1fwrbknt6hzldf1to2o39r20v">[PR review request] Bump required Maven version from 3.9.16 to 3.10.2</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕将 Flink 要求的 Maven 版本从 3.9.16 升级到 3.10.2 的三个相关 PR。提议者认为 Maven 3.9 在 Maven 4 GA 后可能 EOL，且 Maven 3.10 可作为后续升级 Maven 4 的 POC 基线。目前 flink-ci-docker PR 已获一个批准，其他 PR 仍在推进。</p>
+            <div class="key-points"><p><strong>@Dejan Stojadinović:</strong> 请求评审并合并三个相关 PR，以将 Maven 基线升级到 3.10.2，为后续 Maven 4 升级做准备。</p>
+<p><strong>@Dejan Stojadinović:</strong> flink-ci-docker PR 已获得 Sylwester Lachiewicz 的批准，flink PR 仍为 draft 并等待前置 PR。</p></div>
+            <p class="conclusion">下一步是继续评审和合并相关 PR，其中 flink PR 需等待 flink-ci-docker PR 推进。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/v7gb73fst12j6sny5mhz3oqoxqyh7vos">FLINK-41853 - Change in review</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLINK-41853 及其 PR 展开，提议将 Native S3 FileSystem 注册到 s3p:// scheme，以便使用 flink-s3-fs-presto 的 checkpoint 作业无需修改路径即可迁移。发起人表示该变更有助于将一个约 4TB 状态的 ForSt 作业从 Presto 实现迁移，且当前 PR 刚提交、尚未评审。</p>
+            <div class="key-points"><p><strong>@Francis Altomare:</strong> 提交 PR 将 Native S3 FileSystem 注册到 s3p:// scheme，使现有使用 s3p:// 路径的作业可以平滑切换文件系统实现。</p>
+<p><strong>@Francis Altomare:</strong> 该变更可帮助大型 ForSt 作业在恢复时无需复制约 4TB 状态，从而降低迁移成本。</p>
+<p><strong>@Francis Altomare:</strong> PR 目前尚未被评审，希望社区成员协助查看或指导后续推进步骤。</p></div>
+            <p class="conclusion">目前尚未形成明确结论，下一步是等待社区成员评审 PR 并协助推进合并流程。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (68)</h2>
+            
+    <p>本周新建 <strong>68</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在 SQL/Table 查询正确性与语义修复，包括类型隐式转换、聚合/窗口、多路连接、MATCH_RECOGNIZE、PTF 回撤处理，以及 JDBC、Kafka、Iceberg 等连接器和状态快照、Checkpoint/HA 的一致性问题。此外还涉及运行时调度与监控、REST 接口、限流、Kubernetes 高可用、性能稳定性修复，以及 CI/构建、Python/JDK 兼容性和依赖升级等工程改进。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Flink Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
