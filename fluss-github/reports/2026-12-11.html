@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-11</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-11</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 11 新 Issues</div>
+            <div class="stat">✅ 3 关闭</div>
+            <div class="stat">✨ 8 新 PRs</div>
+            <div class="stat">🎉 6 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5594">PR #5594</a> [server] Pass remoteLogTabletDir directly to RemoteLogStorage</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5587">PR #5587</a> [test] Stabilize auto-increment lookup-with-insert test</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5586">PR #5586</a> [spark] Fix SparkAsFlussRow.getArray for arrays of rows, arrays and maps</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5511">PR #5511</a> [kv] Support key-excluded value encoding</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5423">PR #5423</a> [release-1.0][lake/iceberg] Fix temporal identifier keys in tiering writer</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2949">Issue #2949</a> [lake/lance] Add Map type support for Lance</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: hi @wuchong @fhan688 @luoyuxia Hi, i already updated the pr. Please help review when you got some t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4462">Issue #4462</a> [filesystem] Fix COS STS APPID policy and preserve session tokens</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: hi @wuchong @fhan688 @luoyuxia Hi, i already updated the pr. Please help review when you got some t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5496">Issue #5496</a> [kv] Support partition-aware index storage</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Consolidated into #5497 so Stage 1 of #4813 (partition-aware index storage + server registration, m…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5358">Issue #5358</a> [flink] Support watermark alignment in FlinkSourceSplitReader</h4>
+            <ul><li><span class="author">@binary-signal</span>: @luoyuxia PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5356">Issue #5356</a> [client] Stop the writer sender spinning when ready buckets cannot be drained</h4>
+            <ul><li><span class="author">@binary-signal</span>: @fresh-borzoni PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4657">Issue #4657</a> [server] Preserve recreated table mapping during old cleanup</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Closing this PR because #5361 already fixed the recreated-table path mapping and added regression c…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/3881">Issue #3881</a> [Feature] Support SASL/SCRAM-SHA-256 authentication for Fluss RPC</h4>
+            <ul><li><span class="author">@morazow</span>: Hi @litiliu, are you already working on this one? I'd like to help with SCRAM-SHA-256 and want to a…</li><li><span class="author">@litiliu</span>: @morazow please take it</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3820">Issue #3820</a> [server] add lake-aware partition drop when auto-partition retention is enabled</h4>
+            <ul><li><span class="author">@luoyuxia</span>: @beryllw I addressed the freeze-path comment in 9d8c459d7 and replied to your question about disabl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5288">Issue #5288</a> [lake] Keep a bucket's lake splits in write order for union read</h4>
+            <ul><li><span class="author">@jaimelopez89</span>: Good point, thanks! The fallback is per bucket now, so the docs say that clearly. I've qualified th…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/48865493529/job/150267526639 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/48865493529/job/150267526639 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3689">Issue #3689</a> [spark] Add input argument validation with friendly errors to CALL procedure framework</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: hi @wuchong @fhan688 @luoyuxia @Yohahaha Hi, i already updated the pr. Please help review when you…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3774">Issue #3774</a> [client] Introduce dedicated client.lookup.close-timeout config option</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: hi @wuchong @fhan688 @luoyuxia Hi, i already updated the pr. Please help review when you got some t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3572">Issue #3572</a> [lake/lance] Add byte-based flush threshold to LanceLakeWriter</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: hi @wuchong @fhan688 @luoyuxia Hi, i already updated the pr. Please help review when you got some t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5243">Issue #5243</a> [spark] Extend get_cluster_configs procedure output with default value, is_default and description columns</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: Rebased onto latest main.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5604">Issue #5604</a> [lake/lance] Add tests for Decimal and Timestamp(LTZ) conversions</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: Rebased onto latest main.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5605">Issue #5605</a> [common] Fix resource leak and silenced exceptions in FileLock</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: Rebased onto latest main.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4890">Issue #4890</a> [kafka] Prevent Kafka endpoints on coordinator servers</h4>
+            <ul><li><span class="author">@zephyr45</span>: @polyzos @wuchong Gentle ping on this one. It's a small change that keeps Kafka endpoints off coord…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4906">Issue #4906</a> [kafka] Stream JSON Produce value conversion</h4>
+            <ul><li><span class="author">@zephyr45</span>: @wuchong Gentle ping. @gyang94 approved the streaming converter on Nov 16. Since then I've removed…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4073">Issue #4073</a> [build] Relocate shaded jackson and other internal deps in fluss-fs-s3</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4006">Issue #4006</a> [client] Expose Arrow IPC batches with optional Java adapter</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3884">Issue #3884</a> [FLUSS-3553][build] Fix shaded Jackson classes leaking into uber-jars</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5482">PR #5482</a> [server] Keep the leader when NotifyLeaderAndIsr is rejected as stale</h4>
+            <ul><li><span class="author">@Jackeyzhe</span>: What if a follower has already applied an unpersisted `NO_LEADER` at epoch E+1? The retry at E+1 wo…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5586">PR #5586</a> [spark] Fix SparkAsFlussRow.getArray for arrays of rows, arrays and maps</h4>
+            <ul><li><span class="author">@Yohahaha</span>: The array<array<int>> assertions would also pass on the old code because toIntArray reads the value…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5584">PR #5584</a> [server] Prevent overflow in weighted remote directory selection</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: If we change `totalWeight`, `currentWeights[]`, and `maxCurrentWeight` in `nextDataDir()` from `int…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2917">PR #2917</a> [server] Add retract support for Aggregation Merge Engine</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Updated in c715edbb9: instead of silently switching a reopened full-row retract sink to `partialUpd…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4810">PR #4810</a> [spark] Add Spark 4.2.1 support</h4>
+            <ul><li><span class="author">@luoyuxia</span>: `catalogManager.catalog(...)` initializes the catalog on first access. Since `routeCall` visits eve…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5555">PR #5555</a> [lake] Support VARIANT tiering and reads with Paimon</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Could we cache the previous batch's original fields alongside `enrichedSchema` and use `if (!origin…</li><li><span class="author">@swuferhong</span>: Thanks, agreed. I've removed the copied converter and now reuse Paimon 2.1's visitor, overriding on…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4657">PR #4657</a> [server] Preserve recreated table mapping during old cleanup</h4>
+            <ul><li><span class="author">@polyzos</span>: I'd suggest taking the table ID from the registration in the event instead of resolving it by path.…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3820">PR #3820</a> [server] add lake-aware partition drop when auto-partition retention is enabled</h4>
+            <ul><li><span class="author">@beryllw</span>: Could we skip updateWithLakeTableSnapshot() when frozen=true and the replica is already the leader……</li><li><span class="author">@luoyuxia</span>: Yes, the partition stays frozen while any bucket’s frozen log end offset is ahead of its committed…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5593">PR #5593</a> [flink] Add shared Variant field projection pushdown</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Please add your jira issue</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5414">PR #5414</a> [docs] Document enabling Fluss on existing Paimon tables</h4>
+            <ul><li><span class="author">@luoyuxia</span>: @Jackeyzhe Addressed. I added a short note explaining what happens if the load job fails before sna…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5594">PR #5594</a> [server] Pass remoteLogTabletDir directly to RemoteLogStorage</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Could we also remove `remoteLogDirFromTabletDir`, `remoteLogSegmentDir(FsPath, RemoteLogSegment)`,…</li><li><span class="author">@platinumhamburg</span>: Done in 9e344386c4 — removed `remoteLogDirFromTabletDir`, `remoteLogSegmentDir(FsPath, RemoteLogSeg…</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5603">#5603</a> [Bug][lake/paimon] Tiering skips commit callbacks configured on the Paimon table <span class="author">@kaibrix</span> </li><li><a href="https://github.com/apache/fluss/issues/5602">#5602</a> [Bug][lake/paimon] Re-enabling tiering recreates a missing main table despite a registered snapshot <span class="author">@kaibrix</span> </li><li><a href="https://github.com/apache/fluss/issues/5601">#5601</a> [Bug][spark] Batch reads skip Paimon rows after lowering the default bucket count <span class="author">@kaibrix</span> </li><li><a href="https://github.com/apache/fluss/issues/5599">#5599</a> Values in `server.yaml` that contain `#` are silently cut short <span class="author">@affo</span> </li><li><a href="https://github.com/apache/fluss/issues/5597">#5597</a> [spark] Support ALTER DATABASE SET DBPROPERTIES <span class="author">@ddupg</span> </li><li><a href="https://github.com/apache/fluss/issues/5596">#5596</a> [server] Deleting remote.data.dirs bypasses validation and leaves the old selector active <span class="author">@chaohaochen</span> </li><li><a href="https://github.com/apache/fluss/issues/5595">#5595</a> [server] Changing the first entry in remote.data.dirs can break reads of legacy tables and partitions after restart <span class="author">@chaohaochen</span> </li><li><a href="https://github.com/apache/fluss/issues/5592">#5592</a> [flink] Add shared infrastructure for VARIANT field projection <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5590">#5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5589">#5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5588">#5588</a> [test] Unstable test ReplicaManagerTest.testLookupWithInsertIfNotExistsAutoIncrement <span class="author">@app/github-actions</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5607">#5607</a> [lake/paimon] Reject re-enabling a missing table with a snapshot <span class="author">@kaibrix</span> </li><li><a href="https://github.com/apache/fluss/pull/5606">#5606</a> [spark] Read all lake-only buckets after lowering the bucket count <span class="author">@kaibrix</span> </li><li><a href="https://github.com/apache/fluss/pull/5605">#5605</a> [common] Fix resource leak and silenced exceptions in FileLock <span class="author">@XuQianJin-Stars</span> </li><li><a href="https://github.com/apache/fluss/pull/5604">#5604</a> [lake/lance] Add tests for Decimal and Timestamp(LTZ) conversions <span class="author">@XuQianJin-Stars</span> </li><li><a href="https://github.com/apache/fluss/pull/5600">#5600</a> [test] Fix VariantCastsTest timestamp truncation on Java 8 <span class="author">@seunggabi</span> </li><li><a href="https://github.com/apache/fluss/pull/5598">#5598</a> [spark] Support ALTER DATABASE SET DBPROPERTIES <span class="author">@ddupg</span> </li><li><a href="https://github.com/apache/fluss/pull/5593">#5593</a> [flink] Add shared Variant field projection pushdown <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5591">#5591</a> [server] Support secondary index storage and lifecycle <span class="author">@platinumhamburg</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5585">#5585</a> [spark] Writing an array of rows, arrays or maps fails with ArrayType cannot be cast to StructType <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/issues/5496">#5496</a> [kv] Support partition-aware index storage <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/2666">#2666</a> [spark] to support Spark4.x <span class="author">@YannByron</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5594">#5594</a> [server] Pass remoteLogTabletDir directly to RemoteLogStorage <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5587">#5587</a> [test] Stabilize auto-increment lookup-with-insert test <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/pull/5586">#5586</a> [spark] Fix SparkAsFlussRow.getArray for arrays of rows, arrays and maps <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/pull/5511">#5511</a> [kv] Support key-excluded value encoding <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5423">#5423</a> [release-1.0][lake/iceberg] Fix temporal identifier keys in tiering writer <span class="author">@Leondon9</span> </li><li><a href="https://github.com/apache/fluss/pull/4810">#4810</a> [spark] Add Spark 4.2.1 support <span class="author">@Yohahaha</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
