@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark 社区周报 | 2026-W49</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Spark 社区周报 | 2026-W49</h1>
+            <p class="date-range">2026-11-30 ~ 2026-12-06</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (6)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/fnm3wot7ombzsc3vjfnz4w0xb20ywjk7">SPIP: Catalog-backed SQL Functions with Catalog SPI and CRUD</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/436ysm29h7g3vhr2ypkcynn0l321v9y4">SPIP: ADBC Data Source</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/xfnzkg5fbz5jwvdp7jn355wxd8fr9qwt">SPIP: Spark Connect Parallel Read Improvements via ADBC</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/1d79zmzt852s30jzmr8dnqmkmhdrdtv6">SPIP: Add a VECTOR data type</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">未有人提出 -1，提供的投票回复均为 +1（non-binding），因此没有可总结的异议原因。</p></li>
+<li><a href="https://lists.apache.org/thread/dg0p53w8fsydlbd01c5wp9rcbt76bxhm">[SPIP] AI Functions for Spark</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/fofps5xwobvjcy9jhyzd6dfpohghmrkv">SPIP: Add the UUID data type</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (9)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/p8qd154xgtzlk3gtyb061hnfqqn6z74p">Retire spark.sql.streaming.statefulOperator.checkCorrectness.enabled (SPARK-62617)</a></h3>
+            <p class="meta">6 条回复 · 5 位参与者</p>
+            <p class="summary">社区讨论是否在 Spark 4.5 中退役内部 Streaming 配置 spark.sql.streaming.statefulOperator.checkCorrectness.enabled。该配置若关闭会掩盖链式有状态算子的正确性问题，因此讨论重点转向强制保留正确性检查并逐步移除配置。最终倾向采用更保守的方案：先弃用再移除。</p>
+            <div class="key-points"><p><strong>@Jungtaek Lim:</strong> 提议让正确性检查始终生效，并将该内部配置标记为弃用，同时提供错误提示和迁移指南。</p>
+<p><strong>@L. C. Hsieh:</strong> 支持在 4.5 中移除，认为关闭该配置只会隐藏正确性问题，且配置是内部未文档化项，迁移成本可接受。</p>
+<p><strong>@Anish Shrigondekar:</strong> 支持最终移除，但建议先在 4.5 弃用、5.0 移除，给依赖该配置的用户留出迁移时间。</p></div>
+            <p class="conclusion">初步结论为在 Spark 4.5 中弃用该配置并保留警告和迁移说明，在 Spark 5.0 中移除；讨论已关闭，无需额外正式投票。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/scnn86902m0hqmx4nb53b6ymjwsq5sm1">SPIP: Add the UUID data type</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">Costas Zarifis 提议为 Spark SQL 增加一等 UUID 数据类型，以替代当前 STRING/BINARY 存储，解决格式不一致、存储和计算开销高以及跨系统类型丢失问题。提案包括 16 字节 RFC 9562 类型、字面量、显式转换、排序/哈希、相关函数以及 Parquet/Arrow/Connect/PySpark 集成，并通过默认关闭的配置进行孵化。讨论中获得多位开发者支持，进展积极。</p>
+            <div class="key-points"><p><strong>@Costas Zarifis:</strong> 建议在 Spark SQL 中新增原生 UUID 类型，支持 16 字节规范值、字面量、显式转换、查询/分析操作、uuidv4/uuidv7 等函数，并与 Parquet、Arrow、Spark Connect 和 PySpark 集成。</p>
+<p><strong>@Cheng Pan:</strong> 支持该提案，并表示将暂缓返回 STRING 的 uuidv7 内建函数提案（SPARK-62446），等待 UUID 数据类型基础设施落地。</p>
+<p><strong>@Dongjoon Hyun:</strong> 对 SPARK-62609 表示 +1，认可提案细节。</p></div>
+            <p class="conclusion">社区初步支持新增 UUID 数据类型；下一步是推进相关 SPIP/SPARK-62609 的 UUID 类型基础设施建设，并以默认关闭的孵化方式逐步集成，同时暂缓独立的 STRING 类型 uuidv7 函数提案。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/nx1fb3jjn7mzg97nq2f0jhqwcc7wfzh6">[PSA] Apache Spark 4.4.0 status: RC1 blockers that need attention</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">本次讨论围绕 Apache Spark 4.4.0 RC1 发布前的状态、遗留 issue 清理和最后合入请求展开。Yicong Huang 表示 QA 期已结束，计划尽快切 RC1，并将 26 个未完成子任务移至 4.5.0。Nicholas Chammas 和 Szehon Ho 分别提出希望合入文档改进、Bug 修复以及一个未发布 DSV2 API 的小修复。</p>
+            <div class="key-points"><p><strong>@Yicong Huang:</strong> QA 结束后计划尽快制作 4.4.0 RC1，并清理 4.4.0 umbrella，将 26 个不适合再进入 4.4 的子任务移到 4.5.0。</p>
+<p><strong>@Nicholas Chammas:</strong> 希望合入导航栏文档改进、Bootstrap CSS 升级以及两个 Bug 修复 PR，并计划当天合入 branch-4.4。</p>
+<p><strong>@Szehon Ho:</strong> 请求合入针对尚未发布 DSV2 API 的小修复 SPARK-62880/PR #61410，以避免后续难以变更。</p></div>
+            <p class="conclusion">社区计划继续推进 RC1 发布，少量文档、Bug 修复和 DSV2 API 修复将尽快合入 branch-4.4；其余未完成事项推迟到 4.5.0。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/jbs0p9l3hx1oyrc9htv24626yyr7c36l">Does Spark Connect Gateway need to go through the ASF export process?</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Spark Connect Gateway 0.1.0 发布前是否需要因包含加密库而进行 ASF 出口合规流程。发起者询问该组件是否需单独出口登记，或可由现有 Apache Spark 条目覆盖，但目前社区尚未给出明确法律意见。</p>
+            <div class="key-points"><p><strong>@L. C. Hsieh:</strong> Gateway 容器镜像静态链接 rustls、ring、RustCrypto 等加密库，需确认发布前是否要走 ASF 出口流程、添加出口登记和 NOTICE 中的出口控制声明。</p>
+<p><strong>@L. C. Hsieh:</strong> 若 12 月 16 日前仍无回复，将转到 legal-discuss@ 继续讨论并保留当前线程可见性。</p>
+<p><strong>@Holden Karau:</strong> 建议去 legal-discuss 邮件列表咨询，认为那里更容易获得准确答案。</p></div>
+            <p class="conclusion">暂无明确结论；下一步是向 legal-discuss@ 寻求法律或合规意见。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/1p0vfkf1yobqnssmlyt2g4pngrln73ff">SPIP: Spark Connect for Spark FGAC</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">该邮件围绕 SPIP 提案“Spark Connect for Spark FGAC”展开，说明其已从原先的 Spark Connect 读取与并行读取议题中拆分出来。Holden 提供了设计文档和 JIRA SPARK-60738，并澄清该提案不依赖并行读取改进，但可借助其避免文件物化。</p>
+            <div class="key-points"><p><strong>@Holden Karau:</strong> 该提案已按 Dongjoon 要求从原议题拆分，并提供了设计文档与 JIRA SPARK-60738。</p>
+<p><strong>@Holden Karau:</strong> 该提案不依赖 Spark Connect Parallel Read Improvements，但可以从该改进中受益，以避免文件物化。</p></div>
+            <p class="conclusion">当前未形成最终结论，后续将基于设计文档和 JIRA 继续推进该 SPIP；并行读取改进可作为可选优化方向。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/4bf32mosvqsr159nswkd0l30lh569tyx">unsubscribe</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">该邮件主题为 unsubscribe，内容仅包含发件人签名及 Spark dev 邮件列表的退订方式，没有涉及实质性技术讨论或社区议题进展。</p>
+            <div class="key-points"><p><strong>@Mara Ruvalcaba:</strong> 邮件未提出具体技术观点，仅包含个人签名和退订说明。</p></div>
+            <p class="conclusion">无初步结论或下一步行动；如需退订，可发送邮件至 dev-unsubscribe@spark.apache.org。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/8yy0hvh47qm9spzktq22yp3vfq5t7h86">[Kubernetes] Host-local shuffle reads across executor pods with pod networking</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论聚焦在 Kubernetes 环境下保持 pod 网络（hostNetwork=false）时，Spark 是否支持同一节点上不同 executor pod 通过 hostPath 直接读取彼此的 shuffle 文件。发起人指出不同 pod IP 会掩盖节点本地性，并询问应继续推进 SPARK-23721 还是新建 shuffle 专项议题。</p>
+            <div class="key-points"><p><strong>@Hossein Mahdavipour:</strong> 希望在启用 spark.shuffle.readHostLocalDisk 时实现同节点 executor pod 直接读取对方 shuffle 文件，并确认是否需要通过 SPARK-23721 暴露底层节点主机名或另建 issue。</p></div>
+            <p class="conclusion">目前尚无明确结论，下一步是等待社区确认应跟进 SPARK-23721 还是提交新的 shuffle 相关 issue。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/9wworjnn2zcs15m83dlfphq0bb8jkqt5">SPIP: Dependency-Constraints Aware Query Planning</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">Ammar Chalifah 提出 SPIP，建议让 Spark 消费 Iceberg V4 或通用 DSv2 约束，以减少查询计划中不必要的 shuffle。该提案允许用户声明函数依赖和顺序依赖等约束，并通过可选配置让 Spark 信任这些约束，从而在满足分区或排序要求时避免额外 shuffle。</p>
+            <div class="key-points"><p><strong>@Ammar Chalifah:</strong> 建议引入并信任函数依赖、单射函数依赖、同序/反序顺序依赖等新约束类型，使 EnsureRequirements 和 ValidateRequirements 能在约束可保证需求时跳过额外 shuffle。</p></div>
+            <p class="conclusion">该提案目前处于社区征求意见阶段，尚未形成明确结论；下一步需结合 SPIP 草案、JIRA 以及 Spark 对 PRIMARY KEY、UNIQUE、CHECK 等现有约束的支持情况继续讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/tg7ky695qsk394jy3r7907567gzm3hvf">Spark Visualizer grounded in Spark Codebase</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">Nuthan Reddy 在社区分享了 Spark Visualizer，一个基于 Spark 代码库的交互式可视化指南，旨在帮助理解 Spark 内部架构、组件职责、RPC 协议和跨语言调用链路。项目已提供在线指南和文档，并支持逐步跟踪、多视图展示及语音讲解，模拟器功能仍在完善中。</p>
+            <div class="key-points"><p><strong>@Nuthan Reddy:</strong> 提出并分享 Spark Visualizer，通过交互式可视化展示 Spark 端到端架构、组件职责、RPC 端口和故障模拟，邀请社区试用并反馈。</p></div>
+            <p class="conclusion">目前尚未形成社区结论；下一步是邀请社区体验并提出反馈，作者将继续完善 Simulator 并考虑新增可视化流程。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Spark Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
