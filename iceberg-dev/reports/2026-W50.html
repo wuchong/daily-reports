@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iceberg 社区周报 | 2026-W50</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Iceberg 社区周报 | 2026-W50</h1>
+            <p class="date-range">2026-12-07 ~ 2026-12-13</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (2)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/g2d1387v63yc26bycfog15j6z1orz79r">Apache Iceberg Community Meetup Seattle - January 21</a></li>
+<li><a href="https://lists.apache.org/thread/bltqtv4kdg4sqdw17y8vj251vd6drht9">Apache Iceberg Meetup NYC - February 2 @ Google NYC</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (6)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/w3fs309jrd1hnr12mkzchhnrbqkm612t">Add the vector type to the Iceberg v4 spec</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">Ryan Blue 未正式提出 -1，但曾建议暂缓投票，原因是他对规范变更的评论刚被处理，希望再开放一段时间确认相关问题已修复。</p></li>
+<li><a href="https://lists.apache.org/thread/wzs8q3gdc9sl6hthpydr99d9t064xkdd">Add V4 root manifest encryption fields to snapshot</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">提供的投票回复中没有人提出 -1，因此没有异议原因。</p></li>
+<li><a href="https://lists.apache.org/thread/x8j6pg436kbnj3cg9skp7cvspr6gskxv">Spec: Add _last_updated_time row lineage metadata column in v4</a> <span class="status warning">⚠️ 有异议</span><p class="objection-inline">无人提出 -1；Badal Singh 指出在 column files spec（#16425）合并后，column updates 规则存在缺口，需要澄清。</p></li>
+<li><a href="https://lists.apache.org/thread/5dp9j34vvx82nlh9k9bycd2q500m2901">[C++] Release Apache Iceberg C++ 0.5.0 RC1</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/yryrr30z12k03b5yydqdvcq95j3qqfrm">[REST-SPEC] Add create, drop, and exists function endpoints</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/9o3vg4pf8l5pjct37qhj4b3yg6x93mbb">` Table spec changes to forbid writing ORC files in V4`</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/om262k0js5q4vmb5vq5zcgz2b50vl7d4">AI Generated contributions</a></h3>
+            <p class="meta">7 条回复 · 6 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg 社区如何管理 AI 生成贡献带来的 PR 激增与评审压力展开。社区倾向于通过限制开放 PR 数量、要求披露 AI 使用、改进 PR 模板等方式进行初步治理，并进一步探索自动化分诊和自动审查。目前尚未形成最终方案，但已明确先试行模板化披露与流程优化。</p>
+            <div class="key-points"><p><strong>@Fokko Driesprong:</strong> 建议限制单个贡献者开放 PR 数量、设置 bypass 白名单，并在 PR 模板和 AGENTS.md 中要求披露 AI 使用；同时不倾向关闭 CI 自动运行。</p>
+<p><strong>@Maximilian Michels:</strong> 认为仅限制 PR 数量只能治标，应要求 PR 说明真实意图和动机，通过分诊标记 review-ready，减少评审噪音。</p>
+<p><strong>@Russell Spitzer:</strong> 主张建立自动化分诊和初审机制，让自动化处理低影响、窄范围修改的首轮检查，人类评审保留最终决策。</p></div>
+            <p class="conclusion">初步方向是先用简单 PR 模板和 AGENTS.md 规范 AI 贡献披露，并考虑 5 个开放 PR 上限；下一步继续讨论并探索自动化分诊/自动审查机制，以提升高质量 PR 的评审效率。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/6q63jfxz76jpxxyxp6nls5ggkv55795s">[REPORT] December board report</a></h3>
+            <p class="meta">5 条回复 · 5 位参与者</p>
+            <p class="summary">讨论围绕 Apache Iceberg 12 月董事会报告展开，Ryan Blue 说明报告改为汇总实际发布与规范变更，并指出部分实现缺少发布亮点和下载页。Russell Spitzer 补充了社区健康数据，显示贡献者和活动量显著增长；多位成员随后补充 Go、Rust 等实现进展并响应完善下载页。</p>
+            <div class="key-points"><p><strong>@Ryan Blue:</strong> 董事会报告将聚焦已发布内容和规范变化，并提醒各实现需在投票/公告中提供高层摘要，同时解决下载页缺失问题。</p>
+<p><strong>@Russell Spitzer:</strong> 提供 9-11 月社区健康数据，新贡献者增长 80%，活跃贡献者增长 45%，相关数据将纳入报告。</p>
+<p><strong>@Badal Singh:</strong> 补充 Go 0.7.0/0.8.0 发布亮点，并计划为 Go 添加下载页、在后续投票邮件中加入发布亮点。</p></div>
+            <p class="conclusion">报告将纳入社区增长数据和各实现补充信息；下一步包括为 Go、C++ 等添加源码下载页，并在未来发布公告/投票邮件中加入更清晰的亮点摘要。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/3577fy2gc3w3tq98zsjk8cljhmzs77ky">Agent Review Skills</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">社区讨论在 Iceberg Java 仓库引入 Agent Review Skills，用蒸馏自活跃维护者的审查技能辅助 PR 审查。多数参与者认可其发现常见问题、减少重复反馈的价值，但认为仍不能替代人工审查和立即自动化。最终相关 review skills 已合并，并扩展到 issue/PR triage 场景。</p>
+            <div class="key-points"><p><strong>@Eduard Tudenhöfner:</strong> 提议加入覆盖 Spec、RevAPI、Tests 等组件的 agent review skills，并已根据反馈合并，后续提出 triage-issues skill。</p>
+<p><strong>@Ryan Blue:</strong> 试用后支持加入，认为能发现重复工作和潜在问题，但高层设计判断不足，不能替代 committer。</p>
+<p><strong>@Daniel Weeks:</strong> 支持作为辅助工具，认为可汇总常见审查反馈、提高一致性并减少审查周期，但不建议立即自动化。</p></div>
+            <p class="conclusion">社区倾向将 Agent Review Skills 作为人工审查的辅助能力先行落地；下一步是试用并收集反馈，同时探索用 triage-issues skill 进行问题分级和优先级排序。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/c953kr6pyb5hp2lpth3r7lp1mglhz6zk">Apache Iceberg C++ 0.5.0 release</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">社区讨论启动 Apache Iceberg C++ 0.5.0 发布，重点是自 0.4.0 以来已完成的多项核心功能和修复。Manu Zhang 建议按当前已就绪内容发布，不等待 Variant、全表加密、Puffin 统计集成和 v4 基础工作。多位参与者表示支持。</p>
+            <div class="key-points"><p><strong>@Manu Zhang:</strong> 提议启动 0.5.0 发布，范围包括表维护、读取优化和写入默认值支持等已完成功能，并询问是否存在阻塞项。</p>
+<p><strong>@Gang Wu:</strong> 支持发布提议，感谢 Manu 推动。</p>
+<p><strong>@Junwang Zhao:</strong> 支持按当前范围推进 0.5.0 发布。</p></div>
+            <p class="conclusion">初步共识是发布当前已就绪的 0.5.0 功能，不等待未完成的较大特性；下一步是推进发布流程并确认是否有阻塞性修复或 PR。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/spcrh8b5lchwhqnws5ybv7n1tybhb9l2">[FYI] 1.12.x release tag created</a></h3>
+            <p class="meta">3 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 Apache Iceberg 1.12.1 补丁版本的 backport 与发布准备展开。社区已创建 1.12.1 milestone，并提交 Spark、Flink、CVE 等修复的 backport PR。最新进展是继续收集额外 Flink Dynamic Sink 修复，并考虑基于当前修复集合切 RC。</p>
+            <div class="key-points"><p><strong>@Maximilian Michels:</strong> 创建并推进 1.12.1 backport PR，收集目标变更，并同意将额外 Flink Dynamic Sink 修复合入现有 PR。</p>
+<p><strong>@Sergei Nikolaev:</strong> 建议纳入两个 10 月合入的 Flink Dynamic Sink 相关修复，并询问是否需要单独提交 backport PR。</p>
+<p><strong>@Sung Yun:</strong> 认为当前积累的修复已足够，建议尽快切 RC，并表示投票通过后愿意协助发布制品。</p></div>
+            <p class="conclusion">下一步由 Maximilian 合入额外 Flink 修复，社区准备基于当前修复集合创建 1.12.1 RC 并进入发布投票流程。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/lpx1ckd3lb0h3ocmo55tf229l5hxyxpg">Cross-file format support with column files</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">社区围绕 Iceberg V4 中 column files 是否支持与 base file 跨文件格式展开讨论。多数参与者倾向于 V4 要求格式一致，仅保留未来版本再评估的余地；Péter 对限制替代格式表达保留意见。</p>
+            <div class="key-points"><p><strong>@Péter Váry:</strong> 担心 V4 强制格式一致会固化 Parquet 主导地位并削弱 ORC 等替代格式，后续再调整会更困难。</p>
+<p><strong>@Gábor Kaszab:</strong> 上次 V4 同步已决定不支持跨文件格式 column files，后续版本如有价值可再引入文件格式字段。</p>
+<p><strong>@Steven Wu:</strong> 原本倾向允许混合格式，但认可 V4 不混合格式更合理，可留待以后重新评估。</p></div>
+            <p class="conclusion">初步结论是 V4 不支持 column files 与 base file 使用不同文件格式；下一步按该结论推进规范与实现，并在后续版本视需求重新讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/tcpkockkn3bg3dq1g1v28okt6nypq9td">iceberg-rust: approved PRs ready for committer review</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">Iceberg-rust 社区围绕一批已获得批准且作者已处理反馈的 PR 展开，重点是请 committer 进行最终审阅和合并。Matt Butrovich 汇总了多个功能、修复和元数据相关 PR，Amogh Jahagirdar 表示已合并部分内容，较大的 PR 仍需更多时间审阅。</p>
+            <div class="key-points"><p><strong>@Matt Butrovich:</strong> 整理了一批已获批准或已处理评审反馈的 iceberg-rust PR，涵盖 catalog labels、SigV4 auth、manifest 分区字段、过滤条件处理、元数据表等内容，请求 committer 审阅。</p>
+<p><strong>@Amogh Jahagirdar:</strong> 已经审阅并合并了部分 PR，其中一些还有后续意见；较大的 PR 仍需要更多时间处理。</p>
+<p><strong>@Matt Butrovich:</strong> 此前通常在 Slack 的 #rust 频道零散发布待审 PR，后续可以考虑以较低频率汇总列表，方便大家按自己的时间安排审阅。</p></div>
+            <p class="conclusion">部分 PR 已开始被合并，剩余较大的 PR 将继续由 committer 审阅；社区可能采用更低频率的 PR 汇总方式来推进审查。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/g36tcfqoykr0zy3q34vpgnjn5pc4rhyc">NullPointerException fix in VendedAzureSasCredentialPolicy (#18786, #18788)</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区讨论 Iceberg Azure 模块中 VendedAzureSasCredentialPolicy 因字段赋值顺序导致的并发竞态及 NullPointerException 问题。作者已提交修复和并发测试并请求审查，维护者表示该问题可能被大量 AI 生成 issue 淹没，并将进一步查看。</p>
+            <div class="key-points"><p><strong>@Tobias Riemenschneider:</strong> VendedAzureSasCredentialPolicy 中存在竞态：volatile credential 先于普通 policy 字段发布，导致其他线程可能访问 null policy，从而在 ADLSFileIO 初始请求时抛出 NullPointerException。</p>
+<p><strong>@Tobias Riemenschneider:</strong> 该问题在生产环境中反复出现但不丢数据；已提交 4 行修复和并发测试，并询问是否需要调整测试、补充描述或指定 Azure 模块审阅者。</p>
+<p><strong>@Eduard Tudenhöfner:</strong> 该 issue 可能因项目收到大量 AI 生成 issue 而被遗漏，他会进一步查看该问题。</p></div>
+            <p class="conclusion">目前尚未形成最终合并结论；下一步是等待维护者或相关 committer 审查 issue/PR，并根据反馈决定是否调整并发测试。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/oy7yr46xq8k6zj5d634wk807yn2kmyyz">Iceberg contributor interested in the committer path</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg 从 contributor 到 committer 的路径展开。Rakesh 表达成为 committer 的兴趣并获得官方路径文档，Giuseppe 进一步询问非代码贡献的认可方式。Daniel 回应称所有贡献都受欢迎，但 committer 角色更强调代码审查和提交所需的信任与能力。</p>
+            <div class="key-points"><p><strong>@Fokko Driesprong:</strong> 向有兴趣的贡献者说明官方 “Path from Contributor to Committer” 文档，作为理解晋升路径的参考。</p>
+<p><strong>@Giuseppe:</strong> 认为现有路径偏重代码贡献和 PR review，建议更明确认可演讲、文档和社区建设等非代码贡献。</p>
+<p><strong>@Daniel Weeks:</strong> 社区欢迎所有形式的贡献，但 committer 需要代码审查与提交层面的信任；现有指南反映 PMC 共识，并非唯一或限制性路径。</p></div>
+            <p class="conclusion">初步结论是非代码贡献受社区欢迎，但不必然直接对应 committer 角色；后续可继续按现有路径参与代码贡献和评审，同时讨论是否在指南中更清晰体现非代码贡献。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/6h381wlnqozj574kk3qtkb013hmvhjxk">Accept any JSON number for float and double in SingleValueParser</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg SingleValueParser 是否应放宽 float/double 的 JSON 解析，接受任意 JSON 数字而非仅限浮点字面量。社区总体支持该兼容性改动，并已提交 PR #19279，将检查从 isFloatingPointNumber 改为 isNumber，同时保持序列化行为不变并补充测试。</p>
+            <div class="key-points"><p><strong>@Eduard Tudenhöfner:</strong> 支持放宽 SingleValueParser.fromJSON 的读取限制，以兼容其他实现写出的数字，但前提是不能溢出且可表示为 Float/Double。</p>
+<p><strong>@Gang Wu:</strong> 同意应允许任意 JSON 数字作为 float 和 double 的输入。</p>
+<p><strong>@Zhuo Wang:</strong> 提交 PR #19279，将 float/double 解析检查改为 isNumber，使 0、-1 等整数字面量可被接受，序列化仍输出带小数部分的值并增加测试。</p></div>
+            <p class="conclusion">初步结论是接受任意 JSON number 用于 float/double 解析；下一步是继续推进并合并 PR #19279。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Iceberg Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
