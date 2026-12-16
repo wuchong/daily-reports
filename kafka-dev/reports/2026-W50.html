@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka 社区周报 | 2026-W50</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kafka 社区周报 | 2026-W50</h1>
+            <p class="date-range">2026-12-07 ~ 2026-12-13</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (4)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/3s4ymsnysvngh4937ksxxpzt9p0o59cg">3.9.3 RC1</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/3gk65f3o3c59s5nt5784kmkds6wz5vmd">KIP-1308: Extend Header API for Common Value Types</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/8y3jowjh6o1rwl9dr1ovy41byljvcj56">KIP-1395: Redelivery delay and backoff for share groups</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/xwp87rpqlw7qb105x39ydg5jbyk8522q">KIP-1407: Add sugar method "join" to KafkaFuture</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/2o3d5qlqp0jzx7tj30rfbxqw0zmw80mo">Apache Kafka 4.2.3 and 4.3.3 releases</a></h3>
+            <p class="meta">4 条回复 · 3 位参与者</p>
+            <p class="summary">社区讨论 Apache Kafka 4.2.3 和 4.3.3 两个 bug fix 版本的发布计划，重点是纳入近期修复并通过更新 Docker 镜像中的 JRE 修复 CVE-2026-114938。讨论中确认了发布经理人选，并获得成员支持。期间 Matthias 曾提出 RM 需要 committer 权限，但随后澄清并撤回。</p>
+            <div class="key-points"><p><strong>@Chia-Ping Tsai:</strong> 提议发布 Kafka 4.2.3 和 4.3.3，并说明这两个版本将包含多项修复及修复 CVE 的 Docker 镜像；Omnia 和 Jiunn-Yang 分别担任发布经理。</p>
+<p><strong>@PoAn Yang:</strong> 对 4.2.3 和 4.3.3 发布表示支持，并感谢两位发布经理。</p>
+<p><strong>@Matthias J. Sax:</strong> 最初提醒发布经理需要 committer 权限，随后表示自己搞混并撤回该意见。</p></div>
+            <p class="conclusion">社区初步支持推进 Kafka 4.2.3 和 4.3.3 发布，发布经理安排基本确认，后续将按正常发布流程继续推进。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/j33yw7vgh36flmzmq4w04drj0x0vob6f">KIP-1347: Overriding voter set on storage formatting</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1347 在存储格式化时覆盖 voter set 的运维流程、CLI 展示和安全防护机制展开。Luke 根据 Gaurav 的反馈更新了 KIP，补充了恢复时停止节点、建议将元数据日志复制到所有 controller 和 broker，以及在 update-voter 时获取文件锁等内容。</p>
+            <div class="key-points"><p><strong>@Gaurav Narula:</strong> 建议 CLI 输出按 leader epoch 优先展示，并澄清是否需要复制到 broker、是否应停止节点，以及通过文件锁避免操作错误。</p>
+<p><strong>@Luke Chen:</strong> 已更新 KIP，增加恢复时停止节点、推荐复制替换所有 controller 和 broker 的日志文件，以及在 update-voter 时获取文件锁的说明。</p>
+<p><strong>@Gaurav Narula:</strong> 进一步建议增加 backup 和 restore 子命令，以提供更安全的备份、恢复和回滚保护。</p></div>
+            <p class="conclusion">Luke 认为回滚可以通过离线替换完成，因此暂不新增专门的 backup 子命令，而是已在 KIP 中补充 Rollback Procedure 文档说明。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/5p6460tss899o2bkmpz2k2mggyn1p2bj">KIP-1396: Consumer isolation level read-committed by default</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1396 是否将 Kafka 消费者默认隔离级别改为 read_committed，并关注其对事务读取延迟、aborted transaction 过滤和分层存储的影响。社区初步认可默认读取已提交数据更安全，但认为需要单独讨论 Kafka Streams 是否同步默认 exactly_once_v2。</p>
+            <div class="key-points"><p><strong>@Andrew Schofield:</strong> read_committed 会让消费者等待开放事务完成，默认变更应基于 AK 5.0.0 元数据版本生效；事务数据只有提交后才可靠，默认应提供可靠数据。</p>
+<p><strong>@Lucas Brutschy:</strong> 支持修改默认隔离级别，但 Kafka Streams 默认改为 exactly_once_v2 影响更大，应在本 KIP 之外单独讨论。</p>
+<p><strong>@Justine Olshan:</strong> 询问在事务生产非默认的情况下，为何消费者默认 read_committed，是否主要为防止忘记配置消费者。</p></div>
+            <p class="conclusion">初步倾向于将 read_committed 作为 AK 5.0 的消费者默认隔离级别，但需继续讨论动机和影响；Streams 是否默认 exactly_once_v2 将另行讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/2xpbd8q3r97cv8dfdfsdjwl769rxpv2k">Request to be added as a contributor in Jira</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">本次讨论围绕新贡献者请求加入 Apache Kafka Jira 贡献者列表或获取写权限，以便认领和分配 issue。邮件中涉及 KAFKA-12707 和 KAFKA-21753 两个 issue 的权限请求。维护者已确认相关权限设置完成。</p>
+            <div class="key-points"><p><strong>@kavali vyshnavi:</strong> 请求加入 Jira 贡献者列表并获取写权限，以便认领 KAFKA-12707，并已提交修复 PR。</p>
+<p><strong>@Mickael Maison:</strong> 确认已完成 kavali vyshnavi 的权限设置。</p>
+<p><strong>@Matthias J. Sax:</strong> 确认 Alejandro Benito 的 Jira 贡献者权限已设置完成。</p></div>
+            <p class="conclusion">相关 Jira 权限请求已处理完毕，请求者可继续认领 issue 并推进对应 PR。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/4krqvk4dlm6w1zw9pyhv1cdmojn74c52">KIP-1419: Raise the share group size limit and add a per-group override</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">社区讨论 KIP-1419，目标是提高 Kafka share group 的成员数量上限并支持按组覆盖，以满足慢处理、大成员数场景。作者根据反馈将方案调整为 broker 默认上限、broker 可覆盖最大上限和组级覆盖的三层配置。目前讨论集中在配置命名、硬上限数值以及相关校验与测试计划。</p>
+            <div class="key-points"><p><strong>@Muralidhar Basani:</strong> 提出提高 share group 成员上限并增加组级覆盖，后续调整为默认上限、最大上限和组覆盖三层配置，并建议硬上限为 50,000。</p>
+<p><strong>@Andrew Schofield:</strong> 支持提升限制，但要求采用 broker 默认上限与最大上限的配置模式，并强调必须保留上限和进行测试以防止内存耗尽。</p></div>
+            <p class="conclusion">初步方向是采纳“默认上限 + 可覆盖最大上限 + 组级覆盖”的配置模式，并倾向设置 50,000 硬上限；下一步是完善命名、测试计划以及确认相关配置校验是否引用新的最大上限。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/3ldjfovthfl1zh56p2oxn5nv9dvx9yko">[PR] Bump hugo-extended from 0.168.0 to 0.171.1 [kafka-site]</a></h3>
+            <p class="meta">2 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 kafka-site 仓库中将 hugo-extended 从 0.168.0 升级到 0.171.1 的 PR #942。该 PR 由 Dependabot 自动创建，随后被说明已由 PR #943 取代。最终 PR #942 被关闭。</p>
+            <div class="key-points"><p><strong>@dependabot[bot]:</strong> 提交 PR #942，将 hugo-extended 从 0.168.0 升级到 0.171.1。</p>
+<p><strong>@dependabot[bot]:</strong> 说明 PR #942 已被 PR #943 取代。</p>
+<p><strong>@dependabot[bot]:</strong> 关闭 PR #942。</p></div>
+            <p class="conclusion">PR #942 未继续推进，相关升级由 PR #943 承接。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/sr3xlhd7knpxqr0m1wpbrmywcxf5dho0">KIP-1403: Add GROUP_TYPE_INCOMPATIBLE and GROUP_STATE_TOO_LARGE error codes</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1403 新增 GROUP_TYPE_INCOMPATIBLE 和 GROUP_STATE_TOO_LARGE 错误码展开，重点是 GROUP_STATE_TOO_LARGE 在分配过大或离线分配写入失败时是否应返回给客户端。社区倾向于不将复杂的离线分配失败通知纳入本 KIP，而是保持服务端日志记录并留待后续讨论。</p>
+            <div class="key-points"><p><strong>@Dongnuo Lyu:</strong> 与 David 讨论后，倾向将 offloaded assignment 写入过大的情况排除在本 KIP 外，失败仍仅由 coordinator 记录，并已更新 KIP。</p>
+<p><strong>@Sean Quah:</strong> KIP 目标应是替换晦涩错误码，而非把组内所有错误都通知客户端；offloaded assignment 可通过失败指标反映，超时隔离场景不适合用普通错误码返回给剩余成员。</p>
+<p><strong>@Dongnuo Lyu:</strong> GROUP_STATE_TOO_LARGE 追加失败会不断重试的问题与本 KIP 相对独立，可以单独创建 ticket 跟踪。</p></div>
+            <p class="conclusion">初步结论是 offloaded assignment 写入过大暂不在本 KIP 中向客户端返回错误；下一步继续讨论至周末，随后发起投票，并可另开 ticket 处理重试问题。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/8otr1yh9dw41c3dovhfvqdlrvy4zbcpn">KIP-1343: Allow opt-in leader-only acknowledgement in DeleteRecords</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1343 为 DeleteRecords 增加可选确认机制，使调用方不必等待所有存活副本。TaiJu 提出 leader-only 响应，Ming-Yen 建议增加只等待 ISR 的中间模式以降低 leader 切换导致删除丢失的风险。目前 KIP 已根据反馈更新为三种确认模式。</p>
+            <div class="key-points"><p><strong>@TaiJu Wu:</strong> 提出 KIP-1343，让 DeleteRecords 在 leader 推进 log start offset 后即可返回，而不必等待所有存活副本。</p>
+<p><strong>@Ming-Yen Chung:</strong> 建议用枚举替代布尔 leaderOnly，增加 IN_SYNC_REPLICAS 模式，只等待 ISR，以兼顾性能和删除持久性。</p>
+<p><strong>@TaiJu Wu:</strong> 已采纳建议，将 KIP 更新为 ALL_LIVE_REPLICAS、IN_SYNC_REPLICAS 和 LEADER 三种模式，并说明 IN_SYNC_REPLICAS 需要满足 min.insync.replicas。</p></div>
+            <p class="conclusion">初步结论是 KIP 采纳三种确认模式的设计，其中 IN_SYNC_REPLICAS 类似 Produce 的 acks=all；后续可继续围绕该方案进行评审和完善。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/oprtpjfcpmlcrrltfg0gg07nqstfqwqk">Request for JIRA contributor permission</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">Sean（SeungTaek Lim）邮件请求社区将其添加为 Kafka JIRA 贡献者，用户名为 namest504。Mickael Maison 回复表示已完成添加。</p>
+            <div class="key-points"><p><strong>@Sean:</strong> 请求添加自己为 Kafka JIRA 贡献者，用户名为 namest504。</p>
+<p><strong>@Mickael Maison:</strong> 确认已处理该 JIRA 贡献者权限请求。</p></div>
+            <p class="conclusion">JIRA 贡献者权限已添加，暂无后续行动。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/dwwsgkry0n9xdrcg5c5fy5vzb0df6936">KIP-1420: Preserve per-processor stream-time across restarts and rebalances</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1420 展开，目标是在重启和 rebalance 后保留 Kafka Streams 中每个时间敏感 processor 的 stream-time，避免相同输入因状态丢失产生不同结果。提案计划将 processor 的 stream-time 随输入 offset 一起提交，并在任务初始化时恢复。社区初步认可该方向能提升处理确定性，但仍在持久化范围和 offset reset 处理细节上提出疑问。</p>
+            <div class="key-points"><p><strong>@Alieh Saeedi:</strong> 提出 KIP-1420：通过提交并恢复每个时间敏感 processor 的 stream-time，解决重启或 rebalance 后 stream-time 丢失导致结果不确定的问题。</p>
+<p><strong>@Matthias J. Sax:</strong> 认可 KIP 有助于提升确定性，但需要澄清 stream-time 的层级与持久化范围，认为新的 per-processor stream-time 可能需要写入该 task 的所有输入分区。</p>
+<p><strong>@Matthias J. Sax:</strong> 对 offset reset 时自动删除 processor metadata 的方案存疑，建议由 reset tool 重新提交不带 metadata 的 offset，并考虑显式参数与竞态条件。</p></div>
+            <p class="conclusion">目前尚未形成最终结论；下一步需要澄清 per-processor stream-time 的持久化方式，并讨论 offset reset 场景下 metadata 的更合理处理方案。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (108)</h2>
+            
+    <p>本周新建 <strong>108</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在 Kafka Streams 与消费者组/协议层的稳定性修复，包括再平衡、任务分配、状态存储、AsyncKafkaConsumer 和请求空值或异常处理等问题。同时涉及集群镜像、安全认证与授权、KRaft 控制器元数据以及协议字段清理等增强与缺陷修复。还包括大量测试与构建基础设施改进，尤其是 native 模式、Docker 或 ducker 镜像、压缩测试和 Gradle 插件升级。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Kafka Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
