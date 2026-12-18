@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluss 社区周报 | 2026-W50</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fluss 社区周报 | 2026-W50</h1>
+            <p class="date-range">2026-12-07 ~ 2026-12-13</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (3)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/wrhno9pcwmrxgzym8rnwvqbsywkmf6v3">FIP-31: Introduce Deletion Vectors to accelerate Primary Key Table Union Read over Iceberg (confirmation)</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/og7y8xwppczwpptcoz3ph8v6n4fn3bt7">FIP-31: Introduce Deletion Vectors to accelerate Primary Key Table Union Read over Iceberg</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/4f64vpj68zxro5cst4s9jy3fn37442l9">FIP-62: Support tiering Fluss data to Delta Lake</a> <span class="status passed">✅ 已通过</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (6)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ns9yz1fs4mgfsfrdjyctn0xdcrnp8zd1">FIP-31: Introduce Deletion Vectors to accelerate Primary Key Table Union Read over Iceberg</a></h3>
+            <p class="meta">3 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 FIP-31 引入 Deletion Vectors 以加速主键表在 Iceberg 上的 Union Read，重点更新了设计文档、接口协议和 read-your-writes 语义。双方最终就 v1 采用同步写入确认、Union Read 使用最新完整视图达成一致，并简化了相关 RPC 和字段。该提案已获得认可，准备进入投票阶段。</p>
+            <div class="key-points"><p><strong>@Anton Borisov:</strong> 更新 FIP 和设计文档，简化接口并明确 read-your-writes 保证；最初倾向写入确认不被 DV 就绪阻塞，而由 Union Read 等待 mask 达到高水位。</p>
+<p><strong>@yuxia:</strong> 建议 v1 在 DV masks 就绪后再确认写入，以避免交互式 Union Read 因个别 bucket 滞后变慢，并提供自然背压。</p>
+<p><strong>@Anton Borisov:</strong> 最终采纳 acks=all 下同步确认、Union Read 使用最新完整视图，保留后续 ASYNC 模式，并移除 change_count。</p></div>
+            <p class="conclusion">Yuxia 表示 LGTM 并 +1 开始投票；Anton 将在无进一步意见后发起修订公共接口的确认投票。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/9w7ohjlfmzdx1xb14lzxtc6z6nc5hrpy">FIP-68 Cluster Feature Versioning</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">邮件围绕 FIP-68 Cluster Feature Versioning 展开，重点讨论集群特性版本提升后的兼容性设计。主要关注点是旧客户端读取远程分层日志时的格式兼容与转换开销，以及故障切换和协调器恢复期间的版本状态一致性问题。</p>
+            <div class="key-points"><p><strong>@Yang Guo:</strong> 旧客户端直接从远程存储读取日志时无法绕过 TabletServer 的下转换逻辑，若新格式日志已分层到远端，旧客户端可能无法解码；由 TabletServer 下载并转换远程日志又会带来明显性能开销，因此建议 FIP 明确仅对需要转换的数据走服务端转换，或要求读取远程日志前先升级客户端。</p>
+<p><strong>@Zhe Wang:</strong> 关注 failover 场景：若 follower 尚未完成新版本应用就成为 leader，可能无法保证向旧客户端返回前正确下转换数据。</p>
+<p><strong>@Zhe Wang:</strong> 关注恢复语义：若 coordinator 已持久化版本提升但 TabletServer 尚未应用时发生故障，新的 coordinator 需要能够区分该状态与从未提升过的集群，并明确 no-rollback 保证是否覆盖该窗口。</p></div>
+            <p class="conclusion">目前尚未形成最终结论，下一步需要 Dionysis 在 FIP 中补充或澄清远程日志兼容策略、服务端转换边界，以及故障切换和元数据恢复场景下的版本一致性保证。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/pzm4mdqbryfqhskn3yfj1olrl3z71343">FIP-72: Record-Level Timestamps and Headers for Log Tables</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 FIP-72 为 Log Tables 引入记录级时间戳和 Headers 后，读写路径中的 Arrow 列投影、压缩以及 LimitScan 处理展开。提案方回应称时间戳开销较小可默认保留，但 Headers 可支持可选跳过，并计划引入 Headers 整块压缩以降低存储开销。</p>
+            <div class="key-points"><p><strong>@Yang Guo:</strong> 提出 FetchLog 列投影时是否需要省略 headers/timestamps、批压缩对校验和扫描的影响，以及 LimitScan 如何处理 V3 批等问题。</p>
+<p><strong>@liu han:</strong> 认为时间戳 delta 编码开销小，无需跳过；但 Headers 可能较大，支持客户端通过 FetchLog 标志可选跳过 Headers。</p>
+<p><strong>@liu han:</strong> 基准测试显示对 Headers 整块使用 LZ4/ZSTD 压缩可节省约 74%–95% 存储，计划将该能力补充到 FIP-72 中。</p></div>
+            <p class="conclusion">初步方向是保留时间戳、允许可选跳过 Headers，并支持可选 Headers 压缩；下一步需确认 FetchLog 协议扩展是直接纳入 FIP-72 还是作为后续 PR，并补充基准结果与提案更新。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/wwk6yr529bw66mnrdqoh0q2zgfhr9028">Which Fluss versions should the Kubernetes operator support?</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论聚焦 Kubernetes operator 首个版本应支持哪些 Fluss 版本，核心矛盾是安全重启 coordinator 依赖 Fluss 1.1 的新 API。Lorenzo 指出支持 1.0 需要额外兼容和弱保证，要求 1.1 可降低维护成本但会影响 1.0 用户并绑定发布时间。</p>
+            <div class="key-points"><p><strong>@Lorenzo Affetti:</strong> Operator 要安全重启 coordinator，需要识别 leader 并确认 standby 可接管；Fluss 1.1 的 Admin.describeCluster() 提供该能力，而 1.0 缺失相关客户端 API。</p>
+<p><strong>@Lorenzo Affetti:</strong> 如果同时支持 1.0 和 1.1，需要维护两套实现和测试，1.0 下只能依赖固定等待或读取 ZooKeeper 内部节点等弱保证方案。</p>
+<p><strong>@Lorenzo Affetti:</strong> 提出两个选项：支持 1.0 及以后并文档化限制，或要求至少 1.1；后者更简单但会放弃 1.0 用户，并使 operator 首个版本依赖 Fluss 1.1 发布。</p></div>
+            <p class="conclusion">目前未形成明确结论；下一步需要在支持 1.0+ 或要求 1.1+ 之间决策，并进一步考虑版本检测及首个 Pod 启动配置问题。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/vq7p2m65n0oy5k5l9hns10d33dfycjzm">Request for review on checkpointing</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">Keith Lee 在邮件中请求社区审阅一个与 checkpointing 相关的 PR。该 PR 用于修复在 HA 写入成功但响应未知，并且 JobManager 发生故障转移的边缘场景下可能出现的数据丢失问题。</p>
+            <div class="key-points"><p><strong>@Keith Lee:</strong> 提交 PR 修复 checkpointing/HA 写入边缘场景下的数据丢失 bug，并请求有 checkpointing 组件经验的开发者协助审阅。</p></div>
+            <p class="conclusion">目前尚未形成结论，下一步是等待有相关经验的社区成员审阅 PR。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/dz91dp6cm61xhtp4s0wk1wksd94052pn">FIP-19: Multiple datalake formats in one cluster, chosen per table</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">本讨论围绕 FIP-19 支持在单个集群中使用多种数据湖格式并按表选择的设计文档更新展开。作者针对此前未决的滚动升级、默认格式和移除格式问题提出了更简单的处理方案。当前进展是等待相关维护者确认后再更新文档。</p>
+            <div class="key-points"><p><strong>@Dharma Raghava Sai Shashank:</strong> 滚动升级时需先升级所有服务器，再添加第二种数据湖格式，后续可借助 FIP-68 的 feature gate 强制约束。</p>
+<p><strong>@Dharma Raghava Sai Shashank:</strong> 当配置 datalake.formats 后，datalake.format 应设为必填；未显式配置格式的表仍按现有默认方式解析。</p>
+<p><strong>@Dharma Raghava Sai Shashank:</strong> 如果移除某个已配置格式，但仍有湖表使用该格式，Coordinator 启动时应失败并给出明确错误信息和受影响表列表。</p></div>
+            <p class="conclusion">初步倾向采用作者提出的简化方案；若 Giannis Polyzos 认可，作者将继续更新 FIP-19 设计文档。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Fluss Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
