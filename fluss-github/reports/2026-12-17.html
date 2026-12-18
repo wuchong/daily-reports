@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-17</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-17</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 9 新 Issues</div>
+            <div class="stat">✅ 13 关闭</div>
+            <div class="stat">✨ 19 新 PRs</div>
+            <div class="stat">🎉 13 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5670">PR #5670</a> [lake] Remove the duplicated classes of the Iceberg 1.12 plugin</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5668">PR #5668</a> [lake] Run the Iceberg 1.12 plugin on Flink 2.2 and 2.3</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5664">PR #5664</a> [lake/iceberg] Write deletion vectors and stage row positions</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5653">PR #5653</a> [flink] Support secondary index declarations in Flink catalog</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5650">PR #5650</a> [flink] Allow tiering jobs to register storage client metrics</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5314">Issue #5314</a> [lake/iceberg] Write a round's delete files on the tiering writers</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Hi, I'd like to take over this issue</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/49892759191/job/153757859102 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/49892759191/job/153757859102 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5623">Issue #5623</a> [kv] Decompose KvTablet write lock and downgrade Replica.onKvFlushComplete() lock to reduce hot-bucket contention</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Hi @pisceslj, thanks again for offering to benchmark this! #5640 is now ready for testing. KV point…</li><li><span class="author">@pisceslj</span>: > Hi <a href="https://github.com/pisceslj">@pisceslj</a>, thanks again for offering to benchmark this! [#5640]…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5633">Issue #5633</a> [server] Replicate secondary indexes from source leaders</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: @wuchong @luoyuxia Thanks for the detailed feedback! The latest commit simplifies WAL batch lookahe…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5640">Issue #5640</a> [kv] Use lock-free snapshot acquisition for KV lookups and scans</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Hi @wuchong, @luoyuxia, @fresh-borzoni and @polyzos, could you take a look at this PR when you have…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5243">Issue #5243</a> [spark] Extend get_cluster_configs procedure output with default value, is_default and description columns</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: @Yohahaha Thanks for the review. The four comments are addressed in 8f4286b8: - `is_default` is NUL…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5648">Issue #5648</a> [common] Add the remote position index store: format, writer and reader</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you for the review, addressed. Feel free to merge to unblock https://github.com/apa…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4761">Issue #4761</a> [client] Support explicit target buckets for multi-table append writes</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Thanks for the update, @fxbing! Could you please rebase this PR onto the latest `main` and resolve…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5340">Issue #5340</a> [c++] Support bounded and streaming UnionRead</h4>
+            <ul><li><span class="author">@naivedogger</span>: @fresh-borzoni Thanks for the review! Rebased and resolved the conflicts with #5343. Switched to `s…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4939">Issue #4939</a> [flink] Isolate default KV snapshot leases per DataStream source</h4>
+            <ul><li><span class="author">@polyzos</span>: Thanks @hutiefang76.. LGTM 👍</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5388">Issue #5388</a> [lake] Fail early when a REST catalog requires server-side scan planning</h4>
+            <ul><li><span class="author">@polyzos</span>: Thanks @nhuantho! I pushed a commit that simplifies the check to reject only `server`, trims the te…</li><li><span class="author">@nhuantho</span>: Thanks @polyzos for your review. CI passes!</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5646">Issue #5646</a> [client] Fix rejected VARIANT appends and Arrow buffer leaks</h4>
+            <ul><li><span class="author">@swuferhong</span>: @loserwang1024 comments addressed.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4757">Issue #4757</a> [client] Fail lookups and writes on a dropped or re-created table instead of hanging</h4>
+            <ul><li><span class="author">@dstolis</span>: > Thanks <a href="https://github.com/dstolis">@dstolis</a> for reworking this. Both of my earlier points and […</li><li><span class="author">@polyzos</span>: Thanks @dstolis, this looks good to me. I pushed a commit on top: the coordinator bucket check no l…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/2915">Issue #2915</a> [tiering] Tiering Job Performance: Read-Write Pipeline Optimization</h4>
+            <ul><li><span class="author">@beryllw</span>: ## Split a single bucket into multiple tiering splits To address the first bottleneck in this issue…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5664">Issue #5664</a> [lake/iceberg] Write deletion vectors and stage row positions</h4>
+            <ul><li><span class="author">@luoyuxia</span>: cc @fresh-borzoni；@fresh-borzoni Thanks for you review. I already address your comments</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5547">Issue #5547</a> [rust] Support TLS and mTLS in the Rust client</h4>
+            <ul><li><span class="author">@morazow</span>: Hello @fresh-borzoni, thanks for the review 🤝 I have addressed your findings, please have another l…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5665">Issue #5665</a> [rust] Reload changed TLS certificate files in the Rust client</h4>
+            <ul><li><span class="author">@MaheshS08</span>: @morazow , can i work on this ?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5215">Issue #5215</a> [server] Skip log truncation for follower without leader</h4>
+            <ul><li><span class="author">@MaheshS08</span>: @polyzos , addressed all your comments, PTAL !</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5347">Issue #5347</a> [python][c++][elixir] Expose the SASL/PLAIN authorization ID</h4>
+            <ul><li><span class="author">@edish-github</span>: @beryllw do you plan to do the bindings yourself? If not, I'd like to take the Python part. A draft…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/4547">Issue #4547</a> [Iceberg] Bump Iceberg Version to 1.12</h4>
+            <ul><li><span class="author">@polyzos</span>: The Iceberg 1.12 plugin is done, so I'm closing this. | Part | PR | |---|---| | Split state and plu…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5654">Issue #5654</a> [test] Fix unstable FlussTableLakeSnapshotCommitterITCase</h4>
+            <ul><li><span class="author">@shreyasskasetty</span>: @fresh-borzoni Can you please review this PR?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4855">Issue #4855</a> [kv] Expose native RocksDB cache and read statistics</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Thanks for the thorough review, @polyzos! Since #5521 already covers the per-block-type cache hit/m…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/4854">Issue #4854</a> [kv] Expose bounded native RocksDB statistics at TS scope</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as not planned: #5521 already exposes the per-block-type block cache hit/miss metrics at ta…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5675">Issue #5675</a> [server] Repeated NotifyLeaderAndIsr during an in-flight AdjustIsr leaves the leader one bucket epoch behind ZooKeeper; its ISR never changes again</h4>
+            <ul><li><span class="author">@meltscheminov-brex</span>: Happy to submit a PR if you folks provide a preference on how to solve it from the list above.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5683">Issue #5683</a> [rust] Retry retriable errors when capturing a UnionRead read context</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @naivedogger PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5676">Issue #5676</a> [server] Register, checkpoint and clean the position index</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia @polyzos PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5677">Issue #5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia @polyzos PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5678">Issue #5678</a> [flink] Tier deletion vector rounds through the leader's log mask</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia @polyzos PTAL 🙏</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5633">PR #5633</a> [server] Replicate secondary indexes from source leaders</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: `IndexReplicationCoordinator.tryAcquireReadSlot()` now admits the replicator directly when a slot i…</li><li><span class="author">@wuchong</span>: `ReplicaManager` always supplies an `IndexReplicationManager` in production. Only `ReplicaTestBase`…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5413">PR #5413</a> [kv] Add managed RocksDB memory for primary-key tables</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: @wuchong Thanks for the thoughtful feedback and for running the JNI experiment! The numbers you obs…</li><li><span class="author">@wuchong</span>: Could we extract the calculation of `ROCKSDB_MEMORY_USAGE_TOTAL` into a separate method and read `m…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5648">PR #5648</a> [common] Add the remote position index store: format, writer and reader</h4>
+            <ul><li><span class="author">@luoyuxia</span>: `readBytesIfExists()` seems to be unused after the removal of `_STARTED` and the refactoring of the…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3820">PR #3820</a> [server] add lake-aware partition drop when auto-partition retention is enabled</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Thanks for raising this. I agree we'll need to distinguish manual freezes from pending drops for #4…</li><li><span class="author">@hackergin</span>: Get；Could we fence both freeze and delete operations with the coordinator epoch using `wrapRequests…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4130">PR #4130</a> [server] Support sequence groups in default merge engine</h4>
+            <ul><li><span class="author">@Kaixuan-Duan</span>: Although the Java client rejects `MergeMode.OVERWRITE` in `TableUpsert.createWriter()` for tables w…</li><li><span class="author">@platinumhamburg</span>: Good catch, thanks! I fixed this in 10b1c5daa by making `OVERWRITE` bypass sequence group arbitrati…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5646">PR #5646</a> [client] Fix rejected VARIANT appends and Arrow buffer leaks</h4>
+            <ul><li><span class="author">@loserwang1024</span>: I noticed that rebuilding the shredding statistics here introduces a new failure path that could po…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5625">PR #5625</a> [flink] Support dynamic range distribution for log table sinks</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Thanks for the reproducer. I removed the sink-local `AUTOMATIC` check in 26e0f057a. `ADAPTIVE_RANGE…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4757">PR #4757</a> [client] Fail lookups and writes on a dropped or re-created table instead of hanging</h4>
+            <ul><li><span class="author">@polyzos</span>: For a dropped and re-created table, these batches still carry the old table id. Here they get `Inva…</li><li><span class="author">@dstolis</span>: Done, the warning now logs only the message and the stack trace goes to debug.；Done. Batches whose…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4855">PR #4855</a> [kv] Expose native RocksDB cache and read statistics</h4>
+            <ul><li><span class="author">@polyzos</span>: Other RocksDB metrics use `Micros` (`rocksdbGetLatencyMicrosP99`, `rocksdbWriteStallMicrosTotal`),……</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5547">PR #5547</a> [rust] Support TLS and mTLS in the Rust client</h4>
+            <ul><li><span class="author">@morazow</span>: Good catch, thanks! Reproduced it with integration test. Added fixes 🤝 It now fails the connection……</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5664">PR #5664</a> [lake/iceberg] Write deletion vectors and stage row positions</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: If table.snapshot(snapshotId) is null we throw TableNoLongerTierableException, so the table stops t…</li><li><span class="author">@luoyuxia</span>: Thanks for flagging this, Anton. I checked Iceberg 1.10.1 and 1.12.0. In both versions, `BaseEquali…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5668">PR #5668</a> [lake] Run the Iceberg 1.12 plugin on Flink 2.2 and 2.3</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: nit: this is only needed for `mock(Table.class)` in `IcebergPartitionSpecValidatorTest` can we use……</li><li><span class="author">@polyzos</span>: Thanks @fresh-borzoni, addressed.</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5687">#5687</a> [server] Validate partition values against partition key types during partition creation <span class="author">@yangshangqing95</span> </li><li><a href="https://github.com/apache/fluss/issues/5682">#5682</a> [rust] Capturing a UnionRead read context fails right after a partition is created <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5675">#5675</a> [server] Repeated NotifyLeaderAndIsr during an in-flight AdjustIsr leaves the leader one bucket epoch behind ZooKeeper; its ISR never changes again <span class="author">@meltscheminov-brex</span> </li><li><a href="https://github.com/apache/fluss/issues/5672">#5672</a> [client] Historical partition writes hang when a table shrinks or is re-created with fewer buckets <span class="author">@yashgoyal0110</span> </li><li><a href="https://github.com/apache/fluss/issues/5671">#5671</a> [flink] Inconsistent validation, normalization, and ALTER TABLE handling for fields.* aggregation options <span class="author">@yashgoyal0110</span> </li><li><a href="https://github.com/apache/fluss/issues/5667">#5667</a> [lake] Follow-ups to the Iceberg 1.12 plugin <span class="author">@polyzos</span> <span class="labels">component=lake</span></li><li><a href="https://github.com/apache/fluss/issues/5665">#5665</a> [rust] Reload changed TLS certificate files in the Rust client <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/issues/5659">#5659</a> [client] Flink fails to start with group-offsets when the historical partition is enabled <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/issues/5657">#5657</a> [kafka] Honor bucket keys when producing to partitioned log tables <span class="author">@gyang94</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5686">#5686</a> [server] Validate partition values against partition key types during partition creation <span class="author">@yangshangqing95</span> </li><li><a href="https://github.com/apache/fluss/pull/5685">#5685</a> [flink] Add sys.drop_index procedure for secondary indexes <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5684">#5684</a> [rpc][server] Enable public secondary index creation with CREATE_TABLE v1 <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5683">#5683</a> [rust] Retry retriable errors when capturing a UnionRead read context <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5681">#5681</a> [server] Drop secondary indexes online <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5680">#5680</a> [flink] Expose read-only secondary index virtual tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5679">#5679</a> [server] Acknowledge writes after synchronous index replication <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5678">#5678</a> [flink] Tier deletion vector rounds through the leader's log mask <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5677">#5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5676">#5676</a> [server] Register, checkpoint and clean the position index <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5674">#5674</a> [flink] Harden validation and normalization of aggregation options <span class="author">@yashgoyal0110</span> </li><li><a href="https://github.com/apache/fluss/pull/5673">#5673</a> [client] Abort out-of-range historical batches on bucket shrink <span class="author">@yashgoyal0110</span> </li><li><a href="https://github.com/apache/fluss/pull/5669">#5669</a> [flink] Split tiering buckets at WAL segment boundaries <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/pull/5666">#5666</a> [python] Expose the SASL/PLAIN authorization ID <span class="author">@edish-github</span> </li><li><a href="https://github.com/apache/fluss/pull/5663">#5663</a> [docs] Correct bucket selection for log tables <span class="author">@hutiefang76</span> </li><li><a href="https://github.com/apache/fluss/pull/5662">#5662</a> [flink] Support secondary index lookups in Flink <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5661">#5661</a> [flink] Reuse discovered partition IDs for group offsets <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/pull/5660">#5660</a> [client] Fix group-offsets startup for the historical partition <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/pull/5658">#5658</a> [kafka] Route partitioned Produce writes by Fluss bucket key <span class="author">@gyang94</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5667">#5667</a> [lake] Follow-ups to the Iceberg 1.12 plugin <span class="author">@polyzos</span> <span class="labels">component=lake</span></li><li><a href="https://github.com/apache/fluss/issues/5649">#5649</a> [lake/tiering] Allow Flink tiering jobs to report storage client metrics <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/issues/5645">#5645</a> [client] Failed VARIANT appends can persist rejected rows and leak Arrow buffers <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5501">#5501</a> [server] Replicate secondary indexes from source leaders <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5412">#5412</a> [kv] Add managed RocksDB memory for primary-key tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5339">#5339</a> [c++] Support bounded and streaming UnionRead <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5314">#5314</a> [lake/iceberg] Write a round's delete files on the tiering writers <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5297">#5297</a> [common] Add the remote position index store: format, writer and reader <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/4930">#4930</a> [flink] DataStream FlussSource shares one KV snapshot lease ID per JVM, so one job can drop or overwrite another job's snapshot lease <span class="author">@ymkim1006</span> </li><li><a href="https://github.com/apache/fluss/issues/4854">#4854</a> [kv] Expose bounded native RocksDB statistics at TS scope <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/4706">#4706</a> [client] Lookups on a dropped table never return <span class="author">@nicolazar</span> </li><li><a href="https://github.com/apache/fluss/issues/4593">#4593</a> [lake] Fail early when a REST catalog requires server-side scan planning <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/issues/4547">#4547</a> [Iceberg] Bump Iceberg Version to 1.12 <span class="author">@polyzos</span> <span class="labels">component=lake</span></li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5670">#5670</a> [lake] Remove the duplicated classes of the Iceberg 1.12 plugin <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/pull/5668">#5668</a> [lake] Run the Iceberg 1.12 plugin on Flink 2.2 and 2.3 <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/pull/5664">#5664</a> [lake/iceberg] Write deletion vectors and stage row positions <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5653">#5653</a> [flink] Support secondary index declarations in Flink catalog <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5650">#5650</a> [flink] Allow tiering jobs to register storage client metrics <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/pull/5648">#5648</a> [common] Add the remote position index store: format, writer and reader <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5646">#5646</a> [client] Fix rejected VARIANT appends and Arrow buffer leaks <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5633">#5633</a> [server] Replicate secondary indexes from source leaders <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5413">#5413</a> [kv] Add managed RocksDB memory for primary-key tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5388">#5388</a> [lake] Fail early when a REST catalog requires server-side scan planning <span class="author">@nhuantho</span> </li><li><a href="https://github.com/apache/fluss/pull/5340">#5340</a> [c++] Support bounded and streaming UnionRead <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/4939">#4939</a> [flink] Isolate default KV snapshot leases per DataStream source <span class="author">@hutiefang76</span> </li><li><a href="https://github.com/apache/fluss/pull/4757">#4757</a> [client] Fail lookups and writes on a dropped or re-created table instead of hanging <span class="author">@dstolis</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
