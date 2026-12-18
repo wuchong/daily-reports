@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data+AI 全球日报 | 2026-12-17</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data+AI 全球日报 | 2026-12-17</h1>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="top-changes">
+            <h2>🔥 今日最重要的3个变化</h2>
+            <ol><li><strong>ClickHouse 推出 Jolt for Postgres Managed Disks</strong> — ClickHouse 为 Managed Postgres 引入本地 NVMe writeback cache，实现存储与计算解耦，并支持最高 256 TiB 扩展，显著提升托管 Postgres 的性能与容量弹性。</li><li><strong>ClickHouse 探索无向量索引的向量检索</strong> — ClickHouse 发布实验性 quantized codecs 方案，通过写入时生成压缩向量编码实现相似性搜索，减少传统向量索引构建和维护成本。</li><li><strong>AWS 深入解析 OpenSearch Service optimized engine</strong> — AWS 发布技术博客，拆解 Amazon OpenSearch Service optimized engine 的列式日志存储与查询机制，显示其围绕 Parquet 和 Lucene 构建低成本日志分析能力的方向。</li></ol>
+            <p class="judgment"><strong>总判断：</strong>今日 Data+AI 行业信号集中在数据平台底层架构优化：云厂商与数据公司正通过存储分层、列式格式、缓存加速和低成本向量检索提升性价比。ClickHouse 在 Postgres 与向量搜索方向持续扩展平台能力，AWS 则强化日志与可观测性场景的成本效率。</p>
+        </section>
+
+        <section class="top-signals">
+            <h2>📡 重要信号</h2>
+            
+    <article class="news-item">
+        <h3>Inside the Amazon OpenSearch Service optimized engine</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/inside-the-amazon-opensearch-service-optimized-engine/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-17</p>
+        <p class="summary">AWS 发布技术博客，深入解析 Amazon OpenSearch Service 于 2026 年 7 月推出的 optimized engine。文章通过追踪一条日志的处理路径，说明该引擎如何使用 Parquet 与 Lucene 存储数据、如何完成索引与查询，以及同一份 Parquet 数据如何服务 hot 节点和 warm 节点。该机制体现了 AWS 在日志分析场景中对列式存储、冷热分层和成本优化的进一步整合。</p>
+        <div class="impact">📊 数据平台影响：AWS 正将开放列式格式与搜索引擎结合，降低日志和可观测性数据的存储与查询成本，可能影响企业日志平台、数据湖分析和搜索型数据库的选型。</div>
+    </article>
+        </section>
+
+        <section class="product-tech">
+            <h2>💻 产品与技术</h2>
+            
+    <article class="news-item">
+        <h3>Introducing Jolt for Postgres Managed Disks</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/introducing-jolt-for-postgres-managed-disks">ClickHouse Blog</a></p>
+        <p class="date">2026-12-17</p>
+        <p class="summary">ClickHouse 推出 Jolt for Managed Postgres，通过本地 NVMe writeback cache 提升 Managed Disks 场景下的数据库性能。该方案允许存储独立扩展至最高 256 TiB，并在 pgbench 测试中达到接近裸金属 NVMe 的性能水平。此举显示 ClickHouse 正在强化其托管 Postgres 基础设施，兼顾容量弹性、成本控制与高性能事务处理能力。</p>
+        <div class="impact">📊 数据平台影响：该能力有助于降低大容量 Postgres 的存储成本并提升性能，增强 ClickHouse 在托管数据库和分析型数据平台中的竞争力。</div>
+    </article>
+    <article class="news-item">
+        <h3>Vector search without a vector index: quantized codecs in ClickHouse</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/vector-search-without-a-vector-index-quantized-codecs-in-clickhouse">ClickHouse Blog</a></p>
+        <p class="date">2026-12-17</p>
+        <p class="summary">ClickHouse 介绍一种无需传统向量索引的向量搜索方案：实验性 quantized codecs 会在数据写入时生成紧凑编码，相似性搜索先扫描压缩编码，再对候选结果读取完整 embedding。该方式减少了向量索引构建、刷新和维护成本，更适合高写入吞吐和持续更新的数据场景，但仍处于实验阶段，实际召回率、延迟和生产稳定性需要进一步验证。</p>
+        <div class="impact">📊 数据平台影响：为大规模日志、事件流和 AI 数据湖提供低成本向量检索路径，可能推动向量搜索从专用索引转向数据库原生能力。</div>
+    </article>
+        </section>
+
+        <section class="people-views">
+            <h2>👤 人物与观点</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="analyst-insights">
+            <h2>📊 分析师洞察</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="watchlist">
+            <h2>👀 观察列表</h2>
+            
+    <article class="watchlist-item">
+        <h3>ClickHouse Jolt for Postgres Managed Disks 可用性演进</h3>
+        <span class="status">待观察</span>
+        <p class="reason">Jolt 将本地 NVMe 缓存与托管磁盘结合，可能改善 Postgres 大容量场景下的成本与性能，但仍需观察生产稳定性、区域可用性和真实客户采用情况。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>正式 GA、更多云区域支持、客户案例或第三方基准测试。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>ClickHouse quantized codecs 向量搜索成熟度</h3>
+        <span class="status">待观察</span>
+        <p class="reason">无向量索引的向量检索方案具有低成本和高写入适配优势，但召回率、查询延迟、过滤条件和多模态场景表现仍需验证。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>实验功能转正、公开召回率/延迟基准、生产级过滤与混合查询支持。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>Amazon OpenSearch optimized engine 采用进展</h3>
+        <span class="status">待观察</span>
+        <p class="reason">optimized engine 于 2026 年 7 月推出，今日技术博客进一步披露内部机制，显示 AWS 正强化日志分析的成本效率，但实际客户迁移和节省效果仍需跟踪。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>客户采用案例、成本节省基准、与 OpenSearch Serverless 或日志分析产品进一步整合。</p>
+    </article>
+        </section>
+
+        <section class="stock-analysis">
+            <h2>📈 股票分析</h2>
+            <p class="disclaimer">⚠️ 以下内容仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+            
+    <article class="stock-item">
+        <div class="stock-header">
+            <span class="ticker">AMZN</span>
+            <span class="company">Amazon</span>
+            <span class="signal signal-neutral">⚪ 中性</span>
+        </div>
+        <p class="stock-summary">AWS 对 OpenSearch Service optimized engine 的深度解析显示其持续优化日志分析成本与性能，但属于产品技术更新，短期对 Amazon 股价影响有限。本分析仅供研究参考，不构成投资建议。</p>
+        <div class="stock-details">
+            <div class="catalysts">
+                <strong>🚀 催化剂</strong>
+                <ul><li>AWS 数据与日志分析产品成本效率提升</li><li>企业可观测性和日志分析需求增长</li><li>Parquet 等开放格式在 AWS 数据平台中的进一步整合</li></ul>
+            </div>
+            <div class="risks">
+                <strong>⚠️ 风险</strong>
+                <ul><li>云数据平台竞争激烈</li><li>开源 OpenSearch 和第三方日志平台可能分流需求</li><li>单一功能对 AWS 收入贡献有限</li></ul>
+            </div>
+        </div>
+    </article>
+        </section>
+
+        <footer>
+            <p>Generated by Data+AI Daily Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
