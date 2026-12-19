@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-18</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-18</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 7 新 Issues</div>
+            <div class="stat">✅ 6 关闭</div>
+            <div class="stat">✨ 5 新 PRs</div>
+            <div class="stat">🎉 7 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5696">PR #5696</a> [build] Link the C++ integration binaries with lld</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5679">PR #5679</a> [server] Acknowledge writes after synchronous index replication</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5662">PR #5662</a> [flink] Support secondary index lookups in Flink</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5654">PR #5654</a> [test] Fix unstable FlussTableLakeSnapshotCommitterITCase</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5547">PR #5547</a> [rust] Support TLS and mTLS in the Rust client</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5627">Issue #5627</a> [client] Skip the unused prefix of the first remote log segment</h4>
+            <ul><li><span class="author">@loserwang1024</span>: @swuferhong @leonardBang @fresh-borzoni , WDYT?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5676">Issue #5676</a> [server] Register and checkpoint the position index</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia @polyzos PTAL 🙏；@luoyuxia Makes sense, moved the orphan cleanup to a follow-up (#5692). T…</li><li><span class="author">@luoyuxia</span>: Could we move the orphan files cleanup into a separate follow-up PR? I'd prefer to get the happy pa…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5677">Issue #5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia @polyzos PTAL 🙏；@luoyuxia Makes sense, done. Deletion vector tables use `TAGGED` with the…</li><li><span class="author">@luoyuxia</span>: Given the upcoming code freeze, can we reuse the existing `KvValueLayout.TAGGED` for deletion vecto…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5678">Issue #5678</a> [flink] Tier deletion vector rounds through the leader's log mask</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia @polyzos PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4761">Issue #4761</a> [client] Support explicit target buckets for multi-table append writes</h4>
+            <ul><li><span class="author">@fxbing</span>: > Thanks for the update, @fxbing! Could you please rebase this PR onto the latest `main` and resolv…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5686">Issue #5686</a> [server] Validate partition values against partition key types during partition creation</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: Hi @fresh-borzoni could you please help review? thx!</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5560">Issue #5560</a> [trino] Push down partition predicates during partition discovery</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: Hi @fresh-borzoni created issue #5687 and PR #5686</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5666">Issue #5666</a> [python] Expose the SASL/PLAIN authorization ID</h4>
+            <ul><li><span class="author">@edish-github</span>: Hi @fresh-borzoni @naivedogger , could one of you take a look when you get a chance? This is my fir…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5620">Issue #5620</a> [rust] Support writes to historical partitions</h4>
+            <ul><li><span class="author">@luoyuxia</span>: @naivedogger</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5691">Issue #5691</a> [lake/lance] Upgrade the Lance Java SDK from 0.33.0 to 15.0.0</h4>
+            <ul><li><span class="author">@ddupg</span>: Hi @luoyuxia @xx789633 @wuchong , would you mind taking a look at this Lance SDK upgrade?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5481">Issue #5481</a> [server] Do not send unpersisted LeaderAndIsr after ISR removal fails</h4>
+            <ul><li><span class="author">@mcgrj</span>: little bump for this if possible please 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5662">Issue #5662</a> [flink] Support secondary index lookups in Flink</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: @luoyuxia Thanks for the review! Both comments have been addressed in 4cc735874c (and FIP-38 has be…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4725">Issue #4725</a> [common] Fix nested field IDs in Schema.Builder.fromColumns</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li><li><span class="author">@gyang94</span>: @loserwang1024 Hi, could you help to take a look this fix for a bug? It is relevant to schema defin…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4709">Issue #4709</a> Bump com.fasterxml.jackson.core:jackson-databind from 2.22.2 to 2.22.3 in /fluss-lake/fluss-lake-iceberg-1.12</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4708">Issue #4708</a> Bump at.yawk.lz4:lz4-java from 1.10.2 to 1.11.4 in /fluss-common</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4707">Issue #4707</a> Bump com.fasterxml.jackson.core:jackson-core from 2.22.2 to 2.22.3 in /fluss-lake/fluss-lake-iceberg-1.12</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4549">Issue #4549</a> [common] Fix auto-partition time validation for quarter and invalid dates</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4539">Issue #4539</a> [common] Make Decimal#hashCode consistent with Decimal#equals</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2871">Issue #2871</a> [helm] Restructure helm chart of Fluss</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2588">Issue #2588</a> [docgen]Refine ConfigOptionsDocGenerator and fix MDX formatting</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2356">Issue #2356</a> feat(cli): add Fluss CLI with AST-based parsing and 71% test coverage</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1510">Issue #1510</a> [client-tool] provide basic fluss Command Line framework based on Pic…</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5665">Issue #5665</a> [rust] Reload changed TLS certificate files in the Rust client</h4>
+            <ul><li><span class="author">@morazow</span>: Hello @MaheshS08 , sorry man just saw your comment. No, let me do this since it was already part of…</li><li><span class="author">@MaheshS08</span>: > Hello <a href="https://github.com/MaheshS08">@MaheshS08</a> , sorry man just saw your comment. No, let me do…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5680">Issue #5680</a> [flink] Expose read-only secondary index virtual tables</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Thanks for the thorough review, @luoyuxia! I've addressed all 10 review comments in 647cc2c0a (and…</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5382">PR #5382</a> [client] Recover idempotent writes after writer state expires</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we use `batch.sequencedBucket()` here instead of reconstructing the bucket from `originalPart…</li><li><span class="author">@fxbing</span>: Good catch! Updated the cleanup to use `batch.sequencedBucket()` and removed the now-unused `origin…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5662">PR #5662</a> [flink] Support secondary index lookups in Flink</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Could we also document `client.lookup.secondary-index.max-candidates` alongside the other `client.l…</li><li><span class="author">@platinumhamburg</span>: Done in 4cc735874c — added `client.lookup.secondary-index.max-candidates` right below `client.looku…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5680">PR #5680</a> [flink] Expose read-only secondary index virtual tables</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Is this additional metadata refresh necessary? `leaderFor()` already refreshes the metadata when th…</li><li><span class="author">@platinumhamburg</span>: Done in 647cc2c0a: reverted `MetadataUpdater` and moved `leaderFor()` before reading `getBucketCoun…</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5698">#5698</a> [build] Nightly run of Rust Build and Tests failed <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5697">#5697</a> [build] Nightly run of Client Integration failed <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5695">#5695</a> [build] The C++ integration job is cancelled while linking on arm64 runners <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5693">#5693</a> [kv] Support row TTL on deletion vector tables <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5692">#5692</a> [flink] Clean orphaned position index files in remove_orphan_files <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5690">#5690</a> Upgrade the Lance Java SDK from 0.33.0 to 15.0.0 <span class="author">@ddupg</span> </li><li><a href="https://github.com/apache/fluss/issues/5687">#5687</a> [server] Validate partition values against partition key types during partition creation <span class="author">@yangshangqing95</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5694">#5694</a> [rust] Reload changed TLS certificate files in the Rust client <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/pull/5691">#5691</a> [lake/lance] Upgrade the Lance Java SDK from 0.33.0 to 15.0.0 <span class="author">@ddupg</span> </li><li><a href="https://github.com/apache/fluss/pull/5689">#5689</a> [client] Close LogRecordReadContext after LIMIT log scan <span class="author">@erupts</span> </li><li><a href="https://github.com/apache/fluss/pull/5688">#5688</a> [test] Wait for partition bucket counts before coordinator restart <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/pull/5686">#5686</a> [server] Validate partition values against partition key types during partition creation <span class="author">@yangshangqing95</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5695">#5695</a> [build] The C++ integration job is cancelled while linking on arm64 runners <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5634">#5634</a> [test] Unstable test FlussTableLakeSnapshotCommitterITCase.testCommitCurrentCompactWithSeparateReadableOffsets <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5503">#5503</a> [server] Acknowledge writes after synchronous index replication <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5487">#5487</a> [rust] Support TLS and mTLS in the Rust client <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/issues/5339">#5339</a> [c++] Support bounded and streaming UnionRead <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/4760">#4760</a> [client] Support explicit target buckets for append writes <span class="author">@fxbing</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5696">#5696</a> [build] Link the C++ integration binaries with lld <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5679">#5679</a> [server] Acknowledge writes after synchronous index replication <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5662">#5662</a> [flink] Support secondary index lookups in Flink <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5654">#5654</a> [test] Fix unstable FlussTableLakeSnapshotCommitterITCase <span class="author">@shreyasskasetty</span> </li><li><a href="https://github.com/apache/fluss/pull/5547">#5547</a> [rust] Support TLS and mTLS in the Rust client <span class="author">@morazow</span> </li><li><a href="https://github.com/apache/fluss/pull/5340">#5340</a> [c++] Support bounded and streaming UnionRead <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/4761">#4761</a> [client] Support explicit target buckets for multi-table append writes <span class="author">@fxbing</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
