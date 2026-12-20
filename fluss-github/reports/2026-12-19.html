@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-19</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-19</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 0 新 Issues</div>
+            <div class="stat">✅ 3 关闭</div>
+            <div class="stat">✨ 0 新 PRs</div>
+            <div class="stat">🎉 2 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5680">PR #5680</a> 合并，暴露只读二级索引虚拟表，并关闭 <a href="https://github.com/apache/fluss/issues/5510">Issue #5510</a>。</li><li>🐛 <a href="https://github.com/apache/fluss/pull/5612">PR #5612</a> 合并，修复动态删除 remote.data.dirs 的校验与选择器问题，并关闭 <a href="https://github.com/apache/fluss/issues/5596">Issue #5596</a>。</li><li>✨ <a href="https://github.com/apache/fluss/issues/5509">Issue #5509</a> 关闭，Lookup Join 能力已合并，剩余读可见性工作整合到 <a href="https://github.com/apache/fluss/issues/5504">Issue #5504</a>。</li><li>🐛 <a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> 和 <a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> 报告 VariantCastsTest 相关用例不稳定，CI 出现断言失败。</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5311">Issue #5311</a> [lake/iceberg] Commit a round on its base, and stop tiering on foreign changes</h4>
+            <ul><li><span class="author">@nhuantho</span>: 贡献者表示希望认领该问题，并询问是否允许提交 PR 处理。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5509">Issue #5509</a> [flink] Integrate secondary index lookup and read visibility</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: 说明 Lookup Join 已并入 #5662，剩余读可见性和 Delta Join 验证整合到 #5504 统一推进。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: CI 检测到 VariantCastsTest.testTimestampStringBoundaries 不稳定，出现断言失败，需要关注。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: CI 检测到 VariantCastsTest.testNativeTimestampBoundaries 不稳定，出现断言失败，需要关注。</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2914">PR #2914</a> [kv] Implement KvTablet RocksDB Lazy Open</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 因 stale 10 天无活动，已被自动关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4492">PR #4492</a> [#4489] [server] Re-arm KV snapshot scheduling after a transient initialization failure</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 因 stale 10 天无活动，已被自动关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4661">PR #4661</a> [flink] Close discarded lake snapshot iterators safely</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 已 60 天无活动，若 10 天内无更新将被关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4735">PR #4735</a> [client] Wait for in-flight writes before historical rerouting</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 已 60 天无活动，若 10 天内无更新将被关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4742">PR #4742</a> [WIP][server] Fix stale metadata deletion for recreated tables and partitions</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 已 60 天无活动，若 10 天内无更新将被关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4754">PR #4754</a> [helm] Add standalone Kubernetes deployment for Fluss Gateway</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 已 60 天无活动，若 10 天内无更新将被关闭。</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <p class="empty">暂无</p>
+            <h3>Pull Requests</h3>
+            <p class="empty">暂无</p>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5596">#5596</a> [server] Deleting remote.data.dirs bypasses validation and leaves the old selector active <span class="author">@chaohaochen</span> </li><li><a href="https://github.com/apache/fluss/issues/5510">#5510</a> [flink] Expose read-only secondary index virtual tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5509">#5509</a> [flink] Integrate secondary index lookup and read visibility <span class="author">@platinumhamburg</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5680">#5680</a> [flink] Expose read-only secondary index virtual tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5612">#5612</a> [server] Fix deleting remote.data.dirs dynamically <span class="author">@zerolbsony</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
