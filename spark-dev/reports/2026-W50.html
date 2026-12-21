@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark 社区周报 | 2026-W50</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Spark 社区周报 | 2026-W50</h1>
+            <p class="date-range">2026-12-07 ~ 2026-12-13</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (4)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/slhq64ct77xsbbzsxbfzylcvlt7ns6pc">SPIP: Add a VECTOR data type</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/0fyoymn4yp6h3k6vs0g41hbdd7400t38">[SPIP] AI Functions for Spark</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/m8l83wsmco74n2c376gbg5cvhdfrr74y">SPIP: Add the UUID data type</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/54jgg0fqk6w4bqt57z2mmhq5w7y5p5hp">Release Spark 4.0.6 (RC1)</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ygw4gb2382363ok4vtmlowfv1rnwswxc">Deprecate `spark.sql.orc.impl` and its `hive` ORC impl in Spark 4.5, remove them in Spark 5.0</a></h3>
+            <p class="meta">3 条回复 · 4 位参与者</p>
+            <p class="summary">讨论提议在 Spark 4.5 中弃用配置项 spark.sql.orc.impl 及其选择的 hive ORC 实现，并在 Spark 5.0 中移除。提案认为 hive 实现已被默认 native 实现全面超越，存在正确性、功能缺失和性能问题。多位社区成员表示支持。</p>
+            <div class="key-points"><p><strong>@Cheng Pan:</strong> 提议弃用并移除 hive ORC 实现，理由是 native 实现更完善，hive 实现存在错误结果、缺少向量化和新类型支持，且历史兼容理由已不成立。</p>
+<p><strong>@Dongjoon Hyun:</strong> 表示 +1 支持该弃用和移除提案。</p>
+<p><strong>@杨杰:</strong> 表示 +1 支持该提案。</p></div>
+            <p class="conclusion">目前讨论形成初步支持，下一步是在 Spark 4.5 中对 spark.sql.orc.impl 及 hive ORC 实现进行弃用处理，并在 Spark 5.0 中移除，同时保留 Hive SerDe 路径。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/9kd3rvswvcx3mbkm6gy55w0wfd30omsb">Automated AI code review on new Spark PRs (trial)</a></h3>
+            <p class="meta">3 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Spark PR 自动化 AI 代码审查试用展开，重点是如何让审查机器人更有价值并减少噪音。参与者肯定了机器人对贡献质量的帮助，并提出简化评论、减少 P3/nit、明确审查状态等改进方向。目前对状态展示方式仍在协商，倾向避免直接 APPROVE 造成与人工批准混淆。</p>
+            <div class="key-points"><p><strong>@Nicholas Chammas:</strong> 机器人审查有帮助，但应更简洁，采用执行摘要加折叠细节，减少重复且低价值的 P3/nit，并在无 P0-P2 问题时给出批准状态。</p>
+<p><strong>@John Zhuge:</strong> 建议让 AI 以对抗式审查方式主动证伪 PR 声明，减少风格和 nit 检查，并通过问题分级、冻结 ID、限制复审轮次和人工升级来控制噪音。</p>
+<p><strong>@John Zhuge:</strong> 担心 bot 直接 APPROVE 会污染 GitHub 的 Approved 信号，提出用一行 COMMENTED review 标记已审且无 P0-P2 问题，以保留审查状态但不改变批准状态。</p></div>
+            <p class="conclusion">暂无最终结论；下一步将围绕优化输出格式、降低 nit 噪音、限制复审轮次，并评估用 COMMENTED 审查而非直接 APPROVE 来展示机器人审查结果。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/f25kjvskjfr8z2yjopv3wns7ktq9byvx">SPIP: Materialized Views in DSv2 Catalogs</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕在 Spark DSv2 Catalog 中引入物化视图的 SPIP 展开，提议新增物化视图 DSv2 API、相关 SQL 命令以及基于源表版本的默认正确读取机制。提案与正在投票的 Iceberg 物化视图规范对齐，并计划后续支持 Declarative Pipelines 和查询重写。目前该提案仍处于征求意见阶段。</p>
+            <div class="key-points"><p><strong>@huaxin gao:</strong> 提议在 DSv2 Catalog 中原生支持物化视图，包括视图定义、存储表、刷新记录，以及 CREATE、REFRESH、DROP、ALTER、SHOW、DESCRIBE 等 SQL 命令，并默认保证读取正确性。</p>
+<p><strong>@Walaa Eldin Moustafa:</strong> Iceberg 已有支持大部分相关命令的 DSv2 实现，建议 Spark 与 Iceberg-Spark 实现保持兼容，并就架构设计进行协调。</p>
+<p><strong>@huaxin gao:</strong> 该 SPIP 的目标是将物化视图能力内置到 Spark 通用 Catalog API 中，而非仅限 Iceberg；后续查询重写应放在 Spark 优化器中，并愿意与 Iceberg 规范保持一致。</p></div>
+            <p class="conclusion">暂无最终结论；下一步是继续征集对 Catalog API、过期数据读取行为以及与 Declarative Pipelines 集成方式的反馈，并根据 Iceberg 物化视图规范投票结果更新 API 后再推进 SPIP 投票。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/mtjq028v46ds02jodhpfnglzwwkw3ntx">Proposal: Indication Functions For PySpark</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕为 PySpark 增加原生数据状况指示函数展开，用于审计空值、空白、零/负值和数据倾斜等问题。提案人说明该功能为按需调用而非持续写入元数据，Holden 则建议在 JVM 层实现并关注成本。目前讨论仍处于方案澄清阶段。</p>
+            <div class="key-points"><p><strong>@Izunna Echianu:</strong> 提议为 PySpark 增加按需的数据状况指示函数，覆盖空值、空白、零/负值和数据倾斜审计。</p>
+<p><strong>@Holden Karau:</strong> 此类功能通常应在 JVM 层实现并暴露给 PySpark/其他语言，同时质疑持续记录元数据可能带来较高成本。</p>
+<p><strong>@Izunna Echianu:</strong> 澄清该功能不是持续跟踪元数据，只有用户调用时才计算；倾斜检查可由用户指定列以控制开销。</p></div>
+            <p class="conclusion">暂未形成最终结论；下一步需要评估在 JVM 层提供跨语言实现、按需调用的性能开销以及具体 API 设计。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ct04nwryqro7g9b79yrlqr4yfpbqrl5s">AI functions signature and error handling semantics</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Spark AI 函数的签名设计与错误处理语义展开。Prashant Singh 基于 SPIP 反馈更新了设计文档，并补充了跨引擎函数分析，同时提议安排专题会议讨论后续问题。Daniel Tenedorio 表示文档已更新，但自己在 1 月 5 日前不在办公室。</p>
+            <div class="key-points"><p><strong>@Prashant Singh:</strong> 提出了 AI 函数签名和错误处理方案，并分析了其他引擎中的相关函数实现。</p>
+<p><strong>@Prashant Singh:</strong> 明确当前执行语义仍属实验性、可能变化，并将 phase 0 签名中的凭证讨论延后。</p>
+<p><strong>@Daniel Tenedorio:</strong> 感谢文档更新，并说明自己在 1 月 5 日前无法参与。</p></div>
+            <p class="conclusion">目前尚未形成最终结论；下一步是社区审阅签名与错误处理设计文档，并确定后续同步会议时间。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/7kd0cg4kclyfklvdslcvklt2zf8lg265">SPIP: Add the UUID data type</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">社区围绕为 Spark 增加 UUID 数据类型的 SPIP 进行讨论。目前该提案已获得反馈与支持，并进入正式投票阶段。</p>
+            <div class="key-points"><p><strong>@Costas Zarifis:</strong> 感谢社区反馈与支持，宣布 UUID 数据类型 SPIP 投票已开启，并提醒在指定投票线程中投票以便正式统计。</p></div>
+            <p class="conclusion">下一步行动是社区成员在正式投票线程中提交投票，以推进该 SPIP 的表决流程。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/g1k1f8whlsgx0rkxcqmlsjzbcpnqhvyx">Request to be added as a Jira contributor (ksaiharshavinay)</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">Harsha 请求 PMC 将其 Jira 账号 ksaiharshavinay 加入 Contributors 角色，以便自行分配其正在处理的 Spark ticket。她已提交三个 PR，分别对应 SPARK-62876、SPARK-62882 和 SPARK-62924，并邀请社区评审。</p>
+            <div class="key-points"><p><strong>@Harsha:</strong> 已提交三个 Spark PR，但因权限不足无法在 Jira 中自行分配 ticket，请求加入 Contributors 角色。</p></div>
+            <p class="conclusion">下一步是等待 PMC 成员添加 Jira 权限，并由社区评审相关 PR。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/npbbsfm2o21m702fcfrkfd8ytmzrwq9x">Release Apache Spark 4.0.6</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">社区讨论发布 Apache Spark 4.0.6 作为 4.0 系列最终版本，Uroš 已切出 RC1 并开启投票。由于 RC1 切出后又有若干修复合入，正在征求 Dongjoon、Peter 等意见，判断这些修复是否阻塞发布以及是否需要否决 RC1 并制作 RC2。</p>
+            <div class="key-points"><p><strong>@Uroš Bojanić:</strong> 提议并推动发布 Spark 4.0.6，说明这将是 4.0 系列的最终版本，且 RC1 已切出并进入投票。</p>
+<p><strong>@Uroš Bojanić:</strong> 指出 RC1 切出后仍有多个修复进入 branch-4.0，询问这些修复是否关键到需要失败当前投票并切出 RC2。</p></div>
+            <p class="conclusion">当前 RC1 已发布并进入投票阶段；下一步需确认后续修复是否阻塞，若无阻塞则继续投票发布，否则可能否决 RC1 并准备 RC2。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/zwygfskdvrx0ggwb2yygpdvr4tmlf3ly">[SPIP] Spark Connect Parallel Read Improvements via ADBC</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论聚焦通过 ADBC 改进 Spark Connect 并行读取的 SPIP 提案。Holden Karau 在先前投票未通过后重新发起讨论，并补充了 files option 与 direct RPC 两种方案。该提案独立于 Spark Connect 从 Spark 读取的提案，但后者若通过可复用该能力。</p>
+            <div class="key-points"><p><strong>@Holden Karau:</strong> 在投票失败后重新推动讨论，提出并比较 files option 与 direct RPC 两种实现路径，并说明其与其他 Spark Connect 读取提案的关系。</p></div>
+            <p class="conclusion">尚未形成最终结论，下一步是继续讨论和评估文档中的两种方案。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/0vx1p9k0k2rcocgrwz2oftwkv7jn5mr3">SPIP: Distinguish row-order-independent nondeterministic expressions in Catalyst</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">该讨论围绕在 Catalyst 中区分行序无关的非确定性表达式，以改进 nondeterministic UDF 等场景下的优化语义。作者已根据反馈补充 SPIP 文档中的语义分类与未来工作，并 rebase 了零公共 API 变更的内部 PR #60776。当前重点是推动内部改动先行评审，同时继续讨论公共 API 设计。</p>
+            <div class="key-points"><p><strong>@Saurabh Maurya:</strong> 建议将 PR #60776 作为不涉及公共 API 的 Catalyst 内部步骤单独评审，并询问是否有 PMC 成员愿意 shepherd 该 SPIP。</p>
+<p><strong>@Serge:</strong> 其反馈促使讨论 per-query determinism、external action 与 row-order independence 的关系，并推动在 SPIP 文档中补充分类与未来工作。</p>
+<p><strong>@Saurabh Maurya:</strong> 公共 API 应保持可扩展，倾向采用可表达的 volatility/枚举设计，而 Catalyst 内部可先使用布尔标记，以避免多个布尔组合冲突。</p></div>
+            <p class="conclusion">初步方向是先推进内部无公共 API 变更的 Catalyst 改动，公共 UDF、DSv2 和 Connect API 形态继续讨论；下一步是确认是否评审 #60776 并寻找 PMC shepherd。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Spark Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
