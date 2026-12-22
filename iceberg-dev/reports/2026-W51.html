@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iceberg 社区周报 | 2026-W51</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Iceberg 社区周报 | 2026-W51</h1>
+            <p class="date-range">2026-12-14 ~ 2026-12-20</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (4)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/pjt9kp2cczmn9b18p7x09k3por3kgg3w">Iceberg Summit 2027 Registration is open!</a></li>
+<li><a href="https://lists.apache.org/thread/w9vn8rhnmxwyy7f9zzqzm6qbrshxg8c4">Hongyue Zhang and Junwang Zhao as new committers</a></li>
+<li><a href="https://lists.apache.org/thread/bbv3ol1yjwjonllypn6cg1y3k60o6j3z">Apache Iceberg Community Meetup Seattle - January 21</a></li>
+<li><a href="https://lists.apache.org/thread/0vf8g28m3myzd9rm01yzs6cj3x57m3l3">Apache Iceberg C++ 0.5.0 released</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (3)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/60wgjfw8kjyf3fx7wf69wql1ndkx837r">[C++] Release Apache Iceberg C++ 0.5.0 RC1</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/k07q673nko1d5h7z3nbz3kbp7st911m9">[REST-SPEC] Add create, drop, and exists function endpoints</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/9o3vg4pf8l5pjct37qhj4b3yg6x93mbb">` Table spec changes to forbid writing ORC files in V4`</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/1bo2cbs4wvnrko6fm8xmxc99tqptblv3">Iceberg Summit Promotional Videos on Youtube Account</a></h3>
+            <p class="meta">13 条回复 · 12 位参与者</p>
+            <p class="summary">Russell Spitzer 征询社区是否可以在 Iceberg 官方 YouTube 账号发布 Iceberg Summit 的非厂商宣传短视频。社区成员普遍支持，认为这有助于提升活动认知和参与，并认可保持厂商中立。</p>
+            <div class="key-points"><p><strong>@Russell Spitzer:</strong> 提议发布 Iceberg Summit 的短视频宣传内容，并强调内容不涉及特定厂商。</p>
+<p><strong>@Daniel Weeks:</strong> 支持发布峰会宣传内容，认为有助于提升活动知名度和参与度。</p>
+<p><strong>@Hongyue Zhang:</strong> 认可保持厂商中立的做法。</p></div>
+            <p class="conclusion">社区未提出反对意见，Russell 将发布活动合作方制作的宣传视频并分享链接，同时邀请社区提供更多视频；Danica Fine 表示可协助制作 YouTube Shorts。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/cd9x9fppokhqy7m4wqh4nv78j7bhq9ll">Migrating Iceberg to Jackson 3</a></h3>
+            <p class="meta">7 条回复 · 6 位参与者</p>
+            <p class="summary">邮件讨论聚焦 iceberg-core 是否迁移到 Jackson 3，以及是否应为下游项目提供 Jackson 3 序列化能力。与会者主要争论 parser/serde 是否属于公共 API，并形成三种方案：引入抽象层并支持 Jackson 3、仅增加 Jackson 3 serde、或保持现状由下游自行处理。目前讨论倾向于保持 iceberg-core 现状，未来可在新的主版本中内部切换到 Jackson 3。</p>
+            <div class="key-points"><p><strong>@Alex Dutra:</strong> 提出三种迁移方案，并转述 catalog sync 共识：iceberg-core 可继续暴露 Jackson 2 类型，应用应自带所需 serializer；需要社区决定是否由 Iceberg 维护 Jackson 3 serde。</p>
+<p><strong>@Russell Spitzer:</strong> 认为应先判断 parser 是否作为公共 API；如果不是，则不应将 JSON serde 作为 API 维护，倾向 Option 3，未来可在主版本中内部切换到 Jackson 3。</p>
+<p><strong>@Jean-Baptiste Onofré:</strong> 支持 Option 3，认为 parser 主要用于内部；直接使用 Iceberg 类型的下游项目如 Polaris 可以自行维护 Jackson 3 serializer。</p></div>
+            <p class="conclusion">初步倾向采用 Option 3：不在 iceberg-core 中新增 Jackson 3 serde，保持现状；后续需要明确 iceberg-core parser/serde 的 API 定位并更新文档，必要时征询下游项目需求。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/4x8d6ghp8gc4rtz316986ojq6f0jsmwl">iceberg-rust: one Arrow decoder for manifests and manifest lists</a></h3>
+            <p class="meta">6 条回复 · 5 位参与者</p>
+            <p class="summary">邮件讨论围绕 iceberg-rust 是否将 manifests 和 manifest lists 的解码路径统一为 Arrow reader，以替代现有 serde reader。多数参与者认可该方向，认为其更符合字段 ID 规范、可简化维护并提升大文件解析性能。讨论同时关注小 manifest 性能、过渡期修复、arrow-avro 依赖和行为变化等问题。</p>
+            <div class="key-points"><p><strong>@Matt Butrovich:</strong> 提议统一使用 Arrow reader，理由是字段 ID 解析更规范、减少双解码器维护成本，并且大 manifest 性能显著更好。</p>
+<p><strong>@Anoop Johnson:</strong> 支持统一 Arrow 解码，认为其与 Java 行为一致且有利于 v4 Parquet manifests；同时指出小 manifest 较常见，但原型优化已改善单条目场景。</p>
+<p><strong>@Andrei Tserakhau:</strong> 总体支持方向，但建议通过 RFC 明确过渡期 serde 修复、小文件与缓存设计、arrow-avro 依赖、行为变化及 File Format API 影响。</p></div>
+            <p class="conclusion">社区初步支持统一到 Arrow reader，但认为需要通过 RFC 进一步设计；Matt 已提交 RFC（apache/iceberg-rust#3982），后续将围绕小 manifest 性能、缓存、过渡修复和依赖发布机制继续讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/of1q3md3m4how2n7k7zlwxmwyv4hsrpj">Specular findings on iceberg-core (v2/v3 & REST)</a></h3>
+            <p class="meta">6 条回复 · 7 位参与者</p>
+            <p class="summary">Jack Vanlightly 使用 Specular 对 Iceberg core（v2/v3 提交、删除向量、快照过期/文件 GC、REST catalog）进行自动化形式验证，报告了 65 个可复现问题。社区认可其价值，但强调需要结合发生概率、实际可达性和引擎集成路径谨慎评估严重性，并指出部分问题与已有 issue/PR 重叠。讨论重点转向人工审查、复现验证，以及确认这些问题是否属于真实实现缺陷、规范缺口或已知问题。</p>
+            <div class="key-points"><p><strong>@Sylwester Lachiewicz:</strong> 部分 Specular 发现与已有 issue/PR 重叠，且其独立 TLA+ 模型也验证了其中若干问题，说明一些发现并非全新但仍需进一步确认。</p>
+<p><strong>@Gianluca Graziadei:</strong> 应谨慎解读报告中的严重性统计，很多问题可能属于运维、规范或重叠问题，需要评估是否可通过 Spark、Flink、Trino 等引擎实际触发。</p>
+<p><strong>@Neelesh Salian:</strong> 建议先在 Java 参考实现中逐项人工复现并确认问题真实可达，然后再开 issue，并进一步检查其他实现和一致性测试。</p></div>
+            <p class="conclusion">初步共识是报告有价值但不能直接采信全部结论；下一步应在 Java main 分支人工复现各发现，区分新缺陷、已知问题、规范缺口和不可达测试场景，再决定是否开 issue/PR，并同步检查其他实现与一致性验证工作。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/cwgtd3n6ll3zkzfrz7l48schszkp617q">New V4 Constraint Types: Functional & Order Dependency Constraints</a></h3>
+            <p class="meta">5 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕在 Iceberg V4 中新增函数依赖（FD）和顺序依赖（OD）约束，以支持查询优化、减少不必要的 shuffle。Ammar 将原提案中的两类约束合并为一个 FD 约束，并把 OD 作为 FD 的附加属性，同时提交了 spec 和 API/Core 相关 PR。社区主要关注真实用例、引擎侧价值验证，以及未强制校验约束可能带来的正确性风险。</p>
+            <div class="key-points"><p><strong>@Ammar Chalifah:</strong> 将 functional-dependency 和 order-dependency 合并为统一的 FD 约束，认为其可帮助引擎识别列间关系并优化查询，同时已提交 V4 spec 与 API/Core 实现 PR。</p>
+<p><strong>@huaxin gao:</strong> 质疑该约束在主流系统和 SQL 标准中的支持程度，建议先在 Spark SPIP / DSv2 层验证实际价值，再考虑纳入 Iceberg spec。</p>
+<p><strong>@Rakesh:</strong> 关注未强制执行的约束如果后续被违反，可能导致引擎跳过排序或优化后产生静默错误，建议考虑验证机制并说明与分区裁剪的区别。</p></div>
+            <p class="conclusion">目前尚未形成最终结论；下一步需要先推进 Spark 侧约束 API 和价值验证，并回应未校验约束的正确性风险、验证选项及与分区裁剪等优化的差异。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/gkw7ngd2j1jm6qh0sm1yp9g50sq2fs6o">Zero file commit</a></h3>
+            <p class="meta">4 条回复 · 5 位参与者</p>
+            <p class="summary">社区讨论 Iceberg 在 V4/V5 中是否仍需将 root manifest 写入存储，以降低提交延迟和存储开销。Péter 提出 catalog 重建、懒写和 catalog-only 三种方案，并延伸到零元数据文件提交的可能。讨论倾向于先推进 Level 1 的服务端冲突处理，同时对 Level 2/3 的可移植性和规范约束保持谨慎。</p>
+            <div class="key-points"><p><strong>@Péter Váry:</strong> 提出通过 catalog 重建 root manifest、按需懒写或完全由 catalog 持有 root，来减少提交路径中的存储写入和往返。</p>
+<p><strong>@Shawn Chang:</strong> 支持 Level 1，建议开放 SnapshotValidator 以支持自定义冲突解决；但担心 Level 3 下无 root manifest 表的可移植性和 REST 规范保障不足。</p>
+<p><strong>@Badal Singh:</strong> 建议 Level 1 从 append 场景开始并处理约束冲突；Level 2/3 可作为 V5 的 opt-in 模式，默认保留文件写入并支持按需导出 root。</p></div>
+            <p class="conclusion">初步共识是 Level 1 较易落地且价值明确，可进一步细化；Level 2/3 需作为 V5 关于 root 是否可仅存于 catalog 的设计问题继续讨论，重点解决可移植性、按需物化和冲突/约束验证。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/hbw10fplwp4tv6zorglr98y35w9wbr7k">Making metadata.json optional in storage</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕是否将 Iceberg 存储中的 metadata.json 设为可选，以及规范应如何描述该行为。多数参与者支持可选化，认为规范应定义互操作路径而非强制实现，并建议优先调整 REST 规范。</p>
+            <div class="key-points"><p><strong>@Daniel Weeks:</strong> 支持将 metadata.json 设为可选，规范应定义可互操作的表示，而不是强制具体实现行为。</p>
+<p><strong>@Russell Spitzer:</strong> 最关键改动是在 REST load table V2 响应中将 metadata-location 设为可选，其余可作为各 catalog 的实现细节。</p>
+<p><strong>@Péter Váry:</strong> 若 metadata.json 可选，应在规范中明确提醒用户：表可移植性可能依赖 catalog 能力，而不再仅依赖存储文件。</p></div>
+            <p class="conclusion">初步共识是支持将 metadata.json 设为可选，下一步优先修改 REST 规范，使 load table V2 的 metadata-location 可选，并可考虑简化表规范中的提交行为描述及补充可移植性说明。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/h86k2wt4johg62rosdw5305scyx3kklv">Creating a user's auth session from a SessionContext</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg 在多用户分布式引擎中如何让用户身份贯穿 Catalog 与 FileIO 认证。Sung Yun 提议 FileIO 携带用户 SessionContext，并为 AuthManager 增加可选方法，从该上下文直接创建用户会话，避免节点间序列化后退回 catalog 身份。</p>
+            <div class="key-points"><p><strong>@Sung Yun:</strong> 建议让 FileIO 携带用户 SessionContext，并新增可选 AuthManager 方法从上下文创建用户会话，且保持向后兼容。</p>
+<p><strong>@Alex Dutra:</strong> 认可更小 API 方向，但关注配置与身份边界、OAuth2 token 归属，以及原始 token 随 FileIO 传播的安全风险，建议优先使用身份引用。</p>
+<p><strong>@Sung Yun:</strong> 回应称身份信息由上下文承载、配置来自 AuthManager properties，建议新方法不读取并逐步弃用 SessionContext.properties；同时支持引用但保留短命 token。</p></div>
+            <p class="conclusion">初步方向获得认可，但仍需进一步讨论配置与身份的基础约定；下一步是完善提案文档，明确 refresh 行为、Javadoc 和安全建议，并继续征求引擎与 AuthManager 贡献者意见。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/05z3jo5pb0ypx86t54rtq9v3kn6z9dzf">[FYI] 1.12.x release tag created</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">Iceberg 社区讨论 1.12.1 发布准备，重点确认需要 backport 的 Spark/Flink 修复并推进 RC。目前已建立 milestone 并整理多个 backport PR，Sung 建议基于现有修复切 RC。Max 表示待 PR #19579 合并后创建 RC，并确认是否还需等待 PR #18407。</p>
+            <div class="key-points"><p><strong>@Maximilian Michels:</strong> 负责整理 1.12.1 backport PR，并计划在 PR #19579 合并后创建 RC，同时询问是否需要等待 PR #18407。</p>
+<p><strong>@Sung Yun:</strong> 认为当前修复数量已足够，建议尽快基于现有修复切 RC，并表示投票通过后可协助发布 release artifacts。</p>
+<p><strong>@Sergei Nikolaev:</strong> 提议补充两个 Flink Dynamic Sink 相关修复（#18626、#18541/#18594），Max 同意纳入现有 backport PR。</p></div>
+            <p class="conclusion">下一步由 Maximilian 在 PR #19579 合并后创建 1.12.1 RC；社区仍需确认是否等待 PR #18407，投票通过后发布。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/s5p7vglxgrkh13yfsmczvvrdjbh2tk7c">SPIP: Materialized Views in DSv2 Catalogs</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论聚焦于为 Spark DSv2 Catalog 引入物化视图的 SPIP，提案新增物化视图 API、独立 SQL 命令以及基于源表刷新状态的正确读取语义。Iceberg 社区已有相关实现，双方关注 Spark 原生 DSv2 接口与 Iceberg 规范及 Iceberg-Spark 实现之间的兼容性。</p>
+            <div class="key-points"><p><strong>@huaxin gao:</strong> 提议将物化视图的 DSv2 API 和 SQL 命令内置到 Spark，使任意 catalog（包括 Iceberg）都能实现物化视图，并为后续查询重写打基础。</p>
+<p><strong>@Walaa Eldin Moustafa:</strong> Iceberg 已实现支持多数相关命令的 Spark DSv2 catalog，建议协调 Spark 与 Iceberg-Spark 实现，确保兼容。</p>
+<p><strong>@huaxin gao:</strong> 该 SPIP 的目标不是 Iceberg 专属集成，而是把能力放入 Spark 本体和优化器，并愿意与 Iceberg 规范保持一致。</p></div>
+            <p class="conclusion">双方初步认同需要协调 Spark DSv2 API 与 Iceberg 规范；下一步是更新设计文档、根据 Iceberg spec 投票结果调整 API，并继续征求对 catalog API 和 stale read 行为的反馈。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Iceberg Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
