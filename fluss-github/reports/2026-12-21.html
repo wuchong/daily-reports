@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-21</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-21</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 14 新 Issues</div>
+            <div class="stat">✅ 5 关闭</div>
+            <div class="stat">✨ 12 新 PRs</div>
+            <div class="stat">🎉 4 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5688">PR #5688</a> [test] Wait for partition bucket counts before coordinator restart</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5683">PR #5683</a> [rust] Retry retriable errors when capturing a UnionRead read context</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5644">PR #5644</a> [client][server][flink] Support synchronous index watermark reads</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5382">PR #5382</a> [client] Recover idempotent writes after writer state expires</li><li>🐛 <a href="https://github.com/apache/fluss/issues/5724">Issue #5724</a> [rust][c++] Project and cast top-level VARIANT fields in log scans</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4725">Issue #4725</a> [common] Fix nested field IDs in Schema.Builder.fromColumns</h4>
+            <ul><li><span class="author">@loserwang1024</span>: I think the current behavior of `fromColumns()` is by design. Unlike `column()`, `fromColumns()` is…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5472">Issue #5472</a> [test] Unstable test EnableFlussOnLakeTableProcedureITCase.testEnableFlussWithTieringAndUnionRead</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/50591114071/job/156105058918 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/50673784661/job/156363585271 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/50673784661/job/156363585271 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5685">Issue #5685</a> [flink] Add sys.drop_index procedure for secondary indexes</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Consolidated into #5681 so online `DROP INDEX` (#5506) and Flink `sys.drop_index` (#5508) ship toge…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5581">Issue #5581</a> [flink] Add explicit VARIANT field projections to Flink sources</h4>
+            <ul><li><span class="author">@wattt3</span>: Hi @swuferhong, I'd like to work on this. Could you assign it to me? Please let me know if you plan…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4800">Issue #4800</a> [filesystems] Add Baidu Object Storage filesystem</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4783">Issue #4783</a> [rust] Align client logging coverage with Java conventions</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4061">Issue #4061</a> [server] Add off-loop coordinator health cache (mechanism only)</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5311">Issue #5311</a> [lake/iceberg] Commit a round on its base, and stop tiering on foreign changes</h4>
+            <ul><li><span class="author">@luoyuxia</span>: I'll take over it.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5703">Issue #5703</a> [rust] Fix projected Arrow log reads after adding columns</h4>
+            <ul><li><span class="author">@naivedogger</span>: Hi @fresh-borzoni, could you take a look at this Rust projection fix? Older batches need the write-…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5713">Issue #5713</a> [rust][c++] Read VARIANT values and project top-level fields</h4>
+            <ul><li><span class="author">@naivedogger</span>: Hi @swuferhong, @loserwang1024 and @fresh-borzoni, could you review the Rust and C++ VARIANT read s…</li><li><span class="author">@loserwang1024</span>: Thanks for working on this! Given the size and scope of this PR, could we split it into smaller, in…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5676">Issue #5676</a> [server] Register and checkpoint the position index</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you, good points, addressed, PTAL 🙏；@luoyuxia Thank you for the review, addressed,…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5677">Issue #5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you for the review, addressed, PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5288">Issue #5288</a> [lake] Keep a bucket's lake splits in write order for union read</h4>
+            <ul><li><span class="author">@jaimelopez89</span>: Thanks @luoyuxia, I appreciate your careful and detailed review of this, and I get the concern. I b…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5678">Issue #5678</a> [flink] Tier deletion vector splits through their deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you for the review, good points, addressed, PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5719">Issue #5719</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon</h4>
+            <ul><li><span class="author">@naivedogger</span>: @loserwang1024 This is the first pr as requested in 5713. Would appreciate your review!</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5676">PR #5676</a> [server] Register and checkpoint the position index</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Do we need `@Internal` here? The corresponding config option is user-facing and isn't marked as `@I…</li><li><span class="author">@fresh-borzoni</span>: Makes sense, done. A checkpoint is written once now: a writer creates the manifest only if there is…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5644">PR #5644</a> [client][server][flink] Support synchronous index watermark reads</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Good suggestion! Done in b0a9ecac1: added optional `sync_index_watermark = 12` to `PbFetchLogRespFo…</li><li><span class="author">@wuchong</span>: [GatewayKafkaProduceBackendTest.java:232](https://github.com/apache/fluss/blob/7088b6a02229ee77c199…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5677">PR #5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Can we rename `ChangeHandOff` to `KeyChangeQueue`? I find `ChangeHandOff` a bit abstract. `KeyChang…</li><li><span class="author">@fresh-borzoni</span>: The class is gone now, so addressed :)；Makes sense, done. No particular reason to keep it independe…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5678">PR #5678</a> [flink] Tier deletion vector splits through their deletion vectors</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Do we need a separate `DeletionVectorAdmin` interface here? I understand that we want to avoid expo…</li><li><span class="author">@fresh-borzoni</span>: Dropped it. It was for reading a round again: the re-seek could leave a stale fetch counted as prog…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5450">PR #5450</a> [elixir] Scan partitioned tables with Fluss.LogScanner</h4>
+            <ul><li><span class="author">@nicolazar</span>: thanks, good idea, added `Fluss.latest_offset/0`. 👍；indeed, renamed to `scan_record`.；@fresh-borzon…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5708">PR #5708</a> [lake/iceberg] Commit deletion vectors on the registered snapshot</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: The DV path is mixed into the ordinary one. Could we keep the ordinary commit and recovery as on ma…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4130">PR #4130</a> [server] Support sequence groups in default merge engine</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: A delete forgets the sequence, so a late write wins again. Say the row has pay_time = 200, a DELETE…</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5724">#5724</a> [rust][c++] Project and cast top-level VARIANT fields in log scans <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5723">#5723</a> [rust][c++] Reconstruct shredded VARIANT values and expose C++ reads <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5722">#5722</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5718">#5718</a> [client] A long poll for an idle bucket can delay a busy bucket on the same tablet server <span class="author">@chaohaochen</span> </li><li><a href="https://github.com/apache/fluss/issues/5717">#5717</a> [flink] Start the first round of a deletion vector table from a KV snapshot <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5712">#5712</a> [rust][c++] Write VARIANT values and COMPACTED logs <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5711">#5711</a> [rust][c++] Read COMPACTED logs and primary-key changelogs <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5710">#5710</a> [rust][c++] Read VARIANT values and project top-level fields <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5709">#5709</a> [client] Batch offset queries across partitions with per-bucket results <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/issues/5706">#5706</a> [FIP-74] Table-Level Replica Placement with Server Groups <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/issues/5704">#5704</a> [flink] Filter and delete pushdown mishandles DECIMAL scale, TIMESTAMP precision, and NULL literals <span class="author">@yashgoyal0110</span> </li><li><a href="https://github.com/apache/fluss/issues/5702">#5702</a> [rust] Projecting a newly added column fails on historical Arrow batches <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5701">#5701</a> [Feature] Support return mode for PutKv / Upsert operations <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5699">#5699</a> [kafka] Support VARIANT type for _kafka_rescue column <span class="author">@gyang94</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5721">#5721</a> [rust][c++] Project and cast top-level VARIANT fields in log scans <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5720">#5720</a> [rust][c++] Reconstruct shredded VARIANT values and expose C++ reads <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5719">#5719</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5716">#5716</a> [client] List bucket offsets across partitions by ID <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/pull/5715">#5715</a> [rust][c++] Write VARIANT values and COMPACTED logs <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5714">#5714</a> [rust][c++] Read COMPACTED logs and primary-key changelogs <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5713">#5713</a> [rust][c++] Read VARIANT values and project top-level fields <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5708">#5708</a> [lake/iceberg] Commit deletion vectors on the registered snapshot <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5707">#5707</a> [rpc][server][client] Support return mode for PutKv / Upsert operations <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5705">#5705</a> [flink] Validate decimal, timestamp, and null literals in pushdown extraction <span class="author">@yashgoyal0110</span> </li><li><a href="https://github.com/apache/fluss/pull/5703">#5703</a> [rust] Fix projected Arrow log reads after adding columns <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5700">#5700</a> [kafka] Support VARIANT type for _kafka_rescue column <span class="author">@gyang94</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5682">#5682</a> [rust] Capturing a UnionRead read context fails right after a partition is created <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5558">#5558</a> [test] Unstable test PartitionBucketCountRescaleITCase.testCoordinatorReloadsRegisteredPartitionCountsAfterRescale <span class="author">@app/github-actions</span> </li><li><a href="https://github.com/apache/fluss/issues/5504">#5504</a> [client][server][flink] Support synchronous index watermark reads <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5381">#5381</a> [client] Recover idempotent writes after idle writer state expires on the server <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/issues/4724">#4724</a> [Bug] Schema.Builder.fromColumns leaves nested field IDs unset <span class="author">@gyang94</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5688">#5688</a> [test] Wait for partition bucket counts before coordinator restart <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/pull/5683">#5683</a> [rust] Retry retriable errors when capturing a UnionRead read context <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5644">#5644</a> [client][server][flink] Support synchronous index watermark reads <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5382">#5382</a> [client] Recover idempotent writes after writer state expires <span class="author">@fxbing</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
