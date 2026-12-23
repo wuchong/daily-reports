@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka 社区周报 | 2026-W51</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kafka 社区周报 | 2026-W51</h1>
+            <p class="date-range">2026-12-14 ~ 2026-12-20</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (2)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/fb71054yzz4grdvbtncvkbqlhxzcn808">New Kafka PMC member: Omnia Ibrahim</a></li>
+<li><a href="https://lists.apache.org/thread/29clwjo3h1yjrz85o58890phof0jvz8f">New Kafka PMC member: Apoorv Mittal</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (7)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/khhrnzj0gpskw0pgrsqrcrjlks44r7wx">KIP-1405: Add partition-level DeleteRecords timeout metrics</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/lzm8xk2kv1h3wj9hl2d34ssl3brjyxdo">KIP-1308: Extend Header API for Common Value Types</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/30yrzwm85pgg85fxgmz1wplx0y8pqyjr">3.9.3 RC1</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/xcmpfpljbfvll7ozo7c6zfy499vkdx67">KIP-1342: Deprecate Authorizer#aclCount</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/2b8k0fdr85zxy85srqv5b78kcbc92q7m">KIP-1403: Add GROUP_TYPE_INCOMPATIBLE and GROUP_STATE_TOO_LARGE error codes</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/cbsnpyvklx3640wxb6m2zykgbwyxbtof">KIP-1390: Add a tokenless login callback handler for SASL/OAUTHBEARER</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/9ld8htsgy5yon15gq696kf6kxbx2pvky">KIP-1384: Base image for system test dependencies</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/rhcmt1bzwrl9vbtzzjgovoyb1lf9cwc5">KIP-1384: Base image for system test dependencies</a></h3>
+            <p class="meta">6 条回复 · 4 位参与者</p>
+            <p class="summary">讨论聚焦 KIP-1384 为 Kafka 系统测试依赖提供基础镜像，涉及镜像发布到 ghcr.io、版本清理、Docker 缓存、Vagrant/S3 过渡及下载量限制。作者根据评审意见更新了 KIP，补充发布流程中的清理规则、脚本警告和 Vagrant 提示，并开启 Infra 工单与下载量评估。整体反馈积极，主要遗留点是在 Vagrant 正式移除前如何保持其可用。</p>
+            <div class="key-points"><p><strong>@Federico Valeri:</strong> 建议明确版本清理策略，提示 Docker 缓存失效可能导致重新下载历史版本，并在 vagrant/base.sh 中添加弃用警告。</p>
+<p><strong>@Chia-Ping Tsai:</strong> 要求先向 Infra 确认是否允许发布 GitHub Packages，并评估从 archive.apache.org 的下载量以避免触发限流或封禁。</p>
+<p><strong>@Matthias J. Sax:</strong> 关注 Vagrant 在正式移除前是否应继续保留 S3 上传，以保证 Vagrant 环境仍然可用。</p></div>
+            <p class="conclusion">KIP 已获得积极反馈，作者已更新清理规则、脚本警告和 Vagrant 过渡说明，并创建 INFRA-28855 确认 ghcr.io 发布权限及首次推送后的包公开。下一步是按更新后的流程实施，在 Vagrant 移除前继续维护 S3 上传，最终随 KIP-1422 移除相关步骤。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/w5c2mt9n34nx86kokzof3hcfnczcjj0h">KIP-1311: Make Time/Timer public API</a></h3>
+            <p class="meta">4 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1311 是否将 Time/Timer 暴露为公共 API 展开，焦点逐渐转向缩小范围并保持 Time 内部使用。社区倾向用 Metrics.Internal.of() 和嵌套内部类方案替代公开 Time，并以 Metrics 作为首个迁移案例。目前仍需澄清 KIP-1311 与 KIP-1402 的职责边界后再推进。</p>
+            <div class="key-points"><p><strong>@Chia-Ping Tsai:</strong> 建议缩小 KIP-1311 范围，避免将 Time 公开，转向通过 Metrics.Internal.of() 和 KIP-1402 解决 Metrics 及 JavaDocs/checker 问题。</p>
+<p><strong>@Matthias J. Sax:</strong> 反对将 Time 变为公共 API，关注内部类不应暴露在 JavaDocs 中，并指出需要澄清 KIP-1311 与 KIP-1402 的范围重叠。</p>
+<p><strong>@Eric Chang:</strong> 已更新 KIP-1402，验证 @InterfaceAudience.Private 加 @hidden 可避免内部类出现在 JavaDocs，并提供不带 Time 的 Metrics 构造器作为替代。</p></div>
+            <p class="conclusion">初步方向是不再将 Time 公开，先通过 KIP-1402 支持内部嵌套类并迁移 Metrics；下一步需澄清两个 KIP 的范围划分，更新提案后再继续讨论或发起投票。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/q3bftmysrq5rw7w4s5w9ypmdbdcj65lz">KIP-1421: Client metrics for SASL/OAUTHBEARER token retrieval and refresh</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1421 为 SASL/OAUTHBEARER token 获取与刷新增加客户端指标。Parul 支持将指标放入现有 client metrics 并避免额外标签，Mark 已更新 KIP 明确指标注册范围和文档说明。双方还讨论了 HTTP 错误状态码在 rejected/unavailable 中的分类方式。</p>
+            <div class="key-points"><p><strong>@Parul Lakhotia:</strong> 支持将指标放在现有 producer/consumer/admin client metrics 中且不加额外标签，以避免基数膨胀；同时强调共享 LoginManager 会导致请求总量高估，需要在文档中突出说明。</p>
+<p><strong>@Mark Taylor:</strong> 已更新 KIP，新增文档计划、指标注册表和测试用例，确认刷新计数和过期时间指标由内置 OAUTHBEARER Login 注册，不依赖 FileJwtRetriever 或自定义 retriever。</p>
+<p><strong>@Parul Lakhotia:</strong> 建议按客户端是否重试来分类 HTTP 状态码，408 可归入 unavailable，501/505 因不会重试应保留在 rejected，并在文档中说明 rejected 表示不可重试。</p></div>
+            <p class="conclusion">初步共识是指标方案方向可行且注册范围已澄清，后续将按重试行为完善错误分类说明并继续推进 KIP 文档与实现。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/k61gg7c2c7hpfto2bt1k0p6kpnb7wlol">KIP-1381: Allow Brokers to Disable Compression Types for Client Writes</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1381 允许 Broker 禁用客户端写入的压缩类型展开，重点关注错误提示、监控手段以及对幂等和事务生产者的影响。作者回应将改进错误消息、增加拒绝指标和结构化日志，并补充失败路径说明。审阅者对修改方向表示认可。</p>
+            <div class="key-points"><p><strong>@Federico Valeri:</strong> 该限制属于 Broker 策略，默认错误信息不应归咎客户端，并需要可监控的拒绝统计和包含客户端身份的日志。</p>
+<p><strong>@Arnab Nandy:</strong> 计划复用现有错误码但返回更明确的异常消息，同时新增带压缩类型标签的 Broker 级指标和限速结构化日志。</p>
+<p><strong>@Arnab Nandy:</strong> 拒绝发生在日志追加前，幂等生产者由现有失败批处理恢复，事务生产者需中止事务，后续会补充说明和测试。</p></div>
+            <p class="conclusion">初步认可该 KIP 的修改方向，下一步是更新 KIP 文档并补充错误体验、监控日志设计、幂等/事务失败路径及测试覆盖。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/gp6y545ls6ohxgwg983z2x2pf2xposp3">[PR] Bump hugo-extended from 0.168.0 to 0.172.1 [kafka-site]</a></h3>
+            <p class="meta">2 条回复 · 1 位参与者</p>
+            <p class="summary">该邮件围绕 kafka-site 仓库中 hugo-extended 依赖从 0.168.0 升级到 0.172.1 的 PR #945 展开。Dependabot 自动提交了升级请求，但随后说明该 PR 已被 #946 取代并关闭。</p>
+            <div class="key-points"><p><strong>@dependabot[bot]:</strong> 提交 PR #945，将 hugo-extended 从 0.168.0 升级到 0.172.1。</p>
+<p><strong>@dependabot[bot]:</strong> 评论说明 PR #945 已被 PR #946 取代。</p>
+<p><strong>@dependabot[bot]:</strong> 关闭 PR #945，升级事项转由后续 PR 处理。</p></div>
+            <p class="conclusion">PR #945 已关闭，后续依赖升级由 PR #946 继续处理。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/gw61kffby7znwzytk4bytkx0vkojqrz3">KIP-1415: Symmetric reconciliation in the consumer rebalance protocol</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1415 为 consumer 与 streams 再平衡协议引入对称协调/确认机制展开，重点是兼容 Streams 的任务角色、进程内约束和角色转换。David Jacot 已根据反馈更新 KIP，补充现状说明、Streams 规则、字段命名和 API 行为，并澄清与 KIP-1412 的依赖及降级流程。</p>
+            <div class="key-points"><p><strong>@Matthias J. Sax:</strong> 需要详细说明 consumer 与 streams 的差异，尤其是 active/standby/warmup 任务角色、同进程唯一性、迁移确认和角色转换对新增 ack 机制的影响。</p>
+<p><strong>@David Jacot:</strong> 已更新 KIP 覆盖 consumer 和 streams，明确任务规则、未确认分配展示和字段命名，并说明本 KIP 依赖 KIP-1412；降级等待暂不阻塞管理工具，相关改进可另立 KIP。</p>
+<p><strong>@Lucas Brutschy:</strong> 更新后的 KIP 已解决其提出的问题，整体方案看起来可行。</p></div>
+            <p class="conclusion">KIP 已获得积极反馈并基本收敛，后续可按更新后的方案推进；更大的降级阻塞机制改进建议单独讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/g64wzmk5lw5co6b11hdkmp2ohcnz3hr3">KIP-1423: Allow configuring a default StreamPartitioner in Kafka Streams</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1423 提议为 Kafka Streams 新增 default.stream.partitioner 配置，以便为整个应用设置默认 StreamPartitioner，解决当前只能按算子指定且内部 repartition topic 无法配置分区器的问题。参与者重点讨论了默认分区器的值可见性、与显式分区器和查询元数据回退逻辑的兼容性、窗口键行为，以及类型安全和特殊内部主题的正确性。目前仍处于反馈阶段，作者需要进一步澄清并完善方案。</p>
+            <div class="key-points"><p><strong>@Alan Lau:</strong> 提议新增 default.stream.partitioner 配置，为整个 Kafka Streams 应用设置默认 StreamPartitioner，避免每个算子重复传入，并覆盖自动创建的 repartition topic 无法指定分区器的问题。</p>
+<p><strong>@Lucas Brutschy:</strong> 质疑默认分区器只能看到 null value 的限制，并询问其与 Produced 分区器、queryMetadataForKey 中调用方序列化器/显式分区器的回退行为，以及 Windowed key 下如何保持现有分区语义。</p>
+<p><strong>@Matthias J. Sax:</strong> 建议引入类似 UntypedStreamPartitioner 的接口以明确 Object 类型、降低运行时类型错误；强调 FK-join response topic 不应使用默认分区器，并将发现的代码问题单独提交为 KAFKA-21879。</p></div>
+            <p class="conclusion">尚未形成最终结论；下一步是作者回应值访问、回退语义、窗口键和类型安全等问题，并在实现中确保 FK-join response topic 不使用默认分区器，同时跟进已提出的相关 bug。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ybc6f22v9x3gd9qofnsqq9tbskgg0z2w">KIP-1416: Use Topic IDs in Kafka Streams Assignments</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 KIP-1416 是否在 Kafka Streams 任务分配中使用 topic IDs，并通过组级快照保存 TopicMetadata。Sanghyeok 认为快照用于故障切换后恢复既有分配，避免仅凭 subtopology 和分区号无法还原输入分区；Lucas 质疑其相对 consumer group 现有做法的必要性，并提出存储、任务报告和记录字段等问题。目前仍在澄清设计细节，尚未形成最终结论。</p>
+            <div class="key-points"><p><strong>@Sanghyeok An:</strong> Streams 现有分配信息不足以在 coordinator failover 后恢复任务输入分区，因此提议持久化组级 TopicMetadata 快照，以避免在每个成员分配中重复存储共享拓扑元数据。</p>
+<p><strong>@Lucas Brutschy:</strong> 质疑按每个 group epoch 写快照的必要性，认为元数据哈希未变时可复用旧快照，并要求说明为何 Streams 不能像 consumer group 一样基于当前 metadata image 计算。</p>
+<p><strong>@Lucas Brutschy:</strong> 建议保留已确认任务的报告语义，避免因等待元数据解析而停止上报任务，并指出快照引用所依赖的 SnapshotEpoch 字段在 schema 中缺失。</p></div>
+            <p class="conclusion">命名问题已解决，但快照必要性、存储优化、任务报告规则和 SnapshotEpoch 字段仍需作者进一步回应并更新 KIP。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/tob9q2y3mf3h1t50hop9571fgmz4tfzn">[PR] Bump hugo-extended from 0.168.0 to 0.171.2 [kafka-site]</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">讨论涉及 kafka-site 仓库中由 dependabot 提交的 hugo-extended 依赖升级 PR #943，版本从 0.168.0 升至 0.171.2。该 PR 已被关闭，原因是被新的 PR #945 取代。</p>
+            <div class="key-points"><p><strong>@dependabot[bot]:</strong> 关闭 PR #943，并说明该升级请求已被 #945 取代。</p></div>
+            <p class="conclusion">PR #943 不再继续处理，后续应关注或由 #945 继续完成相关依赖升级。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/5qdnzjc0vxb1y31dpcjwrj6zn3bvggfl">Request Confluence permission to submit KIP</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">sean lin 向 Kafka 社区申请 Confluence 权限，以便提交 KIP。Matthias J. Sax 回复表示相关权限应该已经配置完成。</p>
+            <div class="key-points"><p><strong>@sean lin:</strong> 请求开通 Kafka Confluence 权限以提交 KIP，并提供用户名 sean。</p>
+<p><strong>@Matthias J. Sax:</strong> 表示权限应该已经设置完成。</p></div>
+            <p class="conclusion">初步结论是 sean lin 的 Confluence 权限可能已开通，下一步可继续提交 KIP；如仍无法访问，可再向社区反馈。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (105)</h2>
+            
+    <p>本周新建 <strong>105</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在消费者组与协调器相关稳定性改进，涵盖 AsyncKafkaConsumer 的偏移量提交、再平衡、订阅变更、静态成员降级及经典组兼容等场景。同时也涉及 Kafka Connect、Streams 和 Share Group 的恢复代理、任务调度、偏移量存储与端到端投递验证等问题。此外还包括集群镜像接口整理、测试稳定性修复、遥测隔离和通用代码重构等基础设施工作。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Kafka Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
