@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-22</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-22</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 10 新 Issues</div>
+            <div class="stat">✅ 3 关闭</div>
+            <div class="stat">✨ 9 新 PRs</div>
+            <div class="stat">🎉 4 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5708">PR #5708</a> [lake/iceberg] Commit deletion vectors on the registered snapshot</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5703">PR #5703</a> [rust] Fix projected Arrow log reads after adding columns</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5677">PR #5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5676">PR #5676</a> [server] Register and checkpoint the position index</li><li>🐛 <a href="https://github.com/apache/fluss/issues/5736">Issue #5736</a> [rust] Retried log batch is sent without its rows</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5243">Issue #5243</a> [spark] Extend get_cluster_configs procedure output with default value, is_default and description columns</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: @Yohahaha Thanks for the review. The four comments are addressed in 8f4286b8: - `is_default` is NUL…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5678">Issue #5678</a> [flink] Tier deletion vector splits through their deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you for the review, good points, addressed, PTAL 🙏；@luoyuxia Thank you for the revi…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5713">Issue #5713</a> [rust][c++] Read VARIANT values and project top-level fields</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Thanks for working on this! Given the size and scope of this PR, could we split it into smaller, in…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5676">Issue #5676</a> [server] Register and checkpoint the position index</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you for the review, addressed, PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5719">Issue #5719</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon</h4>
+            <ul><li><span class="author">@naivedogger</span>: @loserwang1024 This is the first pr as requested in 5713. Would appreciate your review!；Thanks for…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5703">Issue #5703</a> [rust] Fix projected Arrow log reads after adding columns</h4>
+            <ul><li><span class="author">@naivedogger</span>: @fresh-borzoni Thanks for your review! Added the projection IT for both scanners in the latest comm…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/50887696621/job/157075525629 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/50887696621/job/157075525629 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4130">Issue #4130</a> [server] Support sequence groups in default merge engine</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Thanks @fresh-borzoni for the thoughtful review! I replied to each of your comments above to align…</li><li><span class="author">@fresh-borzoni</span>: @platinumhamburg @Kaixuan-Duan Thank you for the answers, lgtm overall can we rebase, pls? it confl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4773">Issue #4773</a> [lake] Fix position-delete commit failures in Iceberg V3 tiering</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4348">Issue #4348</a> [rpc] Add client-side RPC request deadlines</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li><li><span class="author">@hutiefang76</span>: I checked the overlap with #5032 and #5033 before rebasing. #5033 also applies the timeout to reque…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5708">Issue #5708</a> [lake/iceberg] Commit deletion vectors on the registered snapshot</h4>
+            <ul><li><span class="author">@luoyuxia</span>: @fresh-borzoni Thanks for review. Comments has been addressed. PTAL；Thanks for the review, @fresh-b…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5677">Issue #5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank for the review, addressed, PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5718">Issue #5718</a> [client] A long poll for an idle bucket can delay a busy bucket on the same tablet server</h4>
+            <ul><li><span class="author">@fxbing</span>: We observed a similar issue in production. Even after the incoming traffic dropped, some readers we…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5310">Issue #5310</a> [flink] Publish, validate and register a round at the tiering committer</h4>
+            <ul><li><span class="author">@luoyuxia</span>: I'll take over it.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5620">Issue #5620</a> [rust] Support writes to historical partitions</h4>
+            <ul><li><span class="author">@SteNicholas</span>: Ping @fresh-borzoni.</li><li><span class="author">@fresh-borzoni</span>: @SteNicholas Thank you, it's a big one, can we split it to make the review easier? e.g. 1. the log……</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4944">Issue #4944</a> [FIP-62][lake/delta] Support tiering and union read of log tables</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @jx2lee Thank you for the contribution it's almost 8k lines, can we split it to make it easier to r…</li><li><span class="author">@jx2lee</span>: > @jx2lee Thank you for the contribution > > it's almost 8k lines, can we split it to make it easie…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5735">Issue #5735</a> [kv] Apply committed pending deletes to deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia PTAL 🙏</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5708">PR #5708</a> [lake/iceberg] Commit deletion vectors on the registered snapshot</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: The DV path is mixed into the ordinary one. Could we keep the ordinary commit and recovery as on ma…</li><li><span class="author">@luoyuxia</span>: One case is a concurrent compaction of a file that this round doesn't touch. Suppose the Fluss posi…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5676">PR #5676</a> [server] Register and checkpoint the position index</h4>
+            <ul><li><span class="author">@luoyuxia</span>: nit: Could we check that `sst_files` and `files` are arrays before iterating? Jackson treats `"sst_…</li><li><span class="author">@fresh-borzoni</span>: Good point, dropped the re-read. A conflict is now a retriable StorageException, and the retry goes…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4130">PR #4130</a> [server] Support sequence groups in default merge engine</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: A delete forgets the sequence, so a late write wins again. Say the row has pay_time = 200, a DELETE…</li><li><span class="author">@platinumhamburg</span>: Good point. Sequence-group-aware conditional delete is already planned as the immediate next follow…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5677">PR #5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Could we rename `appliedEnd` to `nextOffsetToApply`? That would make it clearer that the offset its…</li><li><span class="author">@fresh-borzoni</span>: Good catch, #5303 only covers the rebuild up to the HW. Now the replay looks up the version that ea…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5719">PR #5719</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we check the logical types recursively through `ARRAY`, `MAP` and `ROW` here? Both sides pass…</li><li><span class="author">@naivedogger</span>: The schema check now recurses through `ARRAY`, `MAP`, and `ROW`, and a regression test verifies tha…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5678">PR #5678</a> [flink] Tier deletion vector splits through their deletion vectors</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Do we need `equals()` and `hashCode()` here? I only found two tests that rely on comparing `Deletio…</li><li><span class="author">@fresh-borzoni</span>: Done. Checked the callers: listOffsets, table stats and the two batch scanners just pass it on, and…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5450">PR #5450</a> [elixir] Scan partitioned tables with Fluss.LogScanner</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: offsets starts with integer keys, but next_offsets has %Fluss.TableBucket{} keys, so the merge adds…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5694">PR #5694</a> [rust] Reload changed TLS certificate files in the Rust client</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: This covers a changed CA, but the issue is about a renewed client certificate, and no test does a h…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5686">PR #5686</a> [server] Validate partition values against partition key types during partition creation</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: one gap: this still accepts values that no writer generates e.g. `createPartition(dt=2026-1-1)` is……</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5736">#5736</a> [rust] Retried log batch is sent without its rows <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5734">#5734</a> [kv] Limit the memory of deletion vectors and add metrics <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5733">#5733</a> [rust] Recover idempotent writes after idle writer state expires <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/issues/5730">#5730</a> [docs] Reorganize data type documentation and improve the Variant user guide <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/5728">#5728</a> Support specifying bucket.num when creating a partition <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/issues/5727">#5727</a> [rust] FLOAT and DOUBLE partition names differ from Java <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5724">#5724</a> [rust][c++] Project and cast top-level VARIANT fields in log scans <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5723">#5723</a> [rust][c++] Reconstruct shredded VARIANT values and expose C++ reads <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5722">#5722</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5718">#5718</a> [client] A long poll for an idle bucket can delay a busy bucket on the same tablet server <span class="author">@chaohaochen</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5735">#5735</a> [kv] Apply committed pending deletes to deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5732">#5732</a> [rust] Align FLOAT and DOUBLE partition names with Java <span class="author">@Adeeb5</span> </li><li><a href="https://github.com/apache/fluss/pull/5731">#5731</a> [docs] Reorganize data types and improve the Variant user guide <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/5729">#5729</a> [server][client][flink] Support setting bucket counts when creating partitions <span class="author">@fxbing</span> </li><li><a href="https://github.com/apache/fluss/pull/5726">#5726</a> [rust] Allow parallel Paimon split reads within a UnionRead bucket <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5725">#5725</a> [client] Avoid long polling when a peer bucket has buffered records <span class="author">@chaohaochen</span> </li><li><a href="https://github.com/apache/fluss/pull/5721">#5721</a> [rust][c++] Project and cast top-level VARIANT fields in log scans <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5720">#5720</a> [rust][c++] Reconstruct shredded VARIANT values and expose C++ reads <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5719">#5719</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon <span class="author">@naivedogger</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5702">#5702</a> [rust] Projecting a newly added column fails on historical Arrow batches <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5301">#5301</a> [kv] Keep each bucket's version offsets and pending deletes on its leader <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5298">#5298</a> [server] Register index changes with lake snapshots, and checkpoint the index store <span class="author">@fresh-borzoni</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5708">#5708</a> [lake/iceberg] Commit deletion vectors on the registered snapshot <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5703">#5703</a> [rust] Fix projected Arrow log reads after adding columns <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5677">#5677</a> [kv] Keep version offsets and pending deletes on each bucket's leader <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5676">#5676</a> [server] Register and checkpoint the position index <span class="author">@fresh-borzoni</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
