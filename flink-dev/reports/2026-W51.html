@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flink 社区周报 | 2026-W51</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flink 社区周报 | 2026-W51</h1>
+            <p class="date-range">2026-12-14 ~ 2026-12-20</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (2)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/kzf394pt71o11l1894pcjm1qw854msjz">Flink AWS Connectors 6.1.0 released</a></li>
+<li><a href="https://lists.apache.org/thread/pw7858l80zbtznzyqtr13wvo8cp9obbq">Apache Flink 2.4.0 released</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (3)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/t8nswsmg012663who910s31bn0dxs35d">Release 2.4.0, release candidate #2</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/qopv9v6p99ltjf82fqvzxwo8pc978wnn">FLIP-623: Java support policy</a> <span class="status passed">✅ 已通过</span></li>
+<li><a href="https://lists.apache.org/thread/orfstkwyrx892rc5oj7ct55l0r5xjjv3">Rename Apache Flink Agents to Apache Flink Agentic Streams</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/t1wjcn1rq8ox4ygk37f42985kc5hhn0g">Planning for Flink CDC 4.0</a></h3>
+            <p class="meta">3 条回复 · 3 位参与者</p>
+            <p class="summary">社区围绕 Flink CDC 4.0 规划展开讨论，重点是如何让 3.8 LTS 与 4.0 并行开发。Yanquan 提出了分支策略，并获得多位开发者支持；讨论也初步涉及 4.0 的技术基线、升级价值和用户价值。</p>
+            <div class="key-points"><p><strong>@Yanquan Lv:</strong> 提出从 master 切出 release-3.8 分支、master 升级到 4.0-SNAPSHOT 的并行开发策略，并认为 4.0 的价值包括 Flink 新能力、Debezium 升级以及更清晰的 Flink 2.x / Java 17 基线。</p>
+<p><strong>@Leonard Xu:</strong> 支持 4.0 规划，认可 Flink 2.x only、Java 17 最低版本和 Debezium 升级到 3.x，并建议评估后逐步移除旧的非增量快照实现。</p>
+<p><strong>@Hongshun Wang:</strong> 支持分支策略和 3.8 LTS 定位，同时关注 4.0 的核心用户故事，以及用户从 3.8 升级到 4.0 的实际价值。</p></div>
+            <p class="conclusion">社区初步支持将 3.8 作为 LTS 维护，同时启动 4.0 开发；下一步是按提议创建 release-3.8 分支、将 master 切换到 4.0-SNAPSHOT，并继续讨论 4.0 的优先级和用户价值。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/rhhv3c77osk6l5zk9bbko82oog7jnc33">[Kubernetes Operator] Support for Kubernetes Gateway API</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">讨论建议在 Flink Kubernetes Operator 中增加 Kubernetes Gateway API（HTTPRoute）支持，以替代传统 Ingress 暴露 Flink Web UI。发起人已创建 FLINK-39667 并提交初步 PR，实现 FlinkDeployment 的可选 HTTPRoute 支持。</p>
+            <div class="key-points"><p><strong>@Eduardas Kazakas:</strong> 由于 Ingress API 和 ingress-nginx 逐步退役，Operator 应支持 Gateway API，让用户无需依赖传统 Ingress 控制器即可暴露 Flink Web UI。</p>
+<p><strong>@Eduardas Kazakas:</strong> 建议先支持 FlinkDeployment CRD 的 HTTPRoute，再扩展到 FlinkBlueGreenDeployment CRD。</p>
+<p><strong>@Eduardas Kazakas:</strong> 已提交初始 PR #1293，希望维护者审阅并协助实现该特性。</p></div>
+            <p class="conclusion">目前尚未形成最终结论，下一步是审阅和推进 PR #1293，并考虑后续扩展到 FlinkBlueGreenDeployment。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/0op7rxhlr8y7xs7k2d8wxgmp8dg1bwf6">Proposal to Rename Apache Flink Agents to Apache Flink Agentic Streams</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区讨论将 Apache Flink Agents 更名为 Apache Flink Agentic Streams，以消除当前名称可能被误解为 Flink 运维 Agent 的问题，并突出其基于 Flink 有状态、事件驱动流处理的 AI Agent 框架定位。该提案建议在 1.0 发布前完成名称和包名调整，目前已获得积极反馈并形成初步共识。</p>
+            <div class="key-points"><p><strong>@wenjin:</strong> 提议在 1.0 发布前将项目更名为 Flink Agentic Streams，以更准确表达项目用途，并避免后续因包名调整破坏 API 兼容性。</p>
+<p><strong>@Yunfeng Zhou:</strong> 支持更名，认为新名称突出流式处理能力，体现与其他 Agent 框架的差异，且 1.0 发布是合适的改名时机。</p>
+<p><strong>@wenjin:</strong> 已收到积极反馈，将很快在单独邮件线程中发起正式投票。</p></div>
+            <p class="conclusion">社区已初步倾向采用 Apache Flink Agentic Streams 名称，下一步将发起正式投票；由于子项目更名需 PMC 批准，该提案将以独立提案形式推进。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/pg20tt99g7jttlnqkdzl2xhvjyp9pwsm">[PR] [FLINK-41784][ci] Add Maven 3.10.x to CI docker image [flink-ci-docker]</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">该讨论围绕在 Flink CI Docker 镜像中添加 Maven 3.10.x 的 PR 更新展开。作者说明已将 Maven 版本从 3.10.2 调整为 3.10.3，并因版本发布和提交签名问题强制推送分支，同时关联了 GitHub runner-images 中对 Maven 版本的需求。</p>
+            <div class="key-points"><p><strong>@dejan2609:</strong> 由于 Maven 3.10.3 已发布且原提交未签名，强制更新分支并将 MAVEN_WARM 从 3.10.2 改为 3.10.3。</p>
+<p><strong>@dejan2609:</strong> 将 PR 标题改为 3.10.x，以便后续补丁版本发布时无需再次改名。</p>
+<p><strong>@dejan2609:</strong> 该变更与 GitHub runner-images 中希望支持 Maven 3.9.16、3.10.3 和 4 RC 的需求相关，并表示当前不急于推进。</p></div>
+            <p class="conclusion">目前暂无紧急合并要求，后续可继续跟进 PR 评审，并关注与 GitHub runner-images 中 Maven 版本需求的关联进展。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/2hwnjwlfgkmzjhq5s8mzkf2bpvbz793w">Introduction – Interested in contributing to Apache Flink</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">Prabakar Shanmugam 希望将内部开发的 Apache Druid Flink connector 贡献给 Apache Flink 社区，并寻求贡献流程指导。Robert Metzger 表示社区对新连接器接收较谨慎，主要担心维护带宽、CI 测试和发布开销，建议先自行发布到 GitHub 或第三方生态目录。当前进展是等待 Prabakar 反馈是否能满足需求证明和至少两名活跃维护者等条件。</p>
+            <div class="key-points"><p><strong>@Prabakar Shanmugam:</strong> 其组织使用 Flink，并自研了 Apache Druid 连接器，希望贡献给社区供其他用户使用。</p>
+<p><strong>@Robert Metzger:</strong> 社区因 committer 维护带宽、CI/测试/发布开销等原因，对新连接器进入主仓库持谨慎态度。</p>
+<p><strong>@Robert Metzger:</strong> 建议先自行发布到 GitHub 或 flink-extended/flink-packages，若组织要求只能发布到 Apache/CNCF 等基金会，则需要再评估。</p></div>
+            <p class="conclusion">初步建议是不直接接收新连接器，先由贡献者自行发布并验证需求与维护者情况；下一步等待 Prabakar 对发布方式和维护安排的反馈。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/77oqb8m520q4by4f3rsvmcdqmmnqpvf8">Best-effort cleanup when an Operator close() throws an Error</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论 RegularOperatorChain.closeAllOperators() 在算子 close() 抛出 Error 时是否应提供尽力清理机制。当前实现只捕获 Exception，Error 会中断关闭流程，导致链中其他算子无法关闭并可能造成资源泄漏。提议考虑捕获 Throwable 以继续关闭剩余算子。</p>
+            <div class="key-points"><p><strong>@zihao chen:</strong> 当前 closeAllOperators() 只捕获 Exception，若某个算子 close() 抛出 Error，会中断后续算子关闭，建议提供 best-effort cleanup。</p>
+<p><strong>@zihao chen:</strong> AutoCloseableRegistry 只能将整个 OperatorChain 作为单个 closeable 处理，无法保证链内每个算子都得到清理。</p>
+<p><strong>@Prabakar Shanmugam:</strong> 回复“stop”，似乎要求停止该讨论，但未给出具体理由。</p></div>
+            <p class="conclusion">暂未形成明确技术结论；讨论被回复“stop”中断，下一步可能需要确认是否继续讨论或关闭该议题。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/4w6z372trd5wjhljksmq1vqh76r9s4tk">[E] Re:  Proposal to Rename Apache Flink Agents to Apache Flink Agentic Streams</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕将 Apache Flink Agents 更名为 Apache Flink Agentic Streams 的提案展开，多位社区成员表示支持。与会者认为新名称能更准确表达项目定位，并减少将项目误解为单一 AI Agent 或 Flink 助手的问题。整体进展积极，倾向在 1.0 发布前完成更名。</p>
+            <div class="key-points"><p><strong>@Xintong Song:</strong> 现有名称容易让人误以为 Flink Agents 是面向 Flink 用户的 AI 助手，支持在 1.0 前改名，并认为新名称符合 Flink 子项目命名习惯，突出 agents 与流处理结合。</p>
+<p><strong>@Jark Wu:</strong> “Agentic” 有助于避免被误解为 agent 本身，更清楚地表达这是一个让系统具备 agentic 能力的框架。</p>
+<p><strong>@Weiqing Yang:</strong> 新名称更能概括项目定位，且 1.0 发布是进行更名的合适时机。</p></div>
+            <p class="conclusion">初步共识是支持更名为 Apache Flink Agentic Streams，并建议在 1.0 发布前推进该改名。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/oc8brbxqy615tbgyzg72xog4rrk806jb">FLINK-39414: cleanup timeout after repeated JobManager disconnects</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLINK-39414 中 TaskExecutor 在 JobManager 反复断连后的分区清理超时语义展开。发起者通过确定性测试证明：多次断连可能产生多个未取消的清理定时器，较早的定时器可能在后续定时器仍挂起时触发分区清理。当前核心问题是恢复宽限期应从首次断连开始计算，还是每次断连都应重置超时并取消或隔离旧定时器。</p>
+            <div class="key-points"><p><strong>@Sylwester Lachiewicz:</strong> 在 TaskExecutor 与 JobManager 断连的恢复路径中，每次断连都会调度一个分区清理回调，但未发现对旧回调的取消或 epoch 隔离机制，因此旧定时器可能先触发并请求清理分区。</p>
+<p><strong>@Sylwester Lachiewicz:</strong> 该问题目前被视为超时语义或契约问题，而非已确认的生产缺陷；可通过 PR #30388 的调度器测试工具稳定复现该时序。</p>
+<p><strong>@Sylwester Lachiewicz:</strong> 需要社区澄清预期行为：恢复宽限期应从第一次断连开始计算，还是每次新的断连都应启动新的超时并使旧定时器失效。</p></div>
+            <p class="conclusion">目前尚未形成明确结论，下一步是等待社区澄清预期超时语义；发起者表示可提供确定性测试补丁以辅助评审，且暂未修改生产代码。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/1lrlzhc2gnr342bs8scjro3lstnh9hrp">Remove Deprecated Configuration Options/Keys in Flink</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Flink 移除废弃配置项/键的清理工作展开，重点关注被排除文档的超时配置是否应补充文档，以及部分 schema-registry 键是否因 Kafka connector 依赖而需保留。社区确认 schema-registry.subject 的自动补全逻辑仍在 Kafka connector 主分支中使用，贸然移除会破坏行为；同时认为 buffers-request-timeout 因错误提示会引导用户配置，应考虑文档化。</p>
+            <div class="key-points"><p><strong>@Chanhae Oh:</strong> 发现 taskmanager.network.memory.buffers-request-timeout 被排除在配置文档外，但错误信息会引导用户修改该项，建议单独提 ticket 讨论是否补充文档，而不要混入当前废弃键清理 PR。</p>
+<p><strong>@Krishna Sai:</strong> schema-registry.subject 相关回退仍被 flink-connector-kafka 主动使用，移除会破坏自动 subject 命名；而 schema-registry.url 和 schema-registry.schema 未在相关 connector 仓库中被引用。</p>
+<p><strong>@Yuepeng Pan:</strong> 认可 Krishna Sai 提供的历史背景和相关处理意见，并表示 +1 支持。</p></div>
+            <p class="conclusion">初步共识是废弃配置键清理需区分处理：与 Kafka connector 行为相关的键应谨慎保留或先协调连接器侧修改；文档缺失问题建议另开 ticket 单独处理，不纳入当前移除 PR。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/7vsqdw36y8h2n2c3pns05wdxvm0v7wdj">Operator-managed park/resume (scale-to-zero) for FlinkDeployments</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FlinkDeployment 的 operator 管理 park/resume（scale-to-zero）方案展开，核心是如何安全、准确地触发作业从暂停状态恢复。Efrat 担心完全依赖 KEDA/Kubernetes operator 的外部指标唤醒在 Kafka source 等复杂场景下容易出错，建议保留 JobManager 并由 source connector 实现唤醒策略；João 则强调外部控制器方案的权限和资源开销可控，并指出依赖问题并非单方面。</p>
+            <div class="key-points"><p><strong>@Efrat Levitan:</strong> Kafka source 存在读取特定分区/偏移量/时间戳、不可见记录、watermark alignment 以及动态 topic 消费等复杂性，基于外部指标的唤醒容易出错；建议保留 JobManager，由 source connector 基于预配置设置实现更准确的唤醒策略。</p>
+<p><strong>@João Boto:</strong> 外部方案的 per-job RBAC 成本较低，默认只需少量权限；如果已有 ServiceAccount，可复用现有配置，新增资源主要是 ScaledObject 和一个 pod Deployment。</p></div>
+            <p class="conclusion">目前尚未形成最终结论；Efrat 的建议不作为阻塞项，后续需要进一步评估唤醒信号的实现位置、准确性、适用范围以及资源开销。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (79)</h2>
+            
+    <p>本周新建 <strong>79</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在运行时与调度稳定性，包括 AdaptiveScheduler、Checkpoint/Savepoint、Blue/Green 状态流转和分区清理等问题。其次是 Table/SQL 规划器与内置函数的正确性和性能修复，涉及批处理优化、时间函数、二进制比较、JSON 聚合等。还覆盖连接器与 CDC 稳定性、Kafka/MySQL/Iceberg/Doris 集成，以及 Java 17 迁移、依赖升级、构建发布和文档基础设施调整。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Flink Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
