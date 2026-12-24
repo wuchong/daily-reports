@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-23</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-23</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 17 新 Issues</div>
+            <div class="stat">✅ 8 关闭</div>
+            <div class="stat">✨ 13 新 PRs</div>
+            <div class="stat">🎉 6 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5749">PR #5749</a> [test] Fix unstable FlussPrimaryKeyReadITCase</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5719">PR #5719</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5678">PR #5678</a> [flink] Tier deletion vector splits through their deletion vectors</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5484">PR #5484</a> [docs] Consolidate SDK guides on the main Fluss website</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5450">PR #5450</a> [elixir] Scan partitioned tables with Fluss.LogScanner</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5243">Issue #5243</a> [spark] Extend get_cluster_configs procedure output with default value, is_default and description columns</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: @Yohahaha Thanks for the review. The four comments are addressed in 8f4286b8: - `is_default` is NUL…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4944">Issue #4944</a> [FIP-62][lake/delta] Support tiering and union read of log tables</h4>
+            <ul><li><span class="author">@jx2lee</span>: > @jx2lee Thank you for the contribution > > it's almost 8k lines, can we split it to make it easie…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5735">Issue #5735</a> [kv] Apply committed pending deletes to deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5620">Issue #5620</a> [rust] Support writes to historical partitions</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @SteNicholas Thank you, it's a big one, can we split it to make the review easier? e.g. 1. the log……</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4130">Issue #4130</a> [server] Support sequence groups in default merge engine</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @platinumhamburg @Kaixuan-Duan Thank you for the answers, lgtm overall can we rebase, pls? it confl…</li><li><span class="author">@platinumhamburg</span>: @fresh-borzoni Thanks for the review! I rebased the PR onto main and resolved the conflict with #56…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5484">Issue #5484</a> [docs] Consolidate SDK guides on the main Fluss website</h4>
+            <ul><li><span class="author">@naivedogger</span>: This PR consolidates the SDK documentation into the main website, following the direction of [FIP-4…</li><li><span class="author">@loserwang1024</span>: I would suggest keeping this PR focused on documentation consolidation. Merging existing content fr…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/51157138536/job/157992530240 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/51157138536/job/157992530240 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5739">Issue #5739</a> [docs] Improve SDK quick starts and consumer group examples</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we add a short **Resuming a Consumer Group** example right after **Reading from Log Tables**…</li><li><span class="author">@naivedogger</span>: @loserwang1024 Thanks for the advice! This pr is ready for review now, PTAL, much appreciated!；Than…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4770">Issue #4770</a> [kv] Support asynchronous manual compaction for primary-key tables</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3884">Issue #3884</a> [FLUSS-3553][build] Fix shaded Jackson classes leaking into uber-jars</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li><li><span class="author">@fresh-borzoni</span>: @Jackeyzhe Thank you for the contribution, and sorry for the wait, this one slipped through on our…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5720">Issue #5720</a> [rust][c++] Reconstruct shredded VARIANT values and expose C++ reads</h4>
+            <ul><li><span class="author">@naivedogger</span>: ping @loserwang1024；@loserwang1024 Thanks for the feedback! We now reuse validated layouts and reco…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5343">Issue #5343</a> [rust][c++] Add automatic offset commits and group administration</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @naivedogger @loserwang1024 sorry for being late here, one question about `late_writes` I see it pr…</li><li><span class="author">@naivedogger</span>: @fresh-borzoni Thanks for bringing this up! I’d prefer removing the check altogether and aligning w…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5749">Issue #5749</a> [test] Fix unstable FlussPrimaryKeyReadITCase</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @yangshangqing95 @polyzos PTAL 🙏</li><li><span class="author">@yangshangqing95</span>: LGTM 👍</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4473">Issue #4473</a> [rust] Add extensible HTTP authentication to the gateway</h4>
+            <ul><li><span class="author">@beryllw</span>: Hi @fresh-borzoni @naivedogger, could you please take a look at this PR when you have time?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5686">Issue #5686</a> [server] Validate partition values against partition key types during partition creation</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: Hi @fresh-borzoni thanks! ready for another review.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5757">Issue #5757</a> [lake/iceberg] Rewriting a key in a re-created partition leaves the old row in Iceberg</h4>
+            <ul><li><span class="author">@ViniFini-SR</span>: After reviewing our design, we agree this is expected behavior: once the partition has expired, Flu…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5761">Issue #5761</a> [TEST DRAFT - do not submit] [common] Split ConfigOptions by responsibility</h4>
+            <ul><li><span class="author">@arvit3</span>: This was a draft issue from a workflow test and was not meant to be submitted. Closing it.</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5548">PR #5548</a> [rust] Share a security token manager per connection</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: can we also stop it in `close()`, like Java does? before, dropping the scanner stopped the refresh,…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5578">PR #5578</a> [rust] Make security token renewal retry backoff configurable</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: can we expose it in the bindings like the other options, e.g. `lookup_retry_backoff_ms` in #4994? n…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5512">PR #5512</a> [rust] Prefer responding TabletServer on read-only Admin retry</h4>
+            <ul><li><span class="author">@naivedogger</span>: Could we go one step further and prefer the TabletServer that successfully responded to the metadat…</li><li><span class="author">@dragonknightk</span>: Good catch, that makes a lot of sense when multiple TabletServers are down at the same time. I upda…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5739">PR #5739</a> [docs] Improve SDK quick starts and consumer group examples</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we mention the enclosing function's return type here, as in the [Consumer Groups guide](https…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5720">PR #5720</a> [rust][c++] Reconstruct shredded VARIANT values and expose C++ reads</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we reuse the physical schema and validation results when the shredding layout remains unchang…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5450">PR #5450</a> [elixir] Scan partitioned tables with Fluss.LogScanner</h4>
+            <ul><li><span class="author">@nicolazar</span>: @fresh-borzoni - fixed this</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5694">PR #5694</a> [rust] Reload changed TLS certificate files in the Rust client</h4>
+            <ul><li><span class="author">@morazow</span>: Done 🤝；Opted to do it here, should be on par with Java side. In Rust, we can't get the early warnin…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5686">PR #5686</a> [server] Validate partition values against partition key types during partition creation</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: fixed；done；issue created #5754</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5764">#5764</a> [Bug] TableLifecycleThrottler starves live partition/table drops when dropped replicas reside on offline TabletServers <span class="author">@xinzhang-hello</span> </li><li><a href="https://github.com/apache/fluss/issues/5762">#5762</a> [common] Split ConfigOptions by responsibility <span class="author">@arvit3</span> </li><li><a href="https://github.com/apache/fluss/issues/5761">#5761</a> [TEST DRAFT - do not submit] [common] Split ConfigOptions by responsibility <span class="author">@arvit3</span> </li><li><a href="https://github.com/apache/fluss/issues/5757">#5757</a> [lake/iceberg] Rewriting a key in a re-created partition leaves the old row in Iceberg <span class="author">@ViniFini-SR</span> </li><li><a href="https://github.com/apache/fluss/issues/5754">#5754</a> [spark] Fix partition value conversion in ADD, SHOW and DROP PARTITION <span class="author">@yangshangqing95</span> </li><li><a href="https://github.com/apache/fluss/issues/5753">#5753</a> [rust] Writer becomes unusable after InitWriter authorization denial <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/issues/5752">#5752</a> [flink] Clarify SQL UPDATE semantics for tables with sequence groups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5751">#5751</a> [common] Support adding new columns to existing sequence groups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5750">#5750</a> [server] Support conditional deletes for sequence groups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5748">#5748</a> [test] Unstable test FlussPrimaryKeyReadITCase.testExpiredSessionFailsWithoutReopeningSnapshot <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5747">#5747</a> [server][FIP-60] Guard against silent misreads in legacy FETCH_LOG projections <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/issues/5744">#5744</a> [server][FIP-60] Support schema evolution in metadata manager. <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/issues/5743">#5743</a> [Umbrella][FIP-60] Extend schema evolution with drop, rename and type widening <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/issues/5741">#5741</a> [server] Add topology listeners and 12-column consumer group metadata storage <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/issues/5740">#5740</a> [Umbrella] Support Consumer Group Rebalance <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/issues/5737">#5737</a> [spark] Push down COUNT(*) via SupportsPushDownAggregates <span class="author">@erupts</span> </li><li><a href="https://github.com/apache/fluss/issues/5736">#5736</a> [rust] Retried log batch is sent without its rows <span class="author">@fresh-borzoni</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5767">#5767</a> [server] Support conditional deletes for sequence groups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5766">#5766</a> [flink] Commit deletion vector rounds with the position index <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5765">#5765</a> [server] Release TableLifecycleThrottler slot when only offline replicas remain and prioritize live drops <span class="author">@xinzhang-hello</span> </li><li><a href="https://github.com/apache/fluss/pull/5763">#5763</a> [common] Group the ConfigOptions fields with section markers <span class="author">@arvit3</span> </li><li><a href="https://github.com/apache/fluss/pull/5760">#5760</a> Bump org.apache.kafka:kafka-clients from 3.9.2 to 4.2.2 in /fluss-kafka <span class="author">@app/dependabot</span> <span class="labels">dependencies, java</span></li><li><a href="https://github.com/apache/fluss/pull/5759">#5759</a> [flink] Treat row-level DELETE as a full-row operation <span class="author">@arvit3</span> </li><li><a href="https://github.com/apache/fluss/pull/5758">#5758</a> [client] Support primary key lookup in lookupBy <span class="author">@arvit3</span> </li><li><a href="https://github.com/apache/fluss/pull/5756">#5756</a> [WIP][spark] fix partition value conversion <span class="author">@yangshangqing95</span> </li><li><a href="https://github.com/apache/fluss/pull/5755">#5755</a> [rust] Keep the writer usable after InitWriter failures <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/pull/5746">#5746</a> [lake/delta] Introduce fluss-lake-delta module and DeltaLakeCatalog <span class="author">@jx2lee</span> </li><li><a href="https://github.com/apache/fluss/pull/5742">#5742</a> [server] Add consumer group metadata storage and leadership callbacks for sys.consumer_offsets <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/pull/5739">#5739</a> [docs] Improve SDK quick starts and consumer group examples <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5738">#5738</a> [spark] Push down COUNT(*) via SupportsPushDownAggregates <span class="author">@erupts</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5761">#5761</a> [TEST DRAFT - do not submit] [common] Split ConfigOptions by responsibility <span class="author">@arvit3</span> </li><li><a href="https://github.com/apache/fluss/issues/5757">#5757</a> [lake/iceberg] Rewriting a key in a re-created partition leaves the old row in Iceberg <span class="author">@ViniFini-SR</span> </li><li><a href="https://github.com/apache/fluss/issues/5748">#5748</a> [test] Unstable test FlussPrimaryKeyReadITCase.testExpiredSessionFailsWithoutReopeningSnapshot <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5747">#5747</a> [server][FIP-60] Guard against silent misreads in legacy FETCH_LOG projections <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/issues/5722">#5722</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5483">#5483</a> [docs] Consolidate SDK guides on the main Fluss website <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5308">#5308</a> [flink] Tier deletion vector splits through their deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/4129">#4129</a> [server] Support sequence groups in default merge engine <span class="author">@Kaixuan-Duan</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5749">#5749</a> [test] Fix unstable FlussPrimaryKeyReadITCase <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5719">#5719</a> [rust] Read VARIANT values in Arrow logs, KV and Paimon <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5678">#5678</a> [flink] Tier deletion vector splits through their deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5484">#5484</a> [docs] Consolidate SDK guides on the main Fluss website <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5450">#5450</a> [elixir] Scan partitioned tables with Fluss.LogScanner <span class="author">@nicolazar</span> </li><li><a href="https://github.com/apache/fluss/pull/4130">#4130</a> [server] Support sequence groups in default merge engine <span class="author">@Kaixuan-Duan</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
