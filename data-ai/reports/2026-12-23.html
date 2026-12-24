@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data+AI 全球日报 | 2026-12-23</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data+AI 全球日报 | 2026-12-23</h1>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="top-changes">
+            <h2>🔥 今日最重要的3个变化</h2>
+            <ol><li><strong>AWS Glue Data Catalog 推出数据血缘能力</strong> — AWS 将数据血缘从源表、转换任务延伸到 SageMaker AI 模型，支持变更影响分析和 AI 探索。</li><li><strong>Amazon Redshift 推出 Metadata Discovery</strong> — Redshift 可自动将元数据发布到 AWS Glue Data Catalog，并通过 AWS Context 帮助 AI agents 发现和理解数据资产。</li><li><strong>AWS Glue Data Catalog 业务上下文与 Atlan 同步</strong> — AWS Glue Data Catalog 的业务上下文能力正式 GA，并可与 Atlan 同步业务术语、描述和参考链接。</li></ol>
+            <p class="judgment"><strong>总判断：</strong>今日信号集中在 AWS 将元数据、血缘和业务语义整合为 AI-ready 数据基础。AWS 正在把数据目录从人工治理工具升级为 AI agent 的语义入口。这将加剧数据平台在元数据开放性、血缘治理和 agent 可访问性上的竞争。</p>
+        </section>
+
+        <section class="top-signals">
+            <h2>📡 重要信号</h2>
+            
+    <article class="news-item">
+        <h3>Announcing data lineage in AWS Glue Data Catalog: From source tables to trained models, with impact analysis in AWS Context</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/announcing-data-lineage-in-aws-glue-data-catalog-from-source-tables-to-trained-models-with-impact-analysis-in-aws-context/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-23</p>
+        <p class="summary">AWS Glue Data Catalog 推出数据血缘能力，可捕获从源表、转换任务到 Amazon SageMaker AI 模型的血缘链路。用户可追溯模型训练数据，在 schema 变更前进行影响分析，通过 Amazon Athena SQL 查询血缘，并用 AI 探索血缘。这将数据治理从表和作业层扩展到 AI 模型层，为数据变更、模型风险管理和合规审计提供基础。</p>
+        <div class="impact">📊 数据平台影响：数据平台可将血缘用于变更影响分析、模型治理和根因定位，提升 lakehouse 与 AI 工作负载的可解释性和可运维性。</div>
+    </article>
+    <article class="news-item">
+        <h3>Announcing Amazon Redshift Metadata Discovery: help AI agents find and query your data with AWS Context</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/announcing-amazon-redshift-metadata-discovery-help-ai-agents-find-and-query-your-data-with-aws-context/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-23</p>
+        <p class="summary">Amazon Redshift 推出 Metadata Discovery，开启自动发现后可将元数据发布到 AWS Glue Data Catalog。AWS Context 利用这些元数据帮助 AI agents 找到并理解 Redshift 资产，无需爬虫，也无需按仓库执行元数据查询。该能力降低 AI agent 接入数据仓库的门槛，使 Redshift 数据更容易被自然语言查询、自动化分析和 agent 工作流消费。</p>
+        <div class="impact">📊 数据平台影响：数据平台可把仓库元数据统一纳入 Glue 和 AI Context，提升 AI agent 的数据发现、语义理解和查询准确性，减少元数据管道维护成本。</div>
+    </article>
+        </section>
+
+        <section class="product-tech">
+            <h2>💻 产品与技术</h2>
+            
+    <article class="news-item">
+        <h3>Keep business context and reference links in sync across the AWS Glue Data Catalog and Atlan</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/keep-business-context-and-reference-links-in-sync-across-the-aws-glue-data-catalog-and-atlan/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-23</p>
+        <p class="summary">AWS Glue Data Catalog 的业务上下文能力正式 GA。AWS 博客演示将词汇表术语、业务描述、元数据表单和参考链接添加到 Glue 表，通过跨账户 IAM 角色授权 Atlan，并在 Atlan 中查看同步导入的业务上下文。该集成让企业可以把云平台技术元数据与外部数据目录/治理平台连接，减少重复标注，提升数据发现与治理一致性。</p>
+        <div class="impact">📊 数据平台影响：对数据平台而言，Glue 与 Atlan 的同步强化业务元数据互操作，降低目录孤岛，提升数据治理、数据发现和合规审计效率。</div>
+    </article>
+        </section>
+
+        <section class="people-views">
+            <h2>👤 人物与观点</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="analyst-insights">
+            <h2>📊 分析师洞察</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="watchlist">
+            <h2>👀 观察列表</h2>
+            
+    <article class="watchlist-item">
+        <h3>AWS Context 与 Glue Data Catalog 的 AI agent 元数据生态扩展</h3>
+        <span class="status">待观察</span>
+        <p class="reason">AWS 正在将业务上下文、血缘和资产发现整合到统一元数据层，需观察其是否进一步开放 API、支持第三方目录和形成企业级采用案例。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>更多第三方数据目录集成、开放元数据接口、企业 AI agent 查询数据资产的落地案例。</p>
+    </article>
+        </section>
+
+        <section class="stock-analysis">
+            <h2>📈 股票分析</h2>
+            <p class="disclaimer">⚠️ 以下内容仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+            
+    <article class="stock-item">
+        <div class="stock-header">
+            <span class="ticker">AMZN</span>
+            <span class="company">Amazon</span>
+            <span class="signal signal-bullish">🟢 看多</span>
+        </div>
+        <p class="stock-summary">AWS 强化 Glue、Redshift 和 AWS Context 的元数据、血缘与 AI agent 能力，有助于提升 Amazon 在企业数据平台和 AI 工作负载上的粘性。该信号偏正面，但短期收入贡献仍需观察。本分析仅供参考，不构成投资建议。</p>
+        <div class="stock-details">
+            <div class="catalysts">
+                <strong>🚀 催化剂</strong>
+                <ul><li>AWS 数据治理与 AI agent 功能商业化加速</li><li>企业将 Redshift 与 Glue 用于 agent-ready data 架构</li><li>AWS 与第三方数据目录生态合作扩大</li></ul>
+            </div>
+            <div class="risks">
+                <strong>⚠️ 风险</strong>
+                <ul><li>Snowflake、Databricks 和 Microsoft Fabric 竞争加剧</li><li>企业数据治理采购周期较长</li><li>新功能实际采用率可能低于预期</li></ul>
+            </div>
+        </div>
+    </article>
+        </section>
+
+        <footer>
+            <p>Generated by Data+AI Daily Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
