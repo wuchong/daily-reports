@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluss 社区周报 | 2026-W51</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fluss 社区周报 | 2026-W51</h1>
+            <p class="date-range">2026-12-14 ~ 2026-12-20</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (1)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/koo118mr1wsk2bsrtzspzk0xqflrvsoc">Fluss Community Call — Friday, January 8, 2027</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (1)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/dskblffdtdbg6mo3zc1nj3wq1gdqt98c">FIP-60: Extend Schema Evolution with Drop, Rename, and Type Widening</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (9)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/b3zbq8ngod3v3qcq8o1yfxbh4p9domws">FIP-60: Extend Schema Evolution with Drop, Rename, Type Widening, and Nested Additions</a></h3>
+            <p class="meta">9 条回复 · 3 位参与者</p>
+            <p class="summary">社区围绕 FIP-60 修订版展开讨论，目标是为 Fluss 支持 Drop、Rename、Type Widening 和嵌套字段新增等 Schema Evolution 能力。讨论重点包括客户端前向/后向兼容、旧客户端兼容、Flink 集成中基于 field ID 与基于名称匹配的语义差异，以及读写路径中的误读/误写风险。当前方案已明显收敛，主要设计获得认可并准备进入投票。</p>
+            <div class="key-points"><p><strong>@Hongshun Wang:</strong> 提出修订后的前后向兼容方案：客户端先校验表 ID 和必需字段的 ID、名称、类型，再按 field ID 映射历史数据，并主张第一阶段先严格检查。</p>
+<p><strong>@Leonard Xu:</strong> 认为更新后的设计清晰，建议补充 Fluss 基于 field ID 的语义与 Avro、数据库按名称解析的差异，并表示支持发起投票。</p>
+<p><strong>@Anton Borisov:</strong> 指出旧客户端在字段删除后可能按位置误读或误写，建议增加检查；同意第一阶段延后 FETCH_LOG 检查，但应作为后续事项跟踪。</p></div>
+            <p class="conclusion">FIP-60 主体方案基本达成一致，将另开线程发起投票；第一阶段要求升级受影响客户端和连接器后再使用新 DDL，PUT_KV 需按 batch schema ID 安全解析 target_columns，旧客户端 FETCH_LOG 位置投影检查列入后续跟进。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/dvlcj1l2hd9zz3oxbbnqhc2q1npzo3bx">Rescheduling the December community call to January 8</a></h3>
+            <p class="meta">6 条回复 · 6 位参与者</p>
+            <p class="summary">Fluss 社区讨论将原定于 2026 年 12 月 25 日的社区会议改期至 2027 年 1 月 8 日，以避免圣诞和新年假期影响参与。与会者普遍支持该调整，并认为会议可用于同步 1 月发布进展、收集用户反馈。</p>
+            <div class="key-points"><p><strong>@Leonard Xu:</strong> 提议因假期将 12 月社区会议改至 2027 年 1 月 8 日，并借机对齐 1 月发布与用户反馈。</p>
+<p><strong>@Jark Wu:</strong> 支持改期，认为时间契合 1 月底发布目标，便于回顾发布进度并及时处理反馈。</p>
+<p><strong>@Anton Borisov:</strong> 支持改期，强调社区会议应保持对更广泛社区成员可参与。</p></div>
+            <p class="conclusion">初步达成一致：会议改期至 2027 年 1 月 8 日 08:00-08:45 UTC；Leonard Xu 将另开邮件线程总结讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/2lrc9yq6y1ddjzoywzl91jbzcm9h3byx">FIP-71: Consumer Group Rebalance</a></h3>
+            <p class="meta">4 条回复 · 2 位参与者</p>
+            <p class="summary">本次讨论围绕 FIP-71 为 Fluss 引入自动 Consumer Group Rebalance，解决手动分配、故障恢复和动态拓扑变化下的消费问题。提案采用服务端驱动的重平衡协议，并根据反馈完善了 API、offset fencing、心跳恢复和故障切换等细节。</p>
+            <div class="key-points"><p><strong>@Yang Guo:</strong> 提出通过 TabletServer 承载的服务端驱动重平衡，实现自动 bucket 分配、弹性伸缩、故障恢复、拓扑变更处理和安全的 offset 提交防护。</p>
+<p><strong>@Hongshun Wang:</strong> 关注手动与自动分配 API 的区分、首版分配策略简化、offset fencing 边界、心跳响应丢失后的恢复以及组元数据持久化等问题。</p>
+<p><strong>@Yang Guo:</strong> 已更新 FIP，明确 consume/stopConsume 与手动 subscribe/unsubscribe 分离，首版仅保留 uniform 分配，并采用 all-or-nothing 撤销、assignmentEpoch 校验和 previous_member_epoch 心跳恢复规则。</p></div>
+            <p class="conclusion">讨论已形成初步共识，FIP 将根据反馈继续完善文档和测试，重点是澄清 previous_member_epoch 校验规则并推进后续评审与实现。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ylxr20lfg5j3gp2c0q54ob74zr0g4p5v">FIP-68 Cluster Feature Versioning</a></h3>
+            <p class="meta">3 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 FIP-68 集群特性版本化中特性级别提升的兼容性、读取路径转换和故障恢复语义展开。作者已根据评审意见更新 FIP 和 PoC，明确旧客户端读取远程段、未知特性处理及新/升级集群启动规则。当前仍需进一步澄清 level 何时视为已应用，以及 TabletServer 接受高版本写入前必须完成的持久化/上报。</p>
+            <div class="key-points"><p><strong>@Dionysis Stolis:</strong> 更新 FIP/PoC：读取按实际返回数据做格式转换，旧客户端读取 V3 远程段时由 leader 代理并生成 V2 副本；未知特性按不支持处理，并补充 ZooKeeper 与新/升级集群保护规则。</p>
+<p><strong>@Zhe Wang:</strong> 认可读取转换和未应用 raise 丢失的安全性，但指出 apply 在内存更新后、本地持久化/进度上报前就接受 V3 写入，可能在故障后导致版本回退，需要明确 applied 的持久化/上报条件。</p>
+<p><strong>@Yang Guo:</strong> 关注旧客户端读取远程日志、未知特性语义和新/升级集群初始化，建议明确新增 level 的 FIP 需定义所有读取路径下旧读者的行为。</p></div>
+            <p class="conclusion">大部分评审问题已通过更新 FIP 和 PoC 得到回应，下一步需明确 TabletServer 在宣告或应用新 feature level 前必须持久化/上报的状态，以避免故障后降级重启。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/drvc49p414pz6ccsltvq14ft99hbwjfl">Request for review on checkpointing</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕一个 checkpointing 相关修复的 review 请求展开。Leonard 认为该修复有价值，但指出邮件误发到了 Fluss dev 邮件列表，建议转发到 Flink dev 列表。Keith 确认发错邮件列表并表示感谢。</p>
+            <div class="key-points"><p><strong>@Leonard Xu:</strong> 认为该 checkpointing 修复有价值，但 PR 属于 Apache Flink，应发送到 dev@flink.apache.org 而不是 Fluss dev 列表。</p>
+<p><strong>@Keith Lee:</strong> 确认自己误发了邮件列表，并感谢 Leonard 指出问题。</p></div>
+            <p class="conclusion">下一步应由 Keith Lee 将该 review 请求重新发送到 Flink dev 邮件列表，以便相关 checkpointing 经验者评审。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/12bl1z9yh6hx82ngmrs17hqtl73bykps">FIP-67: HLL and KLL SQL Functions Across Flink, Spark, and Trino</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">本次讨论围绕 FIP-67 在 Flink、Spark 和 Trino 中引入 HLL/KLL SQL 函数，目标是通过 Fluss 交换标准 DataSketches 字节，实现跨引擎近似去重和分位数计算。目前 Flink、Spark、Trino 的实现 PR 已提交，社区建议在统一 API 的同时并行推进代码评审。</p>
+            <div class="key-points"><p><strong>@Rahul Jain:</strong> 提出 FIP-67 支持 HLL/KLL sketch 的构建、合并和读取，并征集函数命名、空聚合行为及默认参数（HLL lgK=12、KLL k=200）的反馈。</p>
+<p><strong>@Yang Wang:</strong> 建议移除 fluss_ 前缀，采用如 hll_build_agg、hll_merge_agg、hll_estimate 等统一命名，并考虑 Spark FunctionCatalog 注册及是否简化 KLL 函数名。</p>
+<p><strong>@Yang Wang:</strong> 建议 hll_estimate 返回 BIGINT 而非 DOUBLE，并将空聚合统一返回 NULL；对有效空 sketch 的读取可返回 0。</p></div>
+            <p class="conclusion">初步方向是统一 API 并通过标准 DataSketches 字节实现跨引擎互操作，相关 PR 可并行评审；下一步需继续确认函数命名、返回类型、空值语义和默认参数。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/wcych5xpoozwpx3tnkbvr802gm1xw498">Introduce a Web UI for Apache Fluss</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">邮件讨论为 Apache Fluss 引入官方 Web UI，以降低浏览库表、查看表结构和创建表等日常操作的门槛。提议首版聚焦只读和低风险操作，基于 Fluss Gateway REST API 构建纯前端，并倾向采用 Angular 技术栈与独立仓库存放代码。</p>
+            <div class="key-points"><p><strong>@erupts:</strong> 建议首版提供集群概览、表详情查看和创建库表能力，暂不包含删除等破坏性操作；架构上复用 Fluss Gateway REST API，不新增服务端组件。</p></div>
+            <p class="conclusion">目前尚未形成明确结论，下一步需要社区进一步讨论仓库位置、维护方式以及是否推进该 Web UI 方案。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/ofwqf7rjo4jcw1oj562r5lfgzhb2wjq7">FIP-73: Support Partition Freezing and Read Completion</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">本次讨论围绕 FIP-73 展开，提议为 Fluss 常规分区表引入分区冻结与读取完成能力，以解决分区轮换后旧分区仍可能被延迟写入、消费者无法判断数据是否读取完成的问题。提案基于已有分区冻结机制，新增 Admin.freezePartition 和 LogScanner.isFinished 等 API，并区分手动冻结与湖仓过期待删除状态。当前邮件主要介绍了动机、方案和待反馈的范围取舍，尚未形成最终结论。</p>
+            <div class="key-points"><p><strong>@Feng Jin:</strong> 提出通过 freezePartition 冻结旧分区写入，并通过 LogScanner.isFinished 判断订阅分区是否读取完成，同时复用 write-fence 传播机制并引入 pending_drop 标志以区分手动冻结与湖仓过期删除场景。</p></div>
+            <p class="conclusion">目前尚无最终结论，下一步是请社区针对 FIP 的范围选择和关键设计权衡（尤其是异步冻结传播等）提供反馈。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/k7fbq29vmj3ll4olphz0pvcywcrfxb1l">FIP-74: Table-Level Replica Placement with Server Groups</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">方晓兵发起 FIP-74 讨论，提议在 Fluss 中引入 Server Groups，实现表级副本放置约束，以隔离延迟敏感型和高吞吐型负载。方案包括在 TabletServer 中声明静态分组、为表增加 table.server.group 属性，并让初始副本分配与 rebalance 感知分组。</p>
+            <div class="key-points"><p><strong>@方晓兵:</strong> 建议通过 tablet-server.group 和 table.server.group 建立服务器分组机制，使表副本可限制在指定服务器组内，从而避免混合负载资源竞争。</p></div>
+            <p class="conclusion">邮件处于提案讨论发起阶段，尚未形成最终结论；下一步预计围绕 issue #5706 继续评审分组声明、副本分配和 rebalance 等设计细节。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Fluss Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
