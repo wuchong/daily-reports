@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-25</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-25</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 10 新 Issues</div>
+            <div class="stat">✅ 8 关闭</div>
+            <div class="stat">✨ 14 新 PRs</div>
+            <div class="stat">🎉 12 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5791">PR #5791</a> [server] Serve deletion vectors from bucket leaders</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5789">PR #5789</a> [build] Fix Rust caches in CI</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5785">PR #5785</a> [rust][c++] Allow offset rewinds after uncertain commits</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5766">PR #5766</a> [flink] Commit deletion vector rounds with the position index</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5755">PR #5755</a> [rust] Keep the writer usable after InitWriter failures</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5620">Issue #5620</a> [rust] Support writes to historical partitions</h4>
+            <ul><li><span class="author">@SteNicholas</span>: @fresh-borzoni Thanks for the review and the clear split suggestion! Splitting this up makes a lot…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5770">Issue #5770</a> [server][FIP-60] Support schema evolution in MetadataManager</h4>
+            <ul><li><span class="author">@loserwang1024</span>: @leonardBang , would you like to help review this pr? (ci is failed because [Adoptium official](htt…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/51658382832/job/159681271124 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/51658382832/job/159681271124 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5766">Issue #5766</a> [flink] Commit deletion vector rounds with the position index</h4>
+            <ul><li><span class="author">@luoyuxia</span>: @fresh-borzoni Thanks for your review. I have addressed your comments. PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5781">Issue #5781</a> [rust] Rewrite log batch header in place on retry</h4>
+            <ul><li><span class="author">@SteNicholas</span>: Ping @fresh-borzoni, @naivedogger.；@fresh-borzoni Thanks for the review! Both comments have been ad…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5784">Issue #5784</a> [Feature][kv] Support RocksDB Integrated BlobDB (KV Separation) for Primary Key Tables</h4>
+            <ul><li><span class="author">@pisceslj</span>: Thanks for the detailed proposal and the real-world validation results — this is directly relevant…</li><li><span class="author">@xinzhang-hello</span>: Hi @pisceslj, thanks for the quick feedback — great to hear this matches your 180–293 KB wide-value…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5721">Issue #5721</a> [rust][c++] Project and cast top-level VARIANT fields in log scans</h4>
+            <ul><li><span class="author">@naivedogger</span>: @loserwang1024 Thanks for the review! I’ve addressed all eight suggestions, including the performan…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5729">Issue #5729</a> [server][client][flink] Support setting bucket counts when creating partitions</h4>
+            <ul><li><span class="author">@fxbing</span>: PTAL @wuchong</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5534">Issue #5534</a> [spark] Preserve deletes when merging logs with a KV snapshot</h4>
+            <ul><li><span class="author">@Yohahaha</span>: Thanks for the fix! I reproduced the stale row on `main` and verified the fix on Spark 3.4.3, 3.5.7…</li><li><span class="author">@danzhewuju</span>: > Thanks for the fix! I reproduced the stale row on `main` and verified the fix on Spark 3.4.3, 3.5…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5785">Issue #5785</a> [rust][c++] Allow offset rewinds after uncertain commits</h4>
+            <ul><li><span class="author">@naivedogger</span>: @fresh-borzoni Thanks for flagging this in #5343! This removes the `late_writes` check as you sugge…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5791">Issue #5791</a> [server] Serve deletion vectors from bucket leaders</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia PTAL 🙏；@luoyuxia Thank you for the reviews, addressed, PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5343">Issue #5343</a> [rust][c++] Add automatic offset commits and group administration</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @naivedogger Thanks for picking it up in #5785 👍</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5243">Issue #5243</a> [spark] Extend get_cluster_configs procedure output with default value, is_default and description columns</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: @Yohahaha Thanks for the follow-up. The three comments are addressed in e7e73b6dc: - Declared defau…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5794">Issue #5794</a> [server] Reject auto-partitioned tables whose key can never match a partition</h4>
+            <ul><li><span class="author">@GauravNandgowli</span>: Hi @fresh-borzoni , Can I please work on this issue?</li><li><span class="author">@fresh-borzoni</span>: @GauravNandgowli Sure, thank you! I've just updated the solution part, PTAL before you start.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5792">Issue #5792</a> [client] Add union read of tables with deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5294">Issue #5294</a> [Umbrella][FIP-31] Implement derived deletion vectors for Iceberg primary key tables</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @Leondon9 Thank you for the support and for offering to help, and sorry for the late reply 🙏 The co…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5311">Issue #5311</a> [lake/iceberg] Commit a round on its base, and stop tiering on foreign changes</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @nhuantho Thank you for offering, and sorry for the late reply 🙏 This one is already merged. We'd l…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5295">Issue #5295</a> [rpc] Add the RPCs, table option and lake plugin interfaces of deletion vector tables</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @MaheshS08 Thank you for offering, and sorry for the late reply 🙏 This one is already done. We're l…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5666">Issue #5666</a> [python] Expose the SASL/PLAIN authorization ID</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @edish-github Thank you for the contribution, and welcome 🙏 I've started CI, and I'll review it onc…</li><li><span class="author">@edish-github</span>: Thanks @fresh-borzoni......it has been rebased into the main and also dropped the two files under f…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4773">Issue #4773</a> [lake] Fix position-delete commit failures in Iceberg V3 tiering</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @litiliu Thank you for the fix, and sorry for the long wait 🙏 The Iceberg 1.12 module shares its wr…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5514">Issue #5514</a> [rust] Abort a dropped log scanner's fetch tasks</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @seokjin0414 Thank you, lgtm, and sorry for the wait. #5548 got merged in the meantime and broke th…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5778">Issue #5778</a> [lake/iceberg] Compact deletion vector tables during Fluss tiering</h4>
+            <ul><li><span class="author">@luoyuxia</span>: @fresh-borzoni Could you please help me review this</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5796">Issue #5796</a> [elixir] Reject offsets of another table in LogScanner</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @nicolazar PTAL 🙏；@nicolazar I left the skipped lookup test (`lookup_test.exs`, for the now closed…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5578">Issue #5578</a> [rust] Make security token renewal retry backoff configurable</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @slfan1989 Now you can rebase this PR and tag me, pls :)</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4783">Issue #4783</a> [rust] Align client logging coverage with Java conventions</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @naivedogger Sorry for the wait, could you please rebase this one? I'll take a look after that</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5798">Issue #5798</a> [build] Build the C++ bindings with Bazel in CI</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @wuchong PTAL, WDYT?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5793">Issue #5793</a> [rust] Recover idempotent writes after idle writer state expires</h4>
+            <ul><li><span class="author">@SteNicholas</span>: Ping @fresh-borzoni, @loserwang1024.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5799">Issue #5799</a> [server] Acknowledge writes once the deletion vectors cover them</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia PTAL when you have time 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5800">Issue #5800</a> [flink] Clean orphaned position index files in remove_orphan_files</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia appreciate review here, PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5548">Issue #5548</a> [rust] Share a security token manager per connection</h4>
+            <ul><li><span class="author">@slfan1989</span>: > @slfan1989 Thank you, LGTM 👍 @fresh-borzoni Thanks for the review and helpful feedback! I'll foll…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5802">Issue #5802</a> [c++] Expose the SASL/PLAIN authorization ID</h4>
+            <ul><li><span class="author">@edish-github</span>: Hi @fresh-borzoni, this is the C++ follow-up to #5666 for #5347: the same option with the same beha…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5805">Issue #5805</a> [rust] Add a DataFusion catalog for Fluss log tables</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @naivedogger @beryllw PTAL 🙏</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5766">PR #5766</a> [flink] Commit deletion vector rounds with the position index</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Could the check only find the earliest snapshot to keep, and the next registration drop the older o…</li><li><span class="author">@luoyuxia</span>: Good suggestion</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5384">PR #5384</a> [rpc] Add per-connection scheduling and group-level backpressure</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Done in `1e8933e7f` — removed the `resumeTask` field and inlined `this::resumeReads` inside `ctx.ex…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5721">PR #5721</a> [rust][c++] Project and cast top-level VARIANT fields in log scans</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we store the projected `Vec<Column>` directly in `VariantProjection`? Currently, we construct…</li><li><span class="author">@fresh-borzoni</span>: Could we make it `ProjectFields(...)` on `TableScan`, next to `ProjectByName`? Java has `projectFie…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5755">PR #5755</a> [rust] Keep the writer usable after InitWriter failures</h4>
+            <ul><li><span class="author">@naivedogger</span>: What happens if a write to another table is queued while the very first `InitWriter` request is in……</li><li><span class="author">@beryllw</span>: Good point. The Java client currently has the same behavior, as it aborts all incomplete batches wh…</li><li><span class="author">@fresh-borzoni</span>: I'd do it in this PR for Rust, #5753 also asks to fail only the batches affected by the rejected re…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5767">PR #5767</a> [server] Support conditional deletes for sequence groups</h4>
+            <ul><li><span class="author">@Kaixuan-Duan</span>: We also need to guard against a `null` value in `deleteValue.row` for a `NOT NULL` sequence column……</li><li><span class="author">@platinumhamburg</span>: Good catch! Added `validateDeleteSequences` in `PartialUpdater.deleteRow` right before `resolveTarg…</li><li><span class="author">@fresh-borzoni</span>: In #4130 a wrong pay_time far in the future could be fixed with a delete first. Now the delete keep…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5534">PR #5534</a> [spark] Preserve deletes when merging logs with a KV snapshot</h4>
+            <ul><li><span class="author">@Yohahaha</span>: Could we use `while (recordsIterator.hasNext && hasSamePrimaryKey(currentScanRecord, recordsIterato…</li><li><span class="author">@danzhewuju</span>: Thanks for the suggestion! I've updated the loop to use peek() and removed both the continue flag a…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5243">PR #5243</a> [spark] Extend get_cluster_configs procedure output with default value, is_default and description columns</h4>
+            <ul><li><span class="author">@Yohahaha</span>: `toString` adds brackets to list defaults and braces to maps. For example, `kafka.listener.names` c…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5746">PR #5746</a> [lake/delta] Introduce fluss-lake-delta module and DeltaLakeCatalog</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: What happens on S3 if `ALTER TABLE` and a tiering commit run at the same time? The default S3 log s…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5785">PR #5785</a> [rust][c++] Allow offset rewinds after uncertain commits</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Could we remove `NeedsRecovery` here and `needs_recovery` in C++ instead of keeping them? They aren…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5781">PR #5781</a> [rust] Rewrite log batch header in place on retry</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Could we insert after the last queued predecessor instead of stopping at the first batch we don't k…</li><li><span class="author">@SteNicholas</span>: @fresh-borzoni Good catch! Updated `IdempotenceManager::retry_position` to insert after the last qu…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5694">PR #5694</a> [rust] Reload changed TLS certificate files in the Rust client</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: I think we can get it in Rust too. Say we verify the client certificate with a time in the future,…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4549">PR #4549</a> [common] Fix auto-partition time validation for quarter and invalid dates</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Could we also read the year as a fixed-width field here, with `ChronoField.YEAR` and width 4? Say t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5791">PR #5791</a> [server] Serve deletion vectors from bucket leaders</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Since we already plan to introduce `kv.deletion-vectors.heap-memory` in #5734, I'm wondering whethe…</li><li><span class="author">@fresh-borzoni</span>: Makes sense, removed the option and the check. Only tiering makes the deletion vectors smaller, so……</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5778">PR #5778</a> [lake/iceberg] Compact deletion vector tables during Fluss tiering</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: `true` reuses the byte buffers between rows, but the ORC writer keeps references to them until it w…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5493">PR #5493</a> [rust][c++] Support multi-table log scanning</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Could we use one fetcher for all tables, like Java does in `MultiTableLogScannerImpl`? Here each ta…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5627">PR #5627</a> [client] Skip the unused prefix of the first remote log segment</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Could we also handle the end of file in `HadoopDataInputStream.skipFully`? For jumps up to 1 MiB `s…</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5807">#5807</a> [Feature] Support MergeMode.OVERWRITE for default merge engine tables with sequence groups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5804">#5804</a> [rust] Support CREATE EXTERNAL TABLE with offset and time bounds in DataFusion <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5801">#5801</a> [client] Casting a VARIANT string with a huge exponent to DECIMAL blocks the scanner <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5797">#5797</a> [build] CI doesn't build the C++ bindings with Bazel <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5795">#5795</a> [elixir] LogScanner accepts offsets saved from another table <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5794">#5794</a> [server] Reject auto-partitioned tables whose key can never match a partition <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5790">#5790</a> [rust] Support `hudi` and `delta` in `DataLakeFormat` <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5788">#5788</a> [build] Rust CI jobs compile most dependencies again despite a cache hit <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5784">#5784</a> [Feature][kv] Support RocksDB Integrated BlobDB (KV Separation) for Primary Key Tables <span class="author">@xinzhang-hello</span> </li><li><a href="https://github.com/apache/fluss/issues/5782">#5782</a> [flink] Undo recovery fails, hangs, or recreates partitions dropped during recovery <span class="author">@platinumhamburg</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5806">#5806</a> [elixir] Expose the SASL/PLAIN authorization ID <span class="author">@edish-github</span> </li><li><a href="https://github.com/apache/fluss/pull/5805">#5805</a> [rust] Add a DataFusion catalog for Fluss log tables <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5803">#5803</a> [server] Reject incompatible auto-partition keys at table creation <span class="author">@GauravNandgowli</span> </li><li><a href="https://github.com/apache/fluss/pull/5802">#5802</a> [c++] Expose the SASL/PLAIN authorization ID <span class="author">@edish-github</span> </li><li><a href="https://github.com/apache/fluss/pull/5800">#5800</a> [flink] Clean orphaned position index files in remove_orphan_files <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5799">#5799</a> [server] Acknowledge writes once the deletion vectors cover them <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5798">#5798</a> [build] Build the C++ bindings with Bazel in CI <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5796">#5796</a> [elixir] Reject offsets of another table in LogScanner <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5793">#5793</a> [rust] Recover idempotent writes after idle writer state expires <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/pull/5792">#5792</a> [client] Add union read of tables with deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5787">#5787</a> [spark] Fix hangs in bounded primary key scans on empty log batches <span class="author">@Yohahaha</span> </li><li><a href="https://github.com/apache/fluss/pull/5786">#5786</a> [kv] Support RocksDB Integrated BlobDB (KV separation) for primary-key tables <span class="author">@xinzhang-hello</span> </li><li><a href="https://github.com/apache/fluss/pull/5783">#5783</a> [flink] Skip dropped partitions during undo recovery <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5781">#5781</a> [rust] Rewrite log batch header in place on retry <span class="author">@SteNicholas</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5788">#5788</a> [build] Rust CI jobs compile most dependencies again despite a cache hit <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5753">#5753</a> [rust] Writer becomes unusable after InitWriter authorization denial <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/issues/5687">#5687</a> [server] Validate partition values against partition key types during partition creation <span class="author">@yangshangqing95</span> </li><li><a href="https://github.com/apache/fluss/issues/5522">#5522</a> [rust] Share a security token manager per connection <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/issues/5490">#5490</a> [rust] A dropped log scanner keeps its connections and buffers while a fetch gets no answer <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/issues/5310">#5310</a> [flink] Publish, validate and register a round at the tiering committer <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5305">#5305</a> [server] Serve the deletion vectors of a bucket from its leader <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5302">#5302</a> [kv] Apply committed pending deletes to deletion vectors <span class="author">@fresh-borzoni</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5791">#5791</a> [server] Serve deletion vectors from bucket leaders <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5789">#5789</a> [build] Fix Rust caches in CI <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5785">#5785</a> [rust][c++] Allow offset rewinds after uncertain commits <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/pull/5766">#5766</a> [flink] Commit deletion vector rounds with the position index <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5755">#5755</a> [rust] Keep the writer usable after InitWriter failures <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/pull/5735">#5735</a> [kv] Apply committed pending deletes to deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5686">#5686</a> [server] Validate partition values against partition key types during partition creation <span class="author">@yangshangqing95</span> </li><li><a href="https://github.com/apache/fluss/pull/5666">#5666</a> [python] Expose the SASL/PLAIN authorization ID <span class="author">@edish-github</span> </li><li><a href="https://github.com/apache/fluss/pull/5548">#5548</a> [rust] Share a security token manager per connection <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/pull/5514">#5514</a> [rust] Abort a dropped log scanner's fetch tasks <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/pull/5243">#5243</a> [spark] Extend get_cluster_configs procedure output with default value, is_default and description columns <span class="author">@XuQianJin-Stars</span> </li><li><a href="https://github.com/apache/fluss/pull/3884">#3884</a> [FLUSS-3553][build] Fix shaded Jackson classes leaking into uber-jars <span class="author">@Jackeyzhe</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
