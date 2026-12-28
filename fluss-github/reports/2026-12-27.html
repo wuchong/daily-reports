@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-27</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-27</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 15 新 Issues</div>
+            <div class="stat">✅ 9 关闭</div>
+            <div class="stat">✨ 16 新 PRs</div>
+            <div class="stat">🎉 6 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5799">PR #5799</a> [server] Acknowledge writes once the deletion vectors cover them</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5792">PR #5792</a> [client] Add union read of tables with deletion vectors</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5781">PR #5781</a> [rust] Rewrite log batch header in place on retry</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5767">PR #5767</a> [server] Support conditional deletes for sequence groups</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5578">PR #5578</a> [rust] Make security token renewal retry backoff configurable</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5781">Issue #5781</a> [rust] Rewrite log batch header in place on retry</h4>
+            <ul><li><span class="author">@SteNicholas</span>: @fresh-borzoni Thanks for the review! Both comments have been addressed: - Updated `IdempotenceMana…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5792">Issue #5792</a> [client] Add union read of tables with deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you for the review, addressed, PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5799">Issue #5799</a> [server] Acknowledge writes once the deletion vectors cover them</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia could you take a look at this one first when you have time? It's small, and #5303 builds……</li><li><span class="author">@luoyuxia</span>: Thanks for the pr. Starting to review...</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5307">Issue #5307</a> [kv] Save the pending deletes with each KV snapshot</h4>
+            <ul><li><span class="author">@luoyuxia</span>: I suggest moving this issue to a follow-up so it doesn't block #5319. With #5303 in place, a new le…</li><li><span class="author">@fresh-borzoni</span>: Agree, makes sense.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/52001502061/job/160782585733 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/52001502061/job/160782585733 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5810">Issue #5810</a> [client] Bounded log scans never finish if their partition is dropped</h4>
+            <ul><li><span class="author">@M0n4GPT</span>: I reproduced this on ded5f5fad with both client-side tests and an in-process Fluss cluster using a…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5787">Issue #5787</a> [spark] Fix hangs in bounded primary key scans on empty log batches</h4>
+            <ul><li><span class="author">@Yohahaha</span>: @luoyuxia PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4731">Issue #4731</a> [lake/paimon] Avoid repeated manifest scans for historical tiering</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4672">Issue #4672</a> [metrics] Add a Datadog metrics reporter</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4659">Issue #4659</a> [lake] Refuse reserved Iceberg write modes set through the iceberg. prefix</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3596">Issue #3596</a> [flink] Support ALTER MATERIALIZED TABLE ... AS <query> in FlinkCatalog</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5822">Issue #5822</a> [Bug] Compact DECIMAL arithmetic can exceed declared precision, and NOT NULL aggregates can fail with NullPointerException</h4>
+            <ul><li><span class="author">@M0izz</span>: Hi, I came across this issue and am pretty interested in contributing it. I noticed you've already…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5780">Issue #5780</a> [flink] Scope default undo recovery producer IDs by table</h4>
+            <ul><li><span class="author">@schumiyi</span>: Thanks @platinumhamburg for the review! I've addressed the feedback in [253d9be](https://github.com…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5746">Issue #5746</a> [lake/delta] Introduce fluss-lake-delta module and DeltaLakeCatalog</h4>
+            <ul><li><span class="author">@jx2lee</span>: > @jx2lee Thank you for splitting it, much easier to review 👍 Left some comments, PTAL > > Separate…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5824">Issue #5824</a> [client] Report log decode errors without unshaded Arrow</h4>
+            <ul><li><span class="author">@seokjin0414</span>: #5818 fixes the same issue. I opened #5815 and had this fix ready with a regression test that runs…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5825">Issue #5825</a> [rust] Support delta in DataLakeFormat</h4>
+            <ul><li><span class="author">@jx2lee</span>: Closing this as a duplicate of #5790.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5829">Issue #5829</a> [flink] Batch lake reads lose rows when the splits of a reader exceed pekko.framesize</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @loserwang1024 @luoyuxia @zuston Shall we change the default from #3288 to 1? A batch read can lose…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5828">Issue #5828</a> [flink] Support union reads of tables with deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia PTAL when you have time, thank you 🙇</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5311">Issue #5311</a> [lake/iceberg] Commit a round on its base, and stop tiering on foreign changes</h4>
+            <ul><li><span class="author">@nhuantho</span>: @fresh-borzoni Thanks for the update! That makes sense. I'll follow https://github.com/apache/fluss…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5830">Issue #5830</a> [server] Load lake snapshots and rebuild deletion vectors on bucket leaders</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia PTAL 🙏</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/1026">Issue #1026</a> Test CoordinatorEventProcessorTest.testCreateAndDropTable is not stable</h4>
+            <ul><li><span class="author">@bhavukkalra</span>: Good day, @wuchong! Is this issue still available, and is anyone currently working on it? I’d be ha…</li><li><span class="author">@swuferhong</span>: > Good day, <a href="https://github.com/wuchong">@wuchong</a>! Is this issue still available, and is anyone cu…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/207">Issue #207</a> [Test] FlinkUnionReadPrimaryKeyTableITCase.testPrimaryKeyTable is not stable</h4>
+            <ul><li><span class="author">@bhavukkalra</span>: Good day, @wuchong! Is this issue still available, and is anyone currently working on it? I’d be ha…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/144">Issue #144</a> [Test] TableManagerITCase.testPartitionedTableManagement is not stable</h4>
+            <ul><li><span class="author">@bhavukkalra</span>: Good day, @leonardBang Is this issue still available, and is anyone currently working on it? I’d be…</li><li><span class="author">@swuferhong</span>: > Good day, <a href="https://github.com/leonardBang">@leonardBang</a> Is this issue still available, and is an…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/215">Issue #215</a> [Test] FlinkCatalogITCase.testCreateNoPkTable is unstable</h4>
+            <ul><li><span class="author">@bhavukkalra</span>: Good day, @wuchong! Is this issue still available, and is anyone currently working on it? I’d be ha…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/2698">Issue #2698</a> Fix SASL client special characters escaping</h4>
+            <ul><li><span class="author">@Rahulsharma1090</span>: Hi @morazow, I'd like to help with this. #2701 was closed by the stale bot without review. I reprod…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/455">Issue #455</a> [Test] FlinkTableSinkITCase.testDeleteAndUpdateStmtOnPkTable is unstable</h4>
+            <ul><li><span class="author">@bhavukkalra</span>: Good day, @wuchong @polyzos Is this issue still available, and is anyone currently working on it? I…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/2031">Issue #2031</a> Use Apache Download Mirrors for Fluss binary downloads</h4>
+            <ul><li><span class="author">@bhavukkalra</span>: Good day, @wuchong. I noticed the original PR was closed without being merged. Checking if the fix…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5834">Issue #5834</a> [rust] Return an error when a compacted row is shorter than its null bitmap</h4>
+            <ul><li><span class="author">@leekeiabstraction</span>: @fresh-borzoni Appreciate a review here 🙏🏼</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5836">Issue #5836</a> [rpc] Send deletion vectors in the portable Roaring format</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia WDYT?</li><li><span class="author">@luoyuxia</span>: Thanks. Make sense to me</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5837">Issue #5837</a> [rust] Move format-neutral code out of the Paimon lake source</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @naivedogger PTAL, WDYT?</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5809">Issue #5809</a> [spark] Add append and subtract cluster config procedures</h4>
+            <ul><li><span class="author">@XuQianJin-Stars</span>: hi @wuchong @fhan688 @luoyuxia @Yohahaha Hi, i already updated the pr. Please help review when you…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5793">Issue #5793</a> [rust] Recover idempotent writes after idle writer state expires</h4>
+            <ul><li><span class="author">@SteNicholas</span>: Ping @fresh-borzoni, @loserwang1024.</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5792">PR #5792</a> [client] Add union read of tables with deletion vectors</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Great points, done. There is one deadline for the requests and the backoff, a non-retriable failure…</li><li><span class="author">@luoyuxia</span>: Thanks for supporting multiple files per split. This could help with Iceberg too. `IcebergSplitPlan…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5799">PR #5799</a> [server] Acknowledge writes once the deletion vectors cover them</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Could we keep the local log end offset at recovery separate from `publishedEndOffset`? I understand…</li><li><span class="author">@fresh-borzoni</span>: Good catch, done. `readBarrierOffset` only guards the reads now, and `publishedEndOffset` is what t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5780">PR #5780</a> [flink] Scope default undo recovery producer IDs by table</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Two small suggestions here: 1. **Fail fast on explicit collisions**: Documenting that different tar…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5746">PR #5746</a> [lake/delta] Introduce fluss-lake-delta module and DeltaLakeCatalog</h4>
+            <ul><li><span class="author">@jx2lee</span>: @fresh-borzoni Good catch ! Now also checked when no lake snapshot is registered, like Paimon.；Done…</li><li><span class="author">@fresh-borzoni</span>: nit: can we also reject a table where all columns are partition keys? Kernel can't write a Parquet……</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4473">PR #4473</a> [rust] Add extensible HTTP authentication to the gateway</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: With bcrypt every request pays for a full check, and only 4 can run at once. Say a writer sends 8 r…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/3820">PR #3820</a> [server] add lake-aware partition drop when auto-partition retention is enabled</h4>
+            <ul><li><span class="author">@hackergin</span>: Hi @luoyuxia , following up on this after the FIP-73 discussion. Yang @platinumhamburg raised a goo…</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5839">#5839</a> [lake/delta] Commit to Delta tables on S3 with conditional writes <span class="author">@jx2lee</span> </li><li><a href="https://github.com/apache/fluss/issues/5836">#5836</a> [rpc] Send deletion vectors in the portable Roaring format <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5835">#5835</a> [rust] Read Iceberg tables in UnionRead <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5833">#5833</a> [rust] CompactedRow panics on data shorter than its null bitmap <span class="author">@leekeiabstraction</span> <span class="labels">component=rust</span></li><li><a href="https://github.com/apache/fluss/issues/5829">#5829</a> [flink] Batch lake reads lose rows when the splits of a reader exceed pekko.framesize <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5825">#5825</a> [rust] Support delta in DataLakeFormat <span class="author">@jx2lee</span> </li><li><a href="https://github.com/apache/fluss/issues/5822">#5822</a> [Bug] Compact DECIMAL arithmetic can exceed declared precision, and NOT NULL aggregates can fail with NullPointerException <span class="author">@xycFish</span> </li><li><a href="https://github.com/apache/fluss/issues/5821">#5821</a> [lake/iceberg] Combine small files and split large ones when planning reads <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5816">#5816</a> [client] Java writers accept null MAP keys, which readers fail on or read as a wrong key <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/issues/5815">#5815</a> [client] LogScanner throws NoClassDefFoundError instead of LogDecodeException without unshaded Arrow <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/issues/5814">#5814</a> [rust] Support global secondary index discovery and lookups <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/issues/5813">#5813</a> [rust] Support predicate pushdown for partition listing <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/issues/5812">#5812</a> [rust] Preserve fetch bucket order to prevent bucket starvation <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/issues/5811">#5811</a> [rust] Support bounded prefix lookups <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/issues/5810">#5810</a> [client] Bounded log scans never finish if their partition is dropped <span class="author">@fresh-borzoni</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5838">#5838</a> [rust] Support Iceberg tables in UnionRead <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5837">#5837</a> [rust] Move format-neutral code out of the Paimon lake source <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5834">#5834</a> [rust] Return an error when a compacted row is shorter than its null bitmap <span class="author">@leekeiabstraction</span> </li><li><a href="https://github.com/apache/fluss/pull/5832">#5832</a> [lake/iceberg] Combine small files and split large ones when planning reads <span class="author">@pushpendradhakedcs25-prog</span> </li><li><a href="https://github.com/apache/fluss/pull/5831">#5831</a> [gateway] Share dial failures with current waiters <span class="author">@dragonknightk</span> </li><li><a href="https://github.com/apache/fluss/pull/5830">#5830</a> [server] Load lake snapshots and rebuild deletion vectors on bucket leaders <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5828">#5828</a> [flink] Support union reads of tables with deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5827">#5827</a> [rust] Support hudi and delta in DataLakeFormat <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/pull/5826">#5826</a> [client] Reject null MAP keys before writing a row <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/pull/5824">#5824</a> [client] Report log decode errors without unshaded Arrow <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/pull/5823">#5823</a> [python][c++] Preserve nested ROW field descriptions in bindings <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/pull/5820">#5820</a> [lake/iceberg] Update position indexes after external compaction <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5819">#5819</a> [common] Allow historical partitions when retention is disabled <span class="author">@qq2514568380</span> </li><li><a href="https://github.com/apache/fluss/pull/5818">#5818</a> [client] Avoid linking optional Arrow exception <span class="author">@qq2514568380</span> </li><li><a href="https://github.com/apache/fluss/pull/5817">#5817</a> [client] Reject null keys when writing MAP values <span class="author">@qq2514568380</span> </li><li><a href="https://github.com/apache/fluss/pull/5809">#5809</a> [spark] Add append and subtract cluster config procedures <span class="author">@XuQianJin-Stars</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5825">#5825</a> [rust] Support delta in DataLakeFormat <span class="author">@jx2lee</span> </li><li><a href="https://github.com/apache/fluss/issues/5750">#5750</a> [server] Support conditional deletes for sequence groups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5736">#5736</a> [rust] Retried log batch is sent without its rows <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5641">#5641</a> [server] Acknowledge acks=all writes once the deletion vectors cover them <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5533">#5533</a> [spark] Full scan returns a snapshot row after it is updated and deleted <span class="author">@danzhewuju</span> </li><li><a href="https://github.com/apache/fluss/issues/5523">#5523</a> [rust] Make the security token renewal retry backoff configurable <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/issues/5315">#5315</a> [client] Support union read of tables with deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/1026">#1026</a> Test CoordinatorEventProcessorTest.testCreateAndDropTable is not stable <span class="author">@wuchong</span> <span class="labels">good first issue, component=test</span></li><li><a href="https://github.com/apache/fluss/issues/144">#144</a> [Test] TableManagerITCase.testPartitionedTableManagement is not stable <span class="author">@luoyuxia</span> <span class="labels">good first issue, component=test</span></li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5799">#5799</a> [server] Acknowledge writes once the deletion vectors cover them <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5792">#5792</a> [client] Add union read of tables with deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5781">#5781</a> [rust] Rewrite log batch header in place on retry <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/pull/5767">#5767</a> [server] Support conditional deletes for sequence groups <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5578">#5578</a> [rust] Make security token renewal retry backoff configurable <span class="author">@slfan1989</span> </li><li><a href="https://github.com/apache/fluss/pull/5534">#5534</a> [spark] Preserve deletes when merging logs with a KV snapshot <span class="author">@danzhewuju</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
