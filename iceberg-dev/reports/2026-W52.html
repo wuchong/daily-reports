@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iceberg 社区周报 | 2026-W52</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Iceberg 社区周报 | 2026-W52</h1>
+            <p class="date-range">2026-12-21 ~ 2026-12-27</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (2)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/8kkmwkbrd6wdtqjh9szvdo9dhm38dp96">Spec: AES GCM Stream block numbers start from 0</a> <span class="status in-progress">🗳️ 进行中</span></li>
+<li><a href="https://lists.apache.org/thread/coxz5cj4hf3kg0rzz1hwx212cgsctvy8">` Table spec changes to forbid writing ORC files in V4`</a> <span class="status in-progress">🗳️ 进行中</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (9)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/dy2rbdqktyttjf7p18lbzjl4ltzv508w">Spec: sort all NaN values as equal and after Infinity</a></h3>
+            <p class="meta">2 条回复 · 3 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg 浮点数/NaN 排序规范展开，核心是如何处理“所有 NaN 相等且排在 Infinity 之后”与 IEEE 754 totalOrder、Parquet 及引擎实现之间的关系。Matt 提出方案 A：保留现有排序语义，将规范中错误的“匹配 Java”表述改为明确引用 IEEE 754 totalOrder；Badal 支持，认为这可降低 Spark/Parquet 的兼容成本。Grant 提醒 Java/Spark 当前对 NaN 和 -0.0/+0.0 的处理可能不完全符合该顺序，读取端依赖 sort_order_id 时需要额外安全规则。</p>
+            <div class="key-points"><p><strong>@Matt Butrovich:</strong> 规范中“匹配 Java”的表述不准确；PR 评审后倾向方案 A，即保留现有浮点排序并改为引用 IEEE 754 totalOrder，投票前先确认方向。</p>
+<p><strong>@Badal Singh:</strong> 支持方案 A；Iceberg writer 可将 NaN 标准化为正 NaN，从而兼容 Spark 现有 NaN-last 排序，替代方案 B 会违背 Parquet total order 和 arrow-rs。</p>
+<p><strong>@Grant Nicholas:</strong> 现有写入器可能声明 sort_order_id 但未完全满足 NaN 和 -0.0/+0.0 排序，规范需补充读取端何时可安全依赖 sort_order_id。</p></div>
+            <p class="conclusion">初步倾向方案 A，即在规范中明确 IEEE 754 totalOrder；下一步是在投票前达成共识，并补充索引规范与 sort_order_id 安全使用说明，用户自定义 NaN 排序可后续单独讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/q3zgdqk0wb9k06odqqntfzjl6syqb700">New V4 Constraint Types: Functional & Order Dependency Constraints</a></h3>
+            <p class="meta">2 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕是否在 Iceberg v4 中新增函数依赖和顺序依赖约束，以支持查询优化。Huaxin 认为需要更多真实负载和其他引擎采用证据，Ammar 随后补充 benchmark 并同意先从引擎侧利用现有主键/唯一约束推导函数依赖。双方初步达成共识：暂不修改 Iceberg 规范，相关优化转到 Spark 侧推进。</p>
+            <div class="key-points"><p><strong>@huaxin gao:</strong> SQL 标准不是主要障碍，但新增函数/顺序依赖需要真实工作负载和其他引擎采用证据，现有 PK/UNIQUE/FK/CHECK 的价值更成熟。</p>
+<p><strong>@Ammar Chalifah:</strong> 在存储层新增约束类型较难，函数依赖可先从 PK 和 UNIQUE NOT NULL 推导；TPC-DS benchmark 结果积极，计划先在 Spark 侧推进。</p>
+<p><strong>@huaxin gao:</strong> 认可基于 Iceberg v4 已有的主键和唯一约束在 Spark 中推导函数依赖，无需新增用户自定义依赖或修改 Iceberg 规范。</p></div>
+            <p class="conclusion">初步结论是不在 Iceberg v4 中新增函数/顺序依赖约束，后续由 Ammar 在 Spark 邮件列表分享 benchmark，并提议基于 PK 派生函数依赖消除 shuffle；Iceberg 侧讨论暂时结束。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/w7j20gmow2frknd5cy44sl9bnkrjdr47">Specular findings on iceberg-core (v2/v3 & REST)</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">邮件讨论聚焦 Specular 自动发现的 iceberg-core（v2/v3 与 REST）问题是否可信及如何处置。社区普遍认为不应直接采信工具报告，应先在 Java 参考实现中逐条复现、人工确认真实可达性和用户影响。部分发现已被初步验证，并与已有 issue 存在重叠或被拆分为多个问题。</p>
+            <div class="key-points"><p><strong>@Neelesh Salian:</strong> 应先在 Java 参考实现中运行并人工验证每个发现，确认真实且测试外可达后再开 issue，并借助 iceberg-verification 检查其他实现。</p>
+<p><strong>@Prashant Singh:</strong> 形式化验证不是银弹，agent 生成的模型或证明可能出错，需要熟悉 Iceberg 的人类专家审查。</p>
+<p><strong>@Nevin Zheng:</strong> 工具驱动发现必须可操作，应以用户影响为过滤标准；若目标是修复 Iceberg，建议发起者承担 ownership 推进可操作项。</p></div>
+            <p class="conclusion">初步结论是这些发现需经人工复现、可达性和用户影响评估后再进入修复流程；下一步是由提交者或志愿者逐条验证、关联已有 issue 或新建可操作 issue，Specular 工具反馈可转回 Specular 项目。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/st8slj30678bzw7ovofbvlt305rhb9z6">Incremental partition statistics rely on ADDED and DELETED manifest entries</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">讨论 Iceberg 增量分区统计因依赖 manifest 中的 ADDED/DELETED 条目，在非 Java 写入器未遵守该隐含约定时可能产生错误统计（甚至负数），但表扫描仍然正确。Jian Chen 提出改为仅基于 live entries 计算统计差异，并已准备补丁和测试。</p>
+            <div class="key-points"><p><strong>@Jian Chen:</strong> PartitionStatsHandler.computeStatsDiff 假设每个文件只会被记录一次 ADDED 和一次 DELETED，但规范未明确约束，RisingWave iceberg-rust 等非 Java 写入器会违反该假设，导致分区统计错误。</p>
+<p><strong>@Jian Chen:</strong> 建议改为只统计 live entries：加上新快照独有 manifest 中的活跃文件，并减去旧快照独有 manifest 中的活跃文件，以修复错误统计问题。</p>
+<p><strong>@Jian Chen:</strong> 该修复方案在 compaction 或 manifest rewrite 后大约会带来两倍的 manifest entry 读取成本，但 append 场景没有额外变化。</p></div>
+            <p class="conclusion">初步方向是改用 live entries 计算增量分区统计，以避免依赖 DELETED 条目的隐含约定；下一步是继续征求意见并提交 issue 和 PR。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/bon0vyr3sqd28xbrys037d7cp0pb26w4">Year format in JSON single-value serialization for dates and timestamps</a></h3>
+            <p class="meta">1 条回复 · 1 位参与者</p>
+            <p class="summary">讨论聚焦日期和时间戳在 JSON 单值序列化中如何处理超出 0000-9999 范围的年份。社区倾向于要求这些年份必须带符号，并已提交规范 PR 进入评审。</p>
+            <div class="key-points"><p><strong>@전대홍 (Daehong):</strong> 提出并提交规范 PR #19669，要求 0000-9999 之外的年份必须带符号。</p>
+<p><strong>@Xinli shang:</strong> 支持该规范，并说明 iceberg-cpp 当前接受无符号五位年份但无法读取超过 32767 的年份，后续会提交 issue 对齐。</p></div>
+            <p class="conclusion">初步结论是年份超出 0000-9999 时应要求显式符号；下一步是评审并推进 spec PR #19669，iceberg-cpp 随后跟进实现。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/c0yh6d8wtg3z6crnj4om3wwywnngn7o3">Spec: AES GCM Stream block numbers start from 0</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg AES GCM Stream 加密规范中块序列号起始值不明确的问题展开。Xander Bailey 建议在规范中明确块编号从 0 开始，并提交了一行 PR，以匹配现有各语言实现的实际行为。</p>
+            <div class="key-points"><p><strong>@Xander Bailey:</strong> 当前规范未明确 AES GCM Stream 的块序列号从何处开始，建议明确首个块从 0 开始，并提交 PR #19652 进行澄清。</p>
+<p><strong>@Gidon Gershinsky:</strong> 支持该修改，认为明确编号起始值是合理的。</p>
+<p><strong>@Renjie Liu:</strong> 认可该提案，表示 LGTM。</p></div>
+            <p class="conclusion">社区初步同意在规范中明确 AES GCM Stream 块编号从 0 开始；该修改只是澄清现有实现约定，不需要实现变更，下一步是推进相关 PR 合并。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/vzdl2g98mnp8m4y3tt0q0fy6o2vrsv1g">Initial IRC changes needed for Iceberg V4</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg V4 表引入后所需的初始 REST 规范变更，重点是 v1::updateTable 是否还能安全服务 V4 表。社区已创建 rest-v4-changes 分支收集 spec/OpenAPI 变更，并开始讨论为 V4 强制使用 v2 端点以避免旧客户端解析失败。</p>
+            <div class="key-points"><p><strong>@Honah J.:</strong> 认为 v1::updateTable 返回 V4 metadata 可能破坏既有响应 schema，建议讨论 V4 也要求 v2::updateTable。</p>
+<p><strong>@Daniel Weeks:</strong> 创建 rest-v4-changes 分支，集中收集与 V4 表相关的 REST spec/OpenAPI 变更，并尽量保持变更隔离。</p>
+<p><strong>@Jean-Baptiste Onofré:</strong> 表示会查看该分支和相关更新。</p></div>
+            <p class="conclusion">暂无最终结论；下一步是基于 rest-v4-changes 分支继续推进规范修改，并讨论 V4 是否要求 v2::updateTable 及类似端点的兼容性方案。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/pnhylmconkoq07ns2ygx7jno2p7n2lrw">RewriteTablePath with several location prefixes</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg RewriteTablePath 如何支持表文件分布在多个位置前缀或根路径下的场景。当前实现无法处理独立数据/元数据路径、迁移位置或导入文件等多根表，提案建议将每个源根路径映射到对应目标根路径，以保留原始目录布局。发起人正在征求社区对该方案覆盖场景和设计文档的反馈。</p>
+            <div class="key-points"><p><strong>@Hongyue Zhang:</strong> 提出通过为每个源位置根路径配置独立目标根路径，使 RewriteTablePath 支持多数据/元数据路径、迁移或导入文件等多根表场景。</p></div>
+            <p class="conclusion">暂未形成最终结论；下一步是邀请社区评审相关 Issue 和设计文档，确认该方案是否能覆盖实际的多根表场景。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/5h8vs79xnn5n69bx2w03tt09z20f4n6t">Streaming upserts against a V4 key-lookup index (#16961): numbers from a Flink prototype</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Iceberg V4 key-lookup index（#16961）如何支持 Flink 流式 upsert，重点是使用 _file/_pos 标识列实现 key 查找，从而用 DV 替代 equality deletes。Francisco 分享了 Flink 原型在 Flink keyed state、共享外部索引以及带缓存的共享索引三种方案下的性能与状态开销数据。结果表明共享索引可行且能显著降低 Flink 状态，但规范中 region files 需保持 key range 不相交的要求可能在随机 upsert 场景下导致大量重写。</p>
+            <div class="key-points"><p><strong>@Francisco Morillo:</strong> 共享外部索引方案在随机 upsert 下吞吐与 Flink RocksDB keyed state 接近，且 savepoint 从 131 MB 降至 3.8 MB，显著减少 Flink 状态。</p>
+<p><strong>@Francisco Morillo:</strong> 带缓存的共享索引在热键场景下性能更高，但缓存命中率较低时可能不如无缓存共享索引。</p>
+<p><strong>@Francisco Morillo:</strong> #16961 要求 region files 保存不相交 key ranges，随机 upsert 会导致每次提交触及多个 region，若采用 copy-on-write 会显著放大写入，因此需要讨论是否允许 delta region files。</p></div>
+            <p class="conclusion">初步结论是共享 key-lookup index 对 Flink 流式 upsert 可行，并能降低 Flink 状态开销；下一步需要社区确认 #16961 是否允许在 extract 内使用 delta region files，以及后续如何通过维护进行合并。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Iceberg Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
