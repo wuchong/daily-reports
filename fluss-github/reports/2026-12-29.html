@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-29</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-29</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 30 新 Issues</div>
+            <div class="stat">✅ 30 关闭</div>
+            <div class="stat">✨ 19 新 PRs</div>
+            <div class="stat">🎉 14 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5916">PR #5916</a> [test] Fix flaky CommitLakeTableSnapshotITCase</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5870">PR #5870</a> [rust] Reject appends to log tables without the Arrow log format</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5867">PR #5867</a> [common][flink] Align sequence group API to named options and builder</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5848">PR #5848</a> [flink] Filter unchanged updates in full-column scans</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5844">PR #5844</a> [rust] Keep cached tables when all tablet servers are down</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5863">Issue #5863</a> [Umbrella] Support Sequence Groups for Primary Key Tables</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Thanks for the thoughtful questions, @fresh-borzoni! Here are our thoughts and updated tracking for…</li><li><span class="author">@fresh-borzoni</span>: @platinumhamburg Thank you for the detailed answers, it all makes sense to me 👍</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5829">Issue #5829</a> [flink] Batch lake reads lose rows when the splits of a reader exceed pekko.framesize</h4>
+            <ul><li><span class="author">@loserwang1024</span>: @fresh-borzoni Thanks for the explanation! I hadn't realized that a single Fluss split could be as…</li><li><span class="author">@leonardBang</span>: Thanks @fresh-borzoni and @fresh-borzoni for the discussion, I agree that we should give #5080 a hi…</li><li><span class="author">@luoyuxia</span>: I agree that setting the default batch size to 1 is a reasonable short-term fix. For batch reads, I…</li><li><span class="author">@fresh-borzoni</span>: @luoyuxia Makes sense, I like it. It also helps when a log table has fewer buckets than readers, si…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/1340">Issue #1340</a> [Umbrella] Primary Key Table & RocksDB Performance Improvements</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Hi @polyzos, since most of the original RocksDB checklist items in this umbrella have landed, I'm t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5867">Issue #5867</a> [common][flink] Align sequence group API to named options and builder</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Thanks for the thorough review, @fresh-borzoni! All comments have been addressed: - Added the pre-r…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/2913">Issue #2913</a> [kv] Implement KvTablet RocksDB Lazy Open</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as no longer needed: full managed RocksDB memory (#5413) now bounds memory across KV tablet…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/1321">Issue #1321</a> [KV] Bump the version of RocksDB to 10.2</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as completed: RocksDB has been upgraded to 11.8.1 (#4133) and 11.8.1-fluss-5 (#5015). Ongoi…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/4607">Issue #4607</a> [KV] Support partitioned metadata with HyperClockCache</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as completed: implemented and merged in #4612. Tracked under #1340.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5284">Issue #5284</a> Improve TabletServer RPC scheduling under connection skew and bucket contention</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as superseded by #5383 (PR #5384), which implements the TabletServer RPC scheduling and gro…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/2435">Issue #2435</a> [KV] Add Configuration Option to Control RocksDB Statistics Collection</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as addressed by bounded TS-scoped and per-table shared RocksDB statistics (#4854, #4948) an…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/4057">Issue #4057</a> [kv] Improve point lookup concurrency with KV writes</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as superseded by #4768 (MultiGet outside the KV lock) and #5639 (PR #5640, lock-free snapsh…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/69">Issue #69</a> [Feature] Introduce BufferWriteManager in rocksdb for controllable memory consume</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as completed: implemented via shared WriteBufferManager (#4195) and managed RocksDB memory…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/70">Issue #70</a> [Feature] Control the background job thread nums of rocksdb</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as completed: kv.rocksdb.thread.num is available, and CPU-based auto-sizing is tracked in #…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/3532">Issue #3532</a> [server] add the metric of KV preWriteBuffer</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as duplicate of #4307, which tracks pre-write buffer memory metrics for primary-key tables…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/198">Issue #198</a> [Feature] Add kv perf module</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing to consolidate KV benchmarking work into #1332 under #1340.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5873">Issue #5873</a> [rust] Fix metadata refreshes while tablet servers restart</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Could we also guard against an empty TS list in `fetch_tables_metadata()`? I reproduced a false `Ta…</li><li><span class="author">@naivedogger</span>: @fresh-borzoni Thanks for working on this! I agree with Hongshun. I also reproduced `get_server_nod…</li><li><span class="author">@fresh-borzoni</span>: @loserwang1024 @naivedogger Good catch, done. The check is in `request_metadata()` now, so it cover…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5210">Issue #5210</a> [server] Complete delayed fetches after KV puts</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: After further consideration, I think this PR makes sense to move forward: - It fixes the behavioral…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5891">Issue #5891</a> [kv][client] Unify batched MultiGet lookup paths and improve client per-bucket batching</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing to avoid overlap: `<16`-key lock-free snapshot reads are already handled by #5639 (PR #5640…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5888">Issue #5888</a> [kv] Avoid full-value reads and decoding for existence-only and tag-only write-before-read</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing to avoid overlap with #5232: existence-only (`first_row`) and tag-only (`deletionVectors +…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5892">Issue #5892</a> [kv] Support batched async PrefixLookup and Prefix Bloom for namespaced tables</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing to keep #1340 focused: `NAMESPACED` Prefix Bloom belongs to Global Secondary Indexes (#4813…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5848">Issue #5848</a> [flink] Filter unchanged updates in full-column scans</h4>
+            <ul><li><span class="author">@loserwang1024</span>: @fresh-borzoni Thanks for flagging the [shared `Configuration` issue](https://github.com/apache/flu…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/4307">Issue #4307</a> [server] Add pre-write buffer memory metrics for primary key tables</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as not planned after reviewing the trade-offs under #1340: - Primary Key tables now support…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5110">Issue #5110</a> [kv] Avoid empty WAL batches for first-row writes</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing this draft PR since #5109 has been closed.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5884">Issue #5884</a> [kv] Upgrade fluss-rocksdbjni to 11.8.1-fluss-8 and enable io_uring async I/O for RocksDB MultiGet</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as duplicate of #5885, which is tracked under #1340.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5384">Issue #5384</a> [rpc] Add per-connection scheduling and group-level backpressure</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Thanks @wuchong, moving the `autoRead` pause/resume into `RequestChannel.Connection` makes the hand…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/52375189183/job/162001281362 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: https://github.com/apache/fluss/actions/runs/52375189183/job/162001281362 ``` [ERROR] org.apache.fl…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5874">Issue #5874</a> [client] A write can be silently lost after the previous one fails</h4>
+            <ul><li><span class="author">@M0n4GPT</span>: Hi, I'd like to work on this issue if it's still available.</span></p><p><span>From my reading of <…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5820">Issue #5820</a> [lake/iceberg] Update position indexes after external compaction</h4>
+            <ul><li><span class="author">@luoyuxia</span>: cc @fresh-borzoni；@fresh-borzoni Thanks for the review, Anton! I’ve addressed your comments in f729…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5904">Issue #5904</a> [client] Drain lookups when the batch timeout is zero</h4>
+            <ul><li><span class="author">@prathit06</span>: @fresh-borzoni can you please help to review the PR</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4897">Issue #4897</a> [kafka] Wire Kafka channels into RequestChannel backpressure</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR has been marked as stale because it has had no activity for 60 days. It will be closed in 1…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4754">Issue #4754</a> [helm] Add standalone Kubernetes deployment for Fluss Gateway</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4742">Issue #4742</a> [WIP][server] Fix stale metadata deletion for recreated tables and partitions</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4735">Issue #4735</a> [client] Wait for in-flight writes before historical rerouting</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4661">Issue #4661</a> [flink] Close discarded lake snapshot iterators safely</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2871">Issue #2871</a> [helm] Restructure helm chart of Fluss</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2588">Issue #2588</a> [docgen]Refine ConfigOptionsDocGenerator and fix MDX formatting</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/2356">Issue #2356</a> feat(cli): add Fluss CLI with AST-based parsing and 71% test coverage</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/1510">Issue #1510</a> [client-tool] provide basic fluss Command Line framework based on Pic…</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: This PR was closed because it has been stale for 10 days with no activity.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4763">Issue #4763</a> [client] Avoid failed endpoints when retrying read-only Admin requests</h4>
+            <ul><li><span class="author">@fxbing</span>: > Thanks for the fix. I'm wondering whether we could address this issue in a more generic way by in…</li><li><span class="author">@loserwang1024</span>: @fxbing Thanks for the detailed explanation! The partial network failure example convinced me. I ag…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5805">Issue #5805</a> [rust] Add a DataFusion catalog for Fluss log tables</h4>
+            <ul><li><span class="author">@naivedogger</span>: Thanks for the updates, @fresh-borzoni! The table ID check for inserts looks good, and I'm happy wi…</li><li><span class="author">@fresh-borzoni</span>: @naivedogger Thank you, addressed, PTAL；@beryllw Thank you, addressed, PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5625">Issue #5625</a> [flink] Support dynamic range distribution for log table sinks</h4>
+            <ul><li><span class="author">@leonardBang</span>: Thanks @loserwang1024 for address my comments, LGTM</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5133">Issue #5133</a> [server] Store rebalance tasks in remote storage</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: LGTM, feel free to merge.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5784">Issue #5784</a> [Feature][kv] Support RocksDB Integrated BlobDB (KV Separation) for Primary Key Tables</h4>
+            <ul><li><span class="author">@pisceslj</span>: > Hi <a href="https://github.com/pisceslj">@pisceslj</a>, thanks for the quick feedback — great to hear this m…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5771">Issue #5771</a> [Bug] Double release of lazily-parsed request ByteBuf in NettyServerHandler#sendResponse can corrupt recycled buffers</h4>
+            <ul><li><span class="author">@wuchong</span>: Thanks for the detailed report! It looks like #5384 already fixed both issues. `sendResponse()` no…</li><li><span class="author">@platinumhamburg</span>: @wuchong Yes, I confirmed #5384 covers both scenarios on `main`. Queued lazy requests stay owned by…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5893">Issue #5893</a> [Feature] Support incremental fetch sessions and improve replication batching efficiency</h4>
+            <ul><li><span class="author">@GauravNandgowli</span>: Hello @platinumhamburg , if this issue is open May I please work on this case? Thank you!</li><li><span class="author">@platinumhamburg</span>: Hi @GauravNandgowli, yes, this issue is open and feel free to take it on! For the incremental fetch…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5907">Issue #5907</a> [client] Support listing offsets by table and partition IDs</h4>
+            <ul><li><span class="author">@yangshangqing95</span>: Hi @fresh-borzoni could you please help review? we can keep #4809 for tracking and this is the part…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5640">Issue #5640</a> [kv] Use lock-free snapshot acquisition for KV lookups and scans</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: @luoyuxia Thanks for the review! I've addressed all comments — including clearing local leadership…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4473">Issue #4473</a> [rust] Add extensible HTTP authentication to the gateway</h4>
+            <ul><li><span class="author">@beryllw</span>: @fresh-borzoni cc</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5772">Issue #5772</a> [rpc] Prevent double release of lazy request buffers</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Thanks for the report and fix! #5384 was recently merged and already addresses both scenarios on `m…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5830">Issue #5830</a> [server] Load lake snapshots and rebuild deletion vectors on bucket leaders</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: @luoyuxia Thank you for the review, good points 👍 Addressed, PTAL</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5914">Issue #5914</a> [server] Resync follower when its log diverges below the leader end offset snapshot</h4>
+            <ul><li><span class="author">@polyzos</span>: @swuferhong @fresh-borzoni PTAL；@swuferhong one tradeoff I'd like your thoughts on. When the follow…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5793">Issue #5793</a> [rust] Recover idempotent writes after idle writer state expires</h4>
+            <ul><li><span class="author">@SteNicholas</span>: Thanks @loserwang1024, @naivedogger, and @fresh-borzoni for the thorough reviews and real-cluster v…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5895">Issue #5895</a> [server] Complete delayed fetches after KV puts</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Closing as completed: implemented and merged in #5210. Tracked under #1340.</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5828">PR #5828</a> [flink] Support union reads of tables with deletion vectors</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Could we rename `getLakeOnlyPartitions` to `getLakeOnlySplitsByPartition` and `partitionInfos` to `…</li><li><span class="author">@fresh-borzoni</span>: Makes sense, done.</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5133">PR #5133</a> [server] Store rebalance tasks in remote storage</h4>
+            <ul><li><span class="author">@swuferhong</span>: Added value equality, hashing, and diagnostic output. The handle logs both timestamps and the bitma…</li><li><span class="author">@platinumhamburg</span>: `applyRecoveredRebalance` calls `resetRebalance(...)`, which sets `hasActiveRebalance = true`. If r…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5867">PR #5867</a> [common][flink] Align sequence group API to named options and builder</h4>
+            <ul><li><span class="author">@platinumhamburg</span>: Good catch! Added `FlussConfigUtils.isLegacySequenceGroupOption` and rejected legacy `fields.<col>.…</li><li><span class="author">@Kaixuan-Duan</span>: Since `customKeysToChange()` includes both `customPropertiesToSet` and `customPropertiesToReset`, t…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5848">PR #5848</a> [flink] Filter unchanged updates in full-column scans</h4>
+            <ul><li><span class="author">@loserwang1024</span>: Thanks for reproducing this! I fixed it in 601c43613. With filtering enabled, if the table has gain…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5512">PR #5512</a> [rust] Prefer responding TabletServer on read-only Admin retry</h4>
+            <ul><li><span class="author">@naivedogger</span>: Nit: Could we start with only TS1 in the cached metadata? Have TS1 fail `ListPartitionInfos` and th…</li><li><span class="author">@dragonknightk</span>: Done. The test now starts with only TS1 cached and verifies the retry goes to TS2 in a single call.…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5640">PR #5640</a> [kv] Use lock-free snapshot acquisition for KV lookups and scans</h4>
+            <ul><li><span class="author">@luoyuxia</span>: Nit — could we use try-with-resources for `lease` and `snapshot` here? Declaring `lease` first woul…</li><li><span class="author">@platinumhamburg</span>: Done, updated to try-with-resources with lease declared first. Thanks!；Good catch. I now clear lead…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5830">PR #5830</a> [server] Load lake snapshots and rebuild deletion vectors on bucket leaders</h4>
+            <ul><li><span class="author">@luoyuxia</span>: How about `kv.deletion-vectors.rebuild-thread-num`? This option sets the size of the thread pool th…</li><li><span class="author">@fresh-borzoni</span>: Agree, done as you sketched it. It was a simplification: the client retries until the deletion vect…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5844">PR #5844</a> [rust] Keep cached tables when all tablet servers are down</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: When we recover through the bootstrap server, we return `Ok` without asking for the requested table…</li><li><span class="author">@seokjin0414</span>: Thanks for the review! Fixing it in #5873 makes sense. #5877 touches the second case: a lookup in a…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5805">PR #5805</a> [rust] Add a DataFusion catalog for Fluss log tables</h4>
+            <ul><li><span class="author">@naivedogger</span>: That's a good point about views. I wonder if it's reasonable to ask users to recreate the view when…</li><li><span class="author">@fresh-borzoni</span>: Agree, done. Scans check the table ID now, and I added a line about `CREATE OR REPLACE VIEW` to the…</li><li><span class="author">@beryllw</span>: Thanks! I noticed one remaining edge case. If the first batch fails asynchronously and the input st…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5820">PR #5820</a> [lake/iceberg] Update position indexes after external compaction</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: Say a partition is dropped and created again with the same name, and another engine compacts its ol…</li><li><span class="author">@luoyuxia</span>: Thanks, Anton. My comment here was misleading. [FIP-31 §5.3](https://cwiki.apache.org/confluence/pa…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5834">PR #5834</a> [rust] Return an error when a compacted row is shorter than its null bitmap</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: nit: could we use `self.segment.get(idx).ok_or_else(...)` here? Indexing already checks the bounds,…</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4473">PR #4473</a> [rust] Add extensible HTTP authentication to the gateway</h4>
+            <ul><li><span class="author">@beryllw</span>: Good suggestion. The Gateway now caches a per-user HMAC-SHA256 digest after successful bcrypt verif…</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5925">#5925</a> [client] Retry retriable leader/metadata errors in LimitBatchScanner <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5924">#5924</a> [kv] Avoid freeing ScannerContext native cursor while scanKv is reading a page <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5922">#5922</a> [client] Prefix lookups keep failing after a partition is dropped and recreated <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/issues/5921">#5921</a> [gateway] Evict the least recently used idle connection when the pool is full <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/issues/5920">#5920</a> [client] Union read on PK table hangs if the log ends with an empty batch <span class="author">@yngwoookim</span> </li><li><a href="https://github.com/apache/fluss/issues/5918">#5918</a> [rust] Decimal with a different scale is stored wrongly in primary key tables <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/issues/5915">#5915</a> [test] Flaky CommitLakeTableSnapshotITCase <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5912">#5912</a> [lake/iceberg] Union read fails when filtering on a newly added column <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5910">#5910</a> [kv] Use RocksDB checkpoints for the position index <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5909">#5909</a> [rust] Null inside a NOT NULL array or map is silently stored as a zero value <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/issues/5902">#5902</a> [server] Rebalance consumer groups on dynamic topology changes <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/issues/5900">#5900</a> [client] Lookup requests are not drained when batch timeout is zero <span class="author">@prathit06</span> </li><li><a href="https://github.com/apache/fluss/issues/5896">#5896</a> [flink] FlussSourceBuilder leaks table options across sources <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/issues/5895">#5895</a> [server] Complete delayed fetches after KV puts <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5894">#5894</a> [server] Support two-phase KV pre-warming for planned leader transfer and non-blocking makeLeader <span class="author">@xinzhang-hello</span> </li><li><a href="https://github.com/apache/fluss/issues/5893">#5893</a> [Feature] Support incremental fetch sessions and improve replication batching efficiency <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5892">#5892</a> [kv] Support batched async PrefixLookup and Prefix Bloom for namespaced tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5891">#5891</a> [kv][client] Unify batched MultiGet lookup paths and improve client per-bucket batching <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5890">#5890</a> [rpc][client][server] Support PutKv batch compression <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5889">#5889</a> [kv] Eliminate hot-path allocations and redundant row re-encoding in KvWriteProcessor <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5888">#5888</a> [kv] Avoid full-value reads and decoding for existence-only and tag-only write-before-read <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5887">#5887</a> [kv] Expand KEY_EXCLUDED value encoding support for primary-key tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5886">#5886</a> [kv] Support hybrid RibbonFilterPolicy for RocksDB SST filters <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5885">#5885</a> [kv] Enable io_uring async I/O for RocksDB MultiGet <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5884">#5884</a> [kv] Upgrade fluss-rocksdbjni to 11.8.1-fluss-8 and enable io_uring async I/O for RocksDB MultiGet <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5883">#5883</a> [server] Support controlled in-place migration from versioned merge engine to whole-row sequence group <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5882">#5882</a> [rust] Support sequence groups in Rust client and language bindings <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5881">#5881</a> [spark] Support sequence groups in Spark connector <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5879">#5879</a> [server] Upsert with an older schema fails after ADD COLUMN when both KV and log formats are INDEXED <span class="author">@danzhewuju</span> </li><li><a href="https://github.com/apache/fluss/issues/5878">#5878</a> [lake/paimon] Migrate ENABLE FLUSS ON LAKE TABLE from versioned merge engine to whole-row sequence group <span class="author">@platinumhamburg</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5927">#5927</a> [client][server] Support MergeMode.OVERWRITE for sequence group tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5926">#5926</a> [common][server][flink] Support whole-row sequence group and deprecate Versioned <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5923">#5923</a> [client] Find a recreated partition in prefix lookups <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/pull/5919">#5919</a> [rust] Rescale decimals to the column's scale in primary key tables <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/pull/5917">#5917</a> [rust] Reject nulls in NOT NULL array elements and map values <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/pull/5914">#5914</a> [server] Resync follower when its log diverges below the leader end offset snapshot <span class="author">@polyzos</span> </li><li><a href="https://github.com/apache/fluss/pull/5913">#5913</a> [lake/iceberg] Fix union read with a filter on a newly added column <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5911">#5911</a> [flink] Assign one split per request by default <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5908">#5908</a> common] Support adding columns to existing sequence groups <span class="author">@pbanakar</span> </li><li><a href="https://github.com/apache/fluss/pull/5907">#5907</a> [client] Support listing offsets by table and partition IDs <span class="author">@yangshangqing95</span> </li><li><a href="https://github.com/apache/fluss/pull/5906">#5906</a> [client][server][FIP-60] Support schema evolution for log tables <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/pull/5905">#5905</a> [lake/delta] Introduce Delta LakeWriter and LakeCommitter <span class="author">@jx2lee</span> </li><li><a href="https://github.com/apache/fluss/pull/5904">#5904</a> [client] Drain lookups when the batch timeout is zero <span class="author">@prathit06</span> </li><li><a href="https://github.com/apache/fluss/pull/5903">#5903</a> [server] Rebalance consumer groups on dynamic topology changes <span class="author">@gyang94</span> </li><li><a href="https://github.com/apache/fluss/pull/5901">#5901</a> [client] Avoid reusing a batch sequence after a possible append <span class="author">@M0n4GPT</span> </li><li><a href="https://github.com/apache/fluss/pull/5899">#5899</a> [kv] Support hybrid RibbonFilterPolicy for RocksDB SST filters <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5898">#5898</a> [kv] Enable io_uring async I/O for RocksDB MultiGet <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5897">#5897</a> [flink] Isolate configuration for each FlussSource build <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/pull/5880">#5880</a> [server] Fix INDEXED upserts after adding a column <span class="author">@danzhewuju</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5915">#5915</a> [test] Flaky CommitLakeTableSnapshotITCase <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5895">#5895</a> [server] Complete delayed fetches after KV puts <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5892">#5892</a> [kv] Support batched async PrefixLookup and Prefix Bloom for namespaced tables <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5891">#5891</a> [kv][client] Unify batched MultiGet lookup paths and improve client per-bucket batching <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5888">#5888</a> [kv] Avoid full-value reads and decoding for existence-only and tag-only write-before-read <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5884">#5884</a> [kv] Upgrade fluss-rocksdbjni to 11.8.1-fluss-8 and enable io_uring async I/O for RocksDB MultiGet <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5869">#5869</a> [rust] Appends to INDEXED and COMPACTED log tables write unreadable data <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5858">#5858</a> [common][flink] Align sequence group API to named sequence-group.<name>.* options and builder <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5845">#5845</a> [flink] Filter unchanged updates when reading all columns of a primary-key table <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/issues/5842">#5842</a> [Feature] Auto-size default kv.rocksdb.thread.num based on available CPU cores <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5795">#5795</a> [elixir] LogScanner accepts offsets saved from another table <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5776">#5776</a> [lake/iceberg] Re-index data files rewritten by external engines <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/issues/5452">#5452</a> [rust] Prefer another TabletServer when retrying read-only Admin requests <span class="author">@naivedogger</span> </li><li><a href="https://github.com/apache/fluss/issues/5383">#5383</a> [rpc] Improve server request scheduling and backpressure <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/5326">#5326</a> [rust] Client panics at cluster.rs:314 (unwrap on unknown table id) when a tablet server restarts; pending writes hang <span class="author">@brunolnetto</span> </li><li><a href="https://github.com/apache/fluss/issues/5317">#5317</a> [flink] Read union reads of deletion vector tables in Flink <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5312">#5312</a> [lake] Keep the index through compaction and external rewrites <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5284">#5284</a> Improve TabletServer RPC scheduling under connection skew and bucket contention <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/4607">#4607</a> [KV] Support partitioned metadata with HyperClockCache <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/4307">#4307</a> [server] Add pre-write buffer memory metrics for primary key tables <span class="author">@Kaixuan-Duan</span> </li><li><a href="https://github.com/apache/fluss/issues/4081">#4081</a> [FIP-49][gateway] Add HTTP-layer REST authentication and protocol-neutral principals <span class="author">@beryllw</span> </li><li><a href="https://github.com/apache/fluss/issues/4057">#4057</a> [kv] Improve point lookup concurrency with KV writes <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/3868">#3868</a> [server] Store large rebalance plans outside ZooKeeper <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/issues/3532">#3532</a> [server] add the metric of KV preWriteBuffer <span class="author">@zuston</span> </li><li><a href="https://github.com/apache/fluss/issues/2913">#2913</a> [kv] Implement KvTablet RocksDB Lazy Open <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/2435">#2435</a> [KV] Add Configuration Option to Control RocksDB Statistics Collection <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/1321">#1321</a> [KV] Bump the version of RocksDB to 10.2 <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/issues/198">#198</a> [Feature] Add kv perf module <span class="author">@chunxiaozheng</span> </li><li><a href="https://github.com/apache/fluss/issues/70">#70</a> [Feature] Control the background job thread nums of rocksdb <span class="author">@luoyuxia</span> <span class="labels">component=server</span></li><li><a href="https://github.com/apache/fluss/issues/69">#69</a> [Feature] Introduce BufferWriteManager in rocksdb for controllable memory consume <span class="author">@luoyuxia</span> <span class="labels">component=server</span></li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5916">#5916</a> [test] Fix flaky CommitLakeTableSnapshotITCase <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5870">#5870</a> [rust] Reject appends to log tables without the Arrow log format <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5867">#5867</a> [common][flink] Align sequence group API to named options and builder <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5848">#5848</a> [flink] Filter unchanged updates in full-column scans <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/pull/5844">#5844</a> [rust] Keep cached tables when all tablet servers are down <span class="author">@seokjin0414</span> </li><li><a href="https://github.com/apache/fluss/pull/5843">#5843</a> [kv] Auto-size RocksDB background threads by available CPU cores <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5828">#5828</a> [flink] Support union reads of tables with deletion vectors <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5820">#5820</a> [lake/iceberg] Update position indexes after external compaction <span class="author">@luoyuxia</span> </li><li><a href="https://github.com/apache/fluss/pull/5796">#5796</a> [elixir] Reject offsets of another table in LogScanner <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5512">#5512</a> [rust] Prefer responding TabletServer on read-only Admin retry <span class="author">@dragonknightk</span> </li><li><a href="https://github.com/apache/fluss/pull/5384">#5384</a> [rpc] Add per-connection scheduling and group-level backpressure <span class="author">@platinumhamburg</span> </li><li><a href="https://github.com/apache/fluss/pull/5210">#5210</a> [server] Complete delayed fetches after KV puts <span class="author">@pheadra</span> </li><li><a href="https://github.com/apache/fluss/pull/5133">#5133</a> [server] Store rebalance tasks in remote storage <span class="author">@swuferhong</span> </li><li><a href="https://github.com/apache/fluss/pull/4473">#4473</a> [rust] Add extensible HTTP authentication to the gateway <span class="author">@beryllw</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
