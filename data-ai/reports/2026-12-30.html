@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data+AI 全球日报 | 2026-12-30</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data+AI 全球日报 | 2026-12-30</h1>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="top-changes">
+            <h2>🔥 今日最重要的3个变化</h2>
+            <ol><li><strong>AWS 将 AI Agent 纳入 Lakehouse 架构决策</strong> — AWS 提出 AI agent 何时需要 Lakehouse 的决策框架，意味着湖仓正从分析底座扩展为 AI agent 的企业数据供给层。</li><li><strong>AWS Glue 支持联邦查询 Atlan 元数据</strong> — Glue Data Catalog 通过 catalog federation 查询 Atlan 注册的 Iceberg 表，减少元数据复制，推动跨目录互操作。</li><li><strong>OpenSearch 将 S3 Tables 作为冷数据 Iceberg 层</strong> — OpenSearch Service 可将老化索引发布到 S3 Tables 的 Iceberg 表，形成低成本冷层，强化日志与搜索数据湖仓架构。</li></ol>
+            <p class="judgment"><strong>总判断：</strong>今日信号集中在 AWS 数据平台围绕 AI agent、开放表格式和元数据联邦的持续加固。行业重点正从单一引擎性能转向数据可发现、可复用与低成本分层。ClickHouse 的 agent swarm 实验则提示 AI 编码代理开始影响数据库工程流程。</p>
+        </section>
+
+        <section class="top-signals">
+            <h2>📡 重要信号</h2>
+            
+    <article class="news-item">
+        <h3>AWS 提出 AI Agent 与 Lakehouse 架构决策框架</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/when-can-an-ai-agent-benefit-from-a-lakehouse/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-30</p>
+        <p class="summary">AWS Big Data Blog 发布面向企业的架构决策框架，讨论 AI agent 何时应直接读取业务系统，何时需要依赖 Lakehouse 提供统一、治理和可复用的数据层。文章以保险场景为例，强调当 agent 需要跨系统历史数据、复杂分析和数据治理时，Lakehouse 的价值更明显。</p>
+        <div class="impact">📊 数据平台影响：Lakehouse 将从 BI/分析底座升级为 AI agent 的数据供给层，推动统一目录、权限、特征与历史数据资产的重要性提升。</div>
+    </article>
+    <article class="news-item">
+        <h3>AWS Glue Data Catalog 联邦查询 Atlan 元数据</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/query-atlan-metadata-using-catalog-federation-in-aws-glue-data-catalog/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-30</p>
+        <p class="summary">AWS 展示如何使用 AWS Glue Data Catalog 的 catalog federation 查询 Atlan 中注册的 Apache Iceberg 表。客户无需复制元数据，即可在 Amazon Athena 中访问由 Atlan 治理的表，文章给出三个经过测试的用例和参考架构。</p>
+        <div class="impact">📊 数据平台影响：元数据联邦减少集中式 catalog 迁移成本，推动多目录共存；AWS 正通过互操作吸纳第三方治理生态，增强 Glue 在开放湖仓中的入口地位。</div>
+    </article>
+    <article class="news-item">
+        <h3>Amazon OpenSearch Service 将 S3 Tables 作为 Iceberg 冷层</h3>
+        <p class="sources">📌 <a href="https://aws.amazon.com/blogs/big-data/amazon-s3-tables-as-a-cold-tier-for-amazon-opensearch-service/">AWS Big Data Blog</a></p>
+        <p class="date">2026-12-30</p>
+        <p class="summary">Amazon OpenSearch Service 现在可将 optimized-engine 域中的老化索引直接发布到 Amazon S3 Tables 中的 Apache Iceberg 表，为日志类数据提供低成本冷层。近期数据仍可留在域内搜索，历史数据可通过 DuckDB 或 Amazon EMR Serverless 上的 Spark 就地查询。</p>
+        <div class="impact">📊 数据平台影响：搜索/日志平台与 Iceberg 冷存储打通，有助于降低热存储成本，并让历史日志进入开放表格式，便于多引擎分析和 AI 数据准备。</div>
+    </article>
+        </section>
+
+        <section class="product-tech">
+            <h2>💻 产品与技术</h2>
+            
+    <article class="news-item">
+        <h3>ClickHouse 使用 Agent Swarm 完成 Blood 语言移植实验</h3>
+        <p class="sources">📌 <a href="https://clickhouse.com/blog/a-database-written-in-blood">ClickHouse Blog</a></p>
+        <p class="date">2026-12-30</p>
+        <p class="summary">ClickHouse 博客分享一次实验：作者使用每月成本约 110 美元的 agent swarm，在不阅读代码的情况下将 ClickHouse 移植到仅有 11 天历史的新编程语言 Blood。更关键的是，实验过程中产生的四项优化最终被反向合并回 ClickHouse C++ 代码库。</p>
+        <div class="impact">📊 数据平台影响：AI agent 开始参与数据库移植与性能优化，可能降低语言迁移、重构和内核实验成本，但也带来代码质量、测试和安全审计的新要求。</div>
+    </article>
+        </section>
+
+        <section class="people-views">
+            <h2>👤 人物与观点</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="analyst-insights">
+            <h2>📊 分析师洞察</h2>
+            <p class="empty">暂无</p>
+        </section>
+
+        <section class="watchlist">
+            <h2>👀 观察列表</h2>
+            
+    <article class="watchlist-item">
+        <h3>AI agent 与 Lakehouse 架构融合</h3>
+        <span class="status">待观察</span>
+        <p class="reason">AWS 开始提供决策框架，但企业生产采用仍需验证。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>出现更多可复制的企业级 AI agent + Lakehouse 案例或计费服务。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>跨目录元数据联邦标准化</h3>
+        <span class="status">待观察</span>
+        <p class="reason">Glue 与 Atlan 联邦显示元数据不必集中迁移，但治理和权限仍需观察。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>更多 catalog federation 伙伴或统一权限策略发布。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>S3 Tables/Iceberg 成为冷数据默认层</h3>
+        <span class="status">待观察</span>
+        <p class="reason">OpenSearch 冷层接入 S3 Tables，可能改变日志与搜索数据成本结构。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>更多 AWS 服务或第三方引擎原生写入/读取 S3 Tables。</p>
+    </article>
+    <article class="watchlist-item">
+        <h3>AI coding agent 参与数据库内核开发</h3>
+        <span class="status">待观察</span>
+        <p class="reason">ClickHouse 用 agent swarm 移植到 Blood 并回灌优化，需验证质量与可持续性。</p>
+        <p class="milestone"><strong>下一里程碑：</strong>更多数据库项目公开 AI agent 驱动的内核优化或发布流程。</p>
+    </article>
+        </section>
+
+        <section class="stock-analysis">
+            <h2>📈 股票分析</h2>
+            <p class="disclaimer">⚠️ 以下内容仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+            
+    <article class="stock-item">
+        <div class="stock-header">
+            <span class="ticker">AMZN</span>
+            <span class="company">Amazon</span>
+            <span class="signal signal-bullish">🟢 看多</span>
+        </div>
+        <p class="stock-summary">AWS 强化 AI agent 数据架构、Iceberg 冷层与元数据联邦，提升企业数据平台粘性。仅供参考，不构成投资建议。</p>
+        <div class="stock-details">
+            <div class="catalysts">
+                <strong>🚀 催化剂</strong>
+                <ul><li>S3 Tables/Iceberg 生态扩展</li><li>Glue 元数据联邦与伙伴集成</li><li>AI agent 数据架构采用</li></ul>
+            </div>
+            <div class="risks">
+                <strong>⚠️ 风险</strong>
+                <ul><li>Databricks/Snowflake 竞争</li><li>开放表格式降低锁定</li><li>云支出审慎</li></ul>
+            </div>
+        </div>
+    </article>
+        </section>
+
+        <footer>
+            <p>Generated by Data+AI Daily Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
