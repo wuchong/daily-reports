@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flink 社区周报 | 2026-W52</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flink 社区周报 | 2026-W52</h1>
+            <p class="date-range">2026-12-21 ~ 2026-12-27</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (0)</h2>
+            <p class="empty">本周无公告</p>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (1)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/2px9r0892nyqxxq4fx6xxm1074swq3qo">Rename Apache Flink Agents to Apache Flink Agentic Streams</a> <span class="status passed">✅ 已通过</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (6)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/9br307k9z3l2tx96y4kv8xf6tpnqmwo3">FLIP-597: [Filesystems] Hadoop-less Flink filesystems</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FLIP-597 展开，目标是在 Flink 文件系统中减少对 Hadoop 的依赖并定义原生文件系统接口。当前已更新 FLIP 文档并提交包含核心接口的草案 PR，社区反馈积极，正在推进进入投票阶段。</p>
+            <div class="key-points"><p><strong>@Aleksandr Iushmanov:</strong> 已根据此前反馈更新 FLIP-597 并提交接口草案 PR，建议若无阻塞性意见则启动投票，以便继续推进 Azure 和 GCS 支持。</p>
+<p><strong>@Samrat Deb:</strong> 认可当前 draft PoC，认为推进方向良好。</p>
+<p><strong>@Efrat Levitan:</strong> 建议在原生接口中后续支持 remote-copy/hard-link API，以优化非增量 checkpoint（尤其 savepoint）的上传时间。</p></div>
+            <p class="conclusion">初步方向获得认可，下一步是在无阻塞反馈后启动 FLIP 投票；远程复制/硬链接能力可作为后续增强项讨论。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/doz477dbwgsd7xw0cj07nd77jjn6jnhs">Add KingbaseES dialect and catalog to flink-connector-jdbc (FLINK-42089)</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">本次讨论围绕在 flink-connector-jdbc 中增加 KingbaseES dialect 和 catalog 支持（FLINK-42089）。提案计划新增 flink-connector-jdbc-kingbase 模块，复用 PostgreSQL 的 dialect、catalog 和 type mapper，并补充 SPI 注册、血缘支持与文档。当前主要开放问题是缺少公开的 KingbaseES Testcontainers 模块，集成测试拟通过环境变量控制并在未配置实例时跳过。</p>
+            <div class="key-points"><p><strong>@Rui Hu:</strong> 提议新增 KingbaseES JDBC 连接模块，复用 PostgreSQL 现有能力，并说明由于缺少 Testcontainers 支持，集成测试需依赖环境变量且在无实例时跳过。</p></div>
+            <p class="conclusion">目前尚未形成最终结论，下一步是征求社区对功能范围和测试方案，尤其是集成测试策略的反馈。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/v6h2kw2l2xpnttblpkgcwgyfbzm9l3o7">Planning for Flink CDC 4.0</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 Flink CDC 3.8 与 4.0 的分支和发布策略展开。Yanquan 基于并行开发维护成本较高的反馈，提议先集中完成并稳定 3.8，目标 2027 年 1 月底发布，再在 master 上启动 4.0 开发。3.8 将作为 LTS 持续维护，4.0 则聚焦 Flink 与 Debezium 相关能力增强。</p>
+            <div class="key-points"><p><strong>@Yanquan Lv:</strong> 建议先集中完成并稳定 Flink CDC 3.8，争取 2027 年 1 月底发布；3.8.0 发布后再在 master 上开发 4.0，并将 3.8 作为 LTS 维护。</p>
+<p><strong>@Leonard:</strong> 并行开发 3.8 和 4.0 会因 Java/Flink 版本差异带来额外维护、测试和遗漏风险。</p>
+<p><strong>@Hongshun:</strong> 关注现有用户是否需要迁移到 4.0；讨论认为现有稳定负载无需立即迁移，但 4.x 在快照效率、运行时管理和大规模表/分片扩展性方面有新价值。</p></div>
+            <p class="conclusion">初步方向是放弃 3.8/4.0 并行开发，采用先发布 3.8、后启动 4.0 的顺序开发策略；下一步是确认 1 月底发布目标是否存在阻塞，并在 3.8.0 发布后于 master 启动 4.0 开发。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/smh9mnz6w5pr5w8f1sppp5t39b1p0kb8">Releasing flink-connector-jdbc 5.0.0, and a request for reviews</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕是否从 main 分支发布 flink-connector-jdbc 5.0.0 展开，原因包括 exactly-once JdbcSink 提交语义修复、Table sink 迁移到 Sink V2，以及 main 不再支持 Flink 2.0。Martijn 提议面向 Flink 2.2、2.3 和 2.4 发布 5.0.0，并请求社区审查三个前置 PR；Yanquan 表示支持发布计划并愿意参与审查。</p>
+            <div class="key-points"><p><strong>@Martijn Visser:</strong> 认为当前 JDBC 连接器变更已足以支持发布 5.0.0，需要先合并 FLINK-41060、FLINK-41101 和 FLINK-41136 三个 PR，并请求具备数据库 XA 经验的社区成员协助审查。</p>
+<p><strong>@Yanquan Lv:</strong> 支持 5.0.0 发布计划，表示愿意协助审查相关 PR，并计划先从 FLINK-41060 开始。</p></div>
+            <p class="conclusion">社区初步支持发布 flink-connector-jdbc 5.0.0，下一步是完成三个前置 PR 的审查与合并，随后继续推进 Table sink 迁移到 Sink V2。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/t1sszd9qvof7f6k7rktmsy48qkrowkx4">FLINK-6405: Let flink run fetch the job JAR from a remote URI</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论 FLINK-6405，提议让 flink run 和 flink info 支持从 s3、hdfs、https 等远程 URI 获取作业 JAR，由客户端下载且不影响集群侧行为。该能力可补充 FLIP-613，并已有包含测试和文档的实现 PR #30140。发起人征询是否需要 FLIP，并请求 committer 分配 JIRA。</p>
+            <div class="key-points"><p><strong>@김승갑（Seunggab）:</strong> 提议并实现让 flink run/info 支持远程 JAR URI，客户端获取并可缓存，本地路径行为不变；已提交 PR #30140，询问是否需要 FLIP 并请求分配 JIRA。</p></div>
+            <p class="conclusion">目前尚无最终结论；下一步是确认是否需要 FLIP、评审 PR #30140，如方案认可则由 committer 将 FLINK-6405 分配给 seunggabi。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/gx6x39nwn76r3g2056b1v8c94w4ql6x5">[PR] [FLINK-42114][python] Reject overflowing Arrow nanosecond timestamps [flink]</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">该邮件是 FLINK-42114 相关 PR 的 GitHub 自动通知，核心议题为在 Flink Python 中拒绝会溢出的 Arrow 纳秒时间戳。邮件显示 PR #30466 已由 dianfu 合并，未包含额外技术讨论。</p>
+            <div class="key-points"><p><strong>@dianfu:</strong> 合并 PR #30466，推进对溢出 Arrow 纳秒时间戳的拒绝处理。</p></div>
+            <p class="conclusion">该 PR 已合并，邮件中未提出进一步讨论或待办事项；如需细节可查看 GitHub PR。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (74)</h2>
+            
+    <p>本周新建 <strong>74</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周 JIRA 主要集中在 Table/SQL 与流式计算的正确性问题，包括查询规划、关联子查询、窗口/Top-N/聚合、回撤与恢复后结果错误等。还涉及 PyFlink、连接器与格式（如 JDBC、Lookup 缓存、CSV、StarRocks）的缺陷和增强，以及状态、检查点和保存点相关问题。此外也包括构建依赖升级、CI/工作流、Web UI 和部署运维等基础设施改进。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Flink Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
