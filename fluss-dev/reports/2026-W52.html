@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluss 社区周报 | 2026-W52</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fluss 社区周报 | 2026-W52</h1>
+            <p class="date-range">2026-12-21 ~ 2026-12-27</p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+
+        <section class="announcements">
+            <h2>📢 公告 (1)</h2>
+            <ul><li><a href="https://lists.apache.org/thread/z0853rtjmpkoglgtgwn9vp36q7d0m8fg">New Apache Fluss PMC member: Leonard Xu</a></li></ul>
+        </section>
+
+        <section class="votes">
+            <h2>🗳️ 投票 (1)</h2>
+            <ul class="vote-list"><li><a href="https://lists.apache.org/thread/2ytojmcym0dnkmz3qx0gl0ytp9r5sjmh">FIP-60: Extend Schema Evolution with Drop, Rename, and Type Widening</a> <span class="status passed">✅ 已通过</span></li></ul>
+        </section>
+
+        <section class="discussions">
+            <h2>💬 讨论 (10)</h2>
+            
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/4nzpymzffb038p843kv7m0q5s1cstrx0">FIP-77: Online Secondary Index Creation</a></h3>
+            <p class="meta">9 条回复 · 4 位参与者</p>
+            <p class="summary">本次讨论聚焦 Fluss FIP-77：为已有主键表提供零停机在线二级索引创建，支持 SYNC/ASYNC 并保持 RYOW 与 SIW 语义。评审重点集中在索引状态可见性、构建失败/超时、WAL 保留、降级回滚和进度观测，作者已根据反馈更新 FIP。社区已给出积极反馈，方案进入进一步确认和收尾阶段。</p>
+            <div class="key-points"><p><strong>@Yang Wang:</strong> 提出 Builtin/BulkLoad 双回填和 BUILDING→SYNCING→READY/FAILED 生命周期，并根据评审采纳 READY 前仅存 IndexZNode、远程优先 WAL 保留、stall timeout 与 FAILED 语义。</p>
+<p><strong>@Giannis Polyzos:</strong> 建议延迟将索引暴露到表 Schema 以保护旧客户端，关注卡住构建、WAL/快照 pin、ZK 事务大小，并在作者更新后表示支持。</p>
+<p><strong>@Anton Borisov:</strong> 指出降级回滚可能误删构建中索引表、本地/远程 WAL 保留边界需分离，并要求明确索引存在与可查询性的元数据权威，推动作者补充相关设计。</p></div>
+            <p class="conclusion">Giannis 已明确 +1，Anton 在作者补充后基本认可；后续需继续确认 follower watermark 和 snapshot commit 路径的本地/远程 WAL 保留分离、降级约束及超时配置等实现细节，同时已澄清 stall timeout 覆盖 SYNCING 且进度按里程碑刷新。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/5zc238w2drzl252grmbtpyml9t21r18z">FIP-73: Support Partition Freezing and Read Completion</a></h3>
+            <p class="meta">8 条回复 · 4 位参与者</p>
+            <p class="summary">讨论围绕 FIP-73 如何复用 write-fence 机制支持分区冻结与读完成检测，重点收敛分区生命周期状态、冻结操作语义、完成信号 API 及失败恢复。社区已初步采纳异步状态机设计，并更新了 FIP 文档与 PoC 实现。</p>
+            <div class="key-points"><p><strong>@Yang Wang:</strong> 建议用统一生命周期状态替代 frozen/pending_drop 组合，并让 freezePartition 异步持久化 FREEZING，由 Coordinator 在所有 bucket leader 确认写屏障后收敛到 FROZEN，以避免混合版本误删和切换竞态。</p>
+<p><strong>@Feng Jin:</strong> 采纳建议并更新方案：将完成信号通过 ScanRecords.finishedBuckets() 暴露，位点与完成状态仅在成功 poll 边界提交，并修复 TypedLogScanner 转换失败导致状态提前推进的问题。</p>
+<p><strong>@Jark Wu:</strong> 建议将 PENDING_DROP 替换为 FULLY_TIERED，统一手动冻结与自动过期状态机，并要求明确列出 RPC 与 ZooKeeper 元数据变更。</p></div>
+            <p class="conclusion">初步结论是采用 ACTIVE -> FREEZING -> FROZEN -> FULLY_TIERED 生命周期，freezePartition 异步返回并通过 PartitionState 查询安全切换；后续行动是继续评审拆分后的 PoC 提交，并完善 RPC、ZooKeeper 元数据、示例与回归测试。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/5t6yhto9lcbxzd0y65h7cmn8jwb3cbwl">FIP-76: Video Stream Storage and Time-Based Queries</a></h3>
+            <p class="meta">6 条回复 · 5 位参与者</p>
+            <p class="summary">讨论聚焦 FIP-76 为 Fluss 引入视频流存储、服务端时间索引和基于时间的查询能力。社区围绕表模型与 API 设计、索引清理和恢复、与现有二级索引体系的关系，以及写入重试和故障切换语义展开讨论。提案已根据反馈更新，纳入辅助 offset 索引、统一索引确认和清理边界等设计，但仍需评估墓碑积累、恢复成本等实现细节。</p>
+            <div class="key-points"><p><strong>@Yang Wang:</strong> 建议将视频表在元数据层显式建模并统一 API 命名与 builder 风格，同时关注索引查询、清理和恢复效率，支持引入辅助 offset 索引。</p>
+<p><strong>@Yang Guo:</strong> 建议尽量复用 Fluss 现有二级索引基础设施，将通用索引管理与视频特定逻辑分离，可先交付 VideoTable，后续再泛化。</p>
+<p><strong>@Anton Borisov:</strong> 关注写入重试与重复批次回执的正确性、leader 切换后的索引恢复成本，以及分页读取首页快照稳定性等问题。</p></div>
+            <p class="conclusion">初步方向是保留 Log Table 语义、完善视频表元数据与 API，并采用辅助 offset 索引支持清理；下一步将继续完善重试和恢复语义、评估墓碑与恢复开销，同时先推进 VideoTable 落地，将通用索引扩展留待后续。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/vj831lkgqf6wf5s89hsvo2c1d1gzh86h">FIP-71: Consumer Group Rebalance</a></h3>
+            <p class="meta">5 条回复 · 4 位参与者</p>
+            <p class="summary">本次讨论围绕 FIP-71 Consumer Group Rebalance 的正确性、兼容性与 API/协议设计展开。社区关注撤销确认丢失、空闲 bucket offset 保留、滚动升级兼容性，以及大规模消费者加入时的分配计算开销。作者已根据反馈更新设计，补充客户端分配合并、独立 offset 续期、升级前置要求、精简 API 和分配批处理等机制。</p>
+            <div class="key-points"><p><strong>@yunhong Zheng:</strong> 关注 rebalance 中撤销确认丢失、空闲 bucket offset 可能误过期，以及旧版本 TabletServer 参与滚动升级带来的兼容性风险。</p>
+<p><strong>@Jark Wu:</strong> 建议初始 Scanner API 保持最小，仅增加 subscribeWithRebalance 与 unsubscribeAll，并简化心跳请求字段、将表校验移到客户端。</p>
+<p><strong>@Jim Hu:</strong> 建议参考 Kafka 为分配计算设置最小间隔以应对大量消费者同时加入，并保留 assignment() 便于诊断本地分配状态。</p></div>
+            <p class="conclusion">Yang Guo 已更新 FIP：采用客户端合并分配和保守上报 owned_buckets，独立跟踪 offset 续期，要求所有 CoordinatorServer/TabletServer 升级后再启用 managed consumer groups；同时采纳精简 Scanner API、简化心跳和新增 assignment-interval 批处理，下一步继续评审更新后的方案。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/jl6op8rwvvfhjoxv3v57gt0n9nwx2c06">FIP-XXX: Support Online Table Rename</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">讨论围绕 Fluss 支持在线同库表重命名的 FIP 展开，重点是在保留 table ID、存储路径和元数据根的前提下原子完成重命名，并兼容 Flink 作业恢复。当前已提出初步设计，并征集关于 lake rename 防护和成功确认组件的反馈；Yang Wang 建议先固定内部 lake 路径并统一 lake 路径解析，以降低外部重命名复杂度。</p>
+            <div class="key-points"><p><strong>@Zhe Wang:</strong> 提议支持同库在线表重命名，保留表 ID、存储位置和元数据根，原子发布新名称并迁移 ACL，同时允许作业基于原 table ID 继续运行和恢复。</p>
+<p><strong>@Zhe Wang:</strong> 请求重点讨论如何隔离 coordinator failover 后延迟的 lake rename 请求，以及哪些 serving 组件需确认新名称和 lake 绑定后才能返回成功。</p>
+<p><strong>@Yang Wang:</strong> 认可逻辑表名与持久身份解耦，并建议 Phase 1 固定有效 lake path 到内部元数据、统一 lake path 来源，从而减少外部 lake rename 的失败和 fencing 复杂度。</p></div>
+            <p class="conclusion">初步方向获得认可，后续将围绕内部 lake 路径固定与统一、分阶段处理外部 lake rename、确认组件范围及 fencing 机制继续完善方案。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/cdhfj3tkoxn8gdph4l57cydmlnp3cln7">FIP-64: Support Log Tables with Deduplication Keys</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">社区围绕 FIP-64 为日志表支持去重键的设计更新展开讨论，重点比较 Log Table + ProduceLog 与主键表 + PutKv 的取舍。作者基于多节点基准测试调整方案，采用零拷贝 Arrow 内联选择过滤、移除客户端 sink 去重，并将精确去重保留在 bucket leader。评审者进一步对公共 API、指标和未来写路径优化提出建议。</p>
+            <div class="key-points"><p><strong>@Yang Wang:</strong> 基于多节点基准测试更新设计，采用内联选择向量和零拷贝 Arrow 负载，移除客户端去重，并保留 Log Table(table.dedup.keys) + ProduceLog 方案，因其更符合 append-only 日志语义且写路径开销更低。</p>
+<p><strong>@Jark Wu:</strong> 建议首版继续由服务端提取去重键，将客户端预编码去重键作为 Future Work；同时暂缓新增 TableDescriptor 去重键相关 API，改为通过 TableConfig 暴露配置。</p>
+<p><strong>@Jark Wu:</strong> 建议简化指标设计，复用 messagesInPerSecond 表示输入速率，仅新增 dedupSkippedRecordsPerSecond，避免额外引入 dedupInputRecordsPerSecond。</p></div>
+            <p class="conclusion">初步方向是保留服务端精确去重和日志表语义，下一步将根据反馈收敛公共 API 与指标设计，并把客户端键编码优化纳入 Future Work，继续修订 FIP 和 PR。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/3d94r46bqotn0vfbf4lqhpdxvb49o09v">Happy New Year 2027!</a></h3>
+            <p class="meta">1 条回复 · 2 位参与者</p>
+            <p class="summary">该邮件讨论主要是 Fluss 社区的新年祝福，不涉及具体技术议题或项目决策。Jean-Baptiste Onofré 向社区成员致谢并祝福 2027 年新年快乐，Achim Nierbeck 随后回复表示同样祝福。</p>
+            <div class="key-points"><p><strong>@Jean-Baptiste Onofré:</strong> 感谢社区贡献者、Committer、PMC 成员和用户在过去一年的代码审查、讨论、问题反馈与支持，并期待 2027 年继续合作。</p>
+<p><strong>@Achim Nierbeck:</strong> 回应新年祝福，向 Jean 及社区成员表达同样的新年祝愿。</p></div>
+            <p class="conclusion">本次讨论没有形成具体结论或行动项，主要是节日问候；后续可理解为继续在 2027 年推进社区协作与建设。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/vgd0ry3w1j1vhpfbno72l5yz37nnsvg8">Support RocksDB Integrated BlobDB (KV Separation) for Primary Key Tables</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论为 Apache Fluss 主键表引入可选的 RocksDB Integrated BlobDB（KV 分离）支持，以解决宽值场景下 LSM 内联存储导致的写放大、缓存抖动和 NVMe 压力。提案涵盖集群/表级配置、快照与存储统计、BlobDB 指标及 GC 调优建议，并给出大规模集群验证结果。</p>
+            <div class="key-points"><p><strong>@张鑫:</strong> 宽值主键表将大 value 内联到 SST 会带来 5x-11x compaction 写放大、Block Cache 抖动和 NVMe 饱和，因此建议引入 KV 分离。</p>
+<p><strong>@张鑫:</strong> 方案通过新增 kv.rocksdb.blob.* 配置、将 .blob 文件纳入增量快照与存储统计，并暴露 7 个 BlobDB 指标来支持该特性。</p>
+<p><strong>@张鑫:</strong> 在 96 节点集群的宽值主键表测试中，启用 BlobDB 后单节点 NVMe 写带宽约降低 88%，从约 4.0 GB/s 降至约 0.46 GB/s。</p></div>
+            <p class="conclusion">初步结论是 BlobDB 对宽值主键表有显著降低写放大和 NVMe 写带宽的收益；下一步建议围绕 GitHub Issue #5784 继续评审配置、快照、指标和 GC 调优等设计细节。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/8d141zjm0tkdw0xvzpbw96kl9nldw4q1">FIP-68 Cluster Feature Versioning</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">讨论围绕 FIP-68 集群特性版本化在混合版本升级、回滚和降级保护中的风险与设计展开。Anton 重点关注旧版本节点在注册或准入前访问日志/元数据可能导致的数据丢失风险、二级索引在 1.1 中是否需要提前引入特性注册与门控，以及隐藏写 API 版本带来的复杂性。Zhe 认可修复后的 PoC 和 FIP 对读取路径问题的处理，并提出 level 被视为 applied 前需要持久化哪些状态。</p>
+            <div class="key-points"><p><strong>@Anton Borisov:</strong> 旧版本 TabletServer/Coordinator 可能在特性准入前打开日志或写入元数据，回滚时存在数据截断或丢失风险，建议 1.1 在启动或获取 leadership 前先读取 /cluster/features，遇到未知级别时拒绝启动。</p>
+<p><strong>@Anton Borisov:</strong> 二级索引计划在 1.1 引入，若缺少 supported_features 注册，1.0 和 1.1 节点可能被误判为同一 baseline，建议为二级索引独立引入特性注册和门控。</p>
+<p><strong>@Zhe Wang:</strong> 认可修复 PoC 和更新 FIP，确认检查返回给 reader 的 batch 解决了其首个担忧，并关注 level 被标记为 applied 前必须保存哪些状态。</p></div>
+            <p class="conclusion">目前仍在讨论阶段，下一步需要明确是否在 1.1 中加入启动前特性检查、二级索引门控是否提前落地、是否简化或移除隐藏 API 版本机制，以及 applied level 的持久化语义。</p>
+        </article>
+
+        <article class="discussion-item">
+            <h3><a href="https://lists.apache.org/thread/gk4zlrjyr3k54jz4zl9md6r20r6xnwzc">Hello from a new contributor (fluss-rust)</a></h3>
+            <p class="meta">0 条回复 · 1 位参与者</p>
+            <p class="summary">新贡献者 Jahandad Irfan 向 Fluss 社区自我介绍，表达对 GSoC 2027 的参与兴趣。他已开始修复 Rust 客户端中的两个问题，并主动询问是否有 Rust 或 Python 客户端的待认领任务。</p>
+            <div class="key-points"><p><strong>@Jahandad Irfan:</strong> 他是新贡献者，已提交两个 Rust 客户端修复：NOT NULL 列表中的 None 被存为 0，以及主键表中 decimal 的 scale 存储错误。</p>
+<p><strong>@Jahandad Irfan:</strong> 他希望继续参与 Fluss 客户端开发，并请社区推荐 Rust 或 Python 客户端中需要志愿者处理的任务。</p></div>
+            <p class="conclusion">目前暂无明确结论，下一步是社区成员可向他推荐 Rust/Python 客户端中的待办任务，以便其继续参与贡献。</p>
+        </article>
+        </section>
+
+        <section class="jira">
+            <h2>🎫 JIRA (0)</h2>
+            
+    <p>本周新建 <strong>0</strong> 个 Issue</p>
+    <div class="jira-summary">
+        <p>本周无新建 JIRA。</p>
+    </div>
+        </section>
+
+        <footer>
+            <p>Generated by Fluss Weekly Report System</p>
+        </footer>
+    </div>
+</body>
+</html>
