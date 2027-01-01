@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2026-12-31</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2026-12-31</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 1 新 Issues</div>
+            <div class="stat">✅ 4 关闭</div>
+            <div class="stat">✨ 2 新 PRs</div>
+            <div class="stat">🎉 4 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5943">PR #5943</a> 合并：RPC 删除向量改用可移植 Roaring 格式，提升兼容性与传输效率。</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5805">PR #5805</a> 合并：为 Fluss 日志表新增 Rust DataFusion catalog，扩展查询生态。</li><li>🎉 <a href="https://github.com/apache/fluss/pull/5625">PR #5625</a> 合并：Flink log table sink 支持动态 range distribution，改善写入分布。</li><li>🐛 <a href="https://github.com/apache/fluss/pull/4763">PR #4763</a> 合并：只读 Admin 请求重试避开失败端点，提升客户端稳定性。</li><li>✨ <a href="https://github.com/apache/fluss/issues/5950">Issue #5950</a> 提出共享 FileStore 磁盘采样失败风险，<a href="https://github.com/apache/fluss/pull/5951">PR #5951</a> 正在通过重试修复。</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <ul class="critical-list"><li>⚠️ <a href="https://github.com/apache/fluss/issues/5950">Issue #5950</a> 磁盘使用采样失败可能清除共享 FileStore 写保护，需关注数据安全风险。</li></ul>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: CI 检测到 testTimestampStringBoundaries 断言失败，提示测试不稳定。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: CI 检测到 testNativeTimestampBoundaries 断言失败，提示测试不稳定。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5894">Issue #5894</a> [server] Support two-phase KV pre-warming for planned leader transfer and non-blocking makeLeader</h4>
+            <ul><li><span class="author">@xinzhang-hello</span>: 说明将贡献上游计划，拆分非阻塞 makeLeader 单独 PR，并先通过 FIP 讨论协议。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5941">Issue #5941</a> [rust] Admin calls can get stuck behind a stale tablet server</h4>
+            <ul><li><span class="author">@MaheshS08</span>: 表示愿意处理该问题，请求分配给自己。</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4898">PR #4898</a> [rpc] Gate channel reads on RequestChannel registration</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 提醒该 PR 已 60 天无活动，若 10 天内无更新将关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5805">PR #5805</a> [rust] Add a DataFusion catalog for Fluss log tables</h4>
+            <ul><li><span class="author">@leonardBang</span>: 感谢更新，审查后表示 LGTM，认可 DataFusion catalog 变更。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5897">PR #5897</a> [flink] Isolate configuration for each FlussSource build</h4>
+            <ul><li><span class="author">@loserwang1024</span>: 建议先合并配置隔离修复，并提出显式配置优先级方案供社区讨论。</li><li><span class="author">@fresh-borzoni</span>: 同意先合并，建议讨论共享客户端配置覆盖策略，并考虑专用 setter。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5901">PR #5901</a> [client] Avoid reusing a batch sequence after a possible append</h4>
+            <ul><li><span class="author">@M0n4GPT</span>: 已复现问题并提交修复，CI 全绿，请求报告者协助审查合并。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5904">PR #5904</a> [client] Drain lookups when the batch timeout is zero</h4>
+            <ul><li><span class="author">@prathit06</span>: 请求审查并批准 CI，说明这是 Rust 修复对应的 Java 实现。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5917">PR #5917</a> [rust] Reject nulls in NOT NULL array elements and map values</h4>
+            <ul><li><span class="author">@jahandadirfan</span>: 修复 null 位读取与编码检查，补充数组和映射测试，将校验移到编码器。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5919">PR #5919</a> [rust] Rescale decimals to the column's scale in primary key tables</h4>
+            <ul><li><span class="author">@jahandadirfan</span>: 说明主键 decimal 不再四舍五入，更新测试和文档，愿后续处理绑定。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5927">PR #5927</a> [client][server] Support MergeMode.OVERWRITE for sequence group tables</h4>
+            <ul><li><span class="author">@Kaixuan-Duan</span>: 建议修正条件删除错误信息，并补充部分覆盖删除测试验证记录保留。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5944">PR #5944</a> [kv] Use RocksDB checkpoints for the position index</h4>
+            <ul><li><span class="author">@luoyuxia</span>: 提出增量记录退役 SST 以避免扫描保留检查点，后认可简化方案。</li><li><span class="author">@fresh-borzoni</span>: 建议 flat retired 目录仅删记录中的 SST，并更新 PR 说明停机行为。</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5950">#5950</a> [server] A failed disk usage sample can clear write protection on a shared FileStore <span class="author">@shuyouZZ</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5952">#5952</a> [server] Handle missing table metadata during table and partition drops <span class="author">@deepankarokade</span> </li><li><a href="https://github.com/apache/fluss/pull/5951">#5951</a> [server] Retry failed disk usage samples on shared file stores <span class="author">@shuyouZZ</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5836">#5836</a> [rpc] Send deletion vectors in the portable Roaring format <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5622">#5622</a> [flink] Support dynamic range distribution for log table sinks <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/issues/5291">#5291</a> [rust] Add a DataFusion catalog for Fluss log tables <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/4762">#4762</a> [client] Read-only admin retries can select a disconnected tablet server <span class="author">@fxbing</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5943">#5943</a> [rpc] Send deletion vectors in the portable Roaring format <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5805">#5805</a> [rust] Add a DataFusion catalog for Fluss log tables <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5625">#5625</a> [flink] Support dynamic range distribution for log table sinks <span class="author">@loserwang1024</span> </li><li><a href="https://github.com/apache/fluss/pull/4763">#4763</a> [client] Avoid failed endpoints when retrying read-only Admin requests <span class="author">@fxbing</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
