@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Fluss 每日动态 - 2027-01-01</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Fluss 每日动态</h1>
+            <p class="date">📅 2027-01-01</p>
+            <p class="repo">🔗 <a href="https://github.com/apache/fluss">apache/fluss</a></p>
+            <nav class="back-link"><a href="../index.html">← 返回列表</a></nav>
+        </header>
+        
+        <section class="stats">
+            <div class="stat">📝 10 新 Issues</div>
+            <div class="stat">✅ 2 关闭</div>
+            <div class="stat">✨ 10 新 PRs</div>
+            <div class="stat">🎉 1 合并</div>
+        </section>
+        
+        <section class="highlights">
+            <h2>🔥 核心要点</h2>
+            <ul>
+                <li>🎉 <a href="https://github.com/apache/fluss/pull/5838">PR #5838</a> 合并，Rust UnionRead 支持 Iceberg 表，并关闭 <a href="https://github.com/apache/fluss/issues/5835">Issue #5835</a>。</li><li>🐛 <a href="https://github.com/apache/fluss/issues/5968">Issue #5968</a> 报告数组/映射中 CHAR 值损坏，<a href="https://github.com/apache/fluss/pull/5971">PR #5971</a> 提出修复。</li><li>🐛 <a href="https://github.com/apache/fluss/issues/5962">Issue #5962</a> 报告 Flink querySingleRow 连接泄漏，<a href="https://github.com/apache/fluss/pull/5967">PR #5967</a> 关闭 lookup 函数。</li><li>✨ <a href="https://github.com/apache/fluss/pull/5972">PR #5972</a> 和 <a href="https://github.com/apache/fluss/issues/5970">Issue #5970</a> 推进 Iceberg Parquet 列式读取。</li><li>✨ <a href="https://github.com/apache/fluss/pull/5960">PR #5960</a> 通过 UnionRead 在 DataFusion 中读取分层表。</li>
+            </ul>
+        </section>
+                
+        <section class="critical">
+            <h2>⚠️ 重点关注</h2>
+            <p class="no-issues">✅ 今日无重大问题</p>
+        </section>
+                
+        <section class="activity">
+            <h2>💬 Issue/PR 动态</h2>
+            <h3>Issue 讨论</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5589">Issue #5589</a> [test] Unstable test VariantCastsTest.testTimestampStringBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: CI 报告 VariantCastsTest 时间戳字符串边界用例失败，需关注测试稳定性。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5590">Issue #5590</a> [test] Unstable test VariantCastsTest.testNativeTimestampBoundaries</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: CI 报告 VariantCastsTest 原生时间戳边界用例失败，需关注测试稳定性。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5956">Issue #5956</a> [rust] BINARY(n) length isn't checked in primary key tables</h4>
+            <ul><li><span class="author">@devoopsman45</span>: 复现 Java 侧 BINARY 长度未校验导致读取异常，建议客户端拒绝非法长度并补充测试。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/issues/5962">Issue #5962</a> [flink] PushdownUtils.querySingleRow never closes its connection, so a SQL Gateway leaks one per primary key query</h4>
+            <ul><li><span class="author">@ksaiharshavinay</span>: 认领修复，将在 querySingleRow 中关闭 lookup 函数并补充回归测试。</li></ul>
+        </div>
+            <h3>PR Review</h3>
+            
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4061">PR #4061</a> [server] Add off-loop coordinator health cache (mechanism only)</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 因 10 天无活动已被关闭，如需继续可重新打开。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4800">PR #4800</a> [filesystems] Add Baidu Object Storage filesystem</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人提示该 PR 因 10 天无活动已被关闭，如需继续可重新打开。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4888">PR #4888</a> [flink] Add $partitions virtual table</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人标记该 PR 已 60 天无活动，若 10 天内无更新将关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/4996">PR #4996</a> [c++] Add relocatable local CMake installation</h4>
+            <ul><li><span class="author">@github-actions[bot]</span>: 机器人标记该 PR 已 60 天无活动，若 10 天内无更新将关闭。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5793">PR #5793</a> [rust] Recover idempotent writes after idle writer state expires</h4>
+            <ul><li><span class="author">@SteNicholas</span>: 已按评审意见对齐 Java 行为、简化错误处理与测试范围，并更新提交请求复审。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5838">PR #5838</a> [rust] Support Iceberg tables in UnionRead</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: 合并该 PR 以继续后续工作，若有疑虑可在后续 issue 中跟进。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5960">PR #5960</a> [rust] Read tiered tables in DataFusion through the UnionRead kernel</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: 请求 naivedogger 复审，并提醒 luoyuxia 关注 fluss-cli 相关影响。</li></ul>
+        </div>
+        <div class="activity-item">
+            <h4><a href="https://github.com/apache/fluss/pull/5972">PR #5972</a> [lake/iceberg] Read Parquet files column by column</h4>
+            <ul><li><span class="author">@fresh-borzoni</span>: 邀请 luoyuxia 查看 Parquet 列式读取方案的实现与评审意见。</li></ul>
+        </div>
+        </section>
+                
+        <section class="new-items">
+            <h2>📝 新建 Issue/PR</h2>
+            <h3>Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5970">#5970</a> [lake/iceberg] Read Parquet files column by column <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5969">#5969</a> [lake/iceberg] Union read fails for arrays and maps with ROW values <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5968">#5968</a> [common] CHAR values in arrays and maps are corrupted when read from the log <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5965">#5965</a> [c++] Nested writers store a wrong-typed ARRAY or MAP, and refuse ARRAY<ARRAY<ROW>> <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/issues/5963">#5963</a> [python] Filtering with a Decimal like 1E+2 fails with "precision overflow" <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/issues/5962">#5962</a> [flink] PushdownUtils.querySingleRow never closes its connection, so a SQL Gateway leaks one per primary key query <span class="author">@sandboxws</span> </li><li><a href="https://github.com/apache/fluss/issues/5961">#5961</a> [rust] Add a snapshot-pinned catalog to DataFusion <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/5958">#5958</a> [c++] DECIMAL, TINYINT and SMALLINT can't be written in a ROW inside an ARRAY or MAP <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/issues/5956">#5956</a> [rust] BINARY(n) length isn't checked in primary key tables <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/issues/5954">#5954</a> [python] pandas NaT and nanoseconds are lost when writing rows, and datetimes before 1970 are rejected <span class="author">@jahandadirfan</span> </li></ul>
+            <h3>Pull Requests</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5972">#5972</a> [lake/iceberg] Read Parquet files column by column <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5971">#5971</a> [common] Fix CHAR values in arrays and maps <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5967">#5967</a> [flink] Close the lookup function in PushdownUtils.querySingleRow <span class="author">@ksaiharshavinay</span> </li><li><a href="https://github.com/apache/fluss/pull/5966">#5966</a> [c++] Check element types of nested ArrayWriters and MapWriters <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/pull/5964">#5964</a> [python] Accept Decimal filter values with an exponent <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/pull/5960">#5960</a> [rust] Read tiered tables in DataFusion through the UnionRead kernel <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/pull/5959">#5959</a> [c++] Write DECIMAL and small int fields of rows in arrays and maps <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/pull/5957">#5957</a> [rust] Preserve fetch bucket order to prevent bucket starvation <span class="author">@SteNicholas</span> </li><li><a href="https://github.com/apache/fluss/pull/5955">#5955</a> [python] Keep pandas NaT, nanoseconds and dates before 1970 when writing rows <span class="author">@jahandadirfan</span> </li><li><a href="https://github.com/apache/fluss/pull/5953">#5953</a> [server] Fence stale tiering rounds after datalake re-enable <span class="author">@youbingb</span> </li></ul>
+        </section>
+                
+        <section class="closed">
+            <h2>✅ 关闭 Issue/PR</h2>
+            <h3>已关闭 Issues</h3>
+            <ul><li><a href="https://github.com/apache/fluss/issues/5835">#5835</a> [rust] Read Iceberg tables in UnionRead <span class="author">@fresh-borzoni</span> </li><li><a href="https://github.com/apache/fluss/issues/2812">#2812</a> [docs] The table in the document is misaligned <span class="author">@zhuyufeng0809</span> </li></ul>
+            <h3>已合并 PRs</h3>
+            <ul><li><a href="https://github.com/apache/fluss/pull/5838">#5838</a> [rust] Support Iceberg tables in UnionRead <span class="author">@fresh-borzoni</span> </li></ul>
+        </section>
+        
+        <footer>
+            <p>Generated by <a href="https://github.com/apache/fluss">daily-reports</a></p>
+        </footer>
+    </div>
+</body>
+</html>
